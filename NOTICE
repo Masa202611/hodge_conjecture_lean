@@ -1,0 +1,25 @@
+hodge_conjecture_lean
+Copyright (c) 2026 Masa / HodgeConjectureLean Contributors
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-Party Attributions & Dependencies:
+1. Lean 4 Theorem Prover
+   Copyright (c) Lean FRO, LLC and Microsoft Corporation
+   License: Apache License 2.0
+   Source: https://github.com/leanprover/lean4
+
+2. Mathlib4
+   Copyright (c) Mathlib4 Contributors
+   License: Apache License 2.0
+   Source: https://github.com/leanprover-community/mathlib4
+   In particular, `HodgeConjectureLean/MathlibPR/ExteriorPowerHodgeStarPR.lean`
+   builds directly upon the public interfaces and definitions in
+   `Mathlib.LinearAlgebra.ExteriorPower.HodgeStar` and `WedgePairing`
+   authored by Kirill Kondrashov and Oliver Nash (Apache License 2.0).
+
+AI-Assistance Transparency Note:
+Lean 4 proof engineering, documentation, and companion Python scripts were
+drafted with AI assistance (Antigravity / Gemini) and mechanically verified
+against `leanprover/lean4:v4.37.0-rc1` with zero `sorry` and zero custom
+axioms (verified via `HodgeConjectureLean/Verify.lean`).
