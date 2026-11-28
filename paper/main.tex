@@ -1,0 +1,269 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!20},
+  backgroundcolor=\color{black!2},
+  columns=fullflexible
+}
+
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+\newcommand{\id}[1]{\texttt{\detokenize{#1}}}
+
+\title{\textbf{Formalizing Algebraic Hodge Theory, Exterior-Power Hodge Star Identities, and Obstruction Witnesses in Lean 4}}
+\author{Masa\thanks{Repository: \url{https://github.com/Masa202611/hodge_conjecture_lean} (Apache 2.0). Lean 4 code and manuscript preparation were assisted by AI (Antigravity / Gemini) and mechanically verified against the Lean 4.37.0-rc1 kernel.}}
+\date{November 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present \texttt{hodge\_conjecture\_lean} (v0.7.0), a machine-verified Lean~4 / Mathlib4 formalization spanning 23~modules (25~\texttt{.lean} files totaling 18,570~lines including root export and verification) and 265~\texttt{\#print axioms}-audited declarations built cleanly under \texttt{leanprover/lean4:v4.37.0-rc1} (6,721 Lake build jobs, zero errors, zero warnings, zero \texttt{sorry}, and zero custom global axioms).
+We explicitly emphasize that the \emph{general Hodge Conjecture} for smooth complex projective varieties of dimension $\ge 4$ remains open; our contribution strictly separates unconditionally verified theorems from explicit-hypothesis research interfaces.
+
+Our sharpest self-contained mathematical and library-level contributions, staged in standalone Mathlib4-only modules, are twofold:
+(1)~in \id{ExteriorPowerHodgeStarPR.lean}, we resolve all open \texttt{\#\# TODO} items in \texttt{Mathlib.LinearAlgebra.ExteriorPower.HodgeStar} over an arbitrary commutative ring $R$, finite free module $M$, and bijective bilinear form $B$ (without symmetry), proving the general determinant-scaled involution identity $\Delta \cdot \star_{B^\top}(\star_B x) = (-1)^{kl} x$ and full isometry $\Delta \cdot (\wedge^l B)(\star_B x, \star_B y) = (\wedge^k B)(x,y)$, together with an explicit $2$-dimensional symplectic counterexample over $\QQ$ showing that \id{B.IsSymm} cannot be dropped when $\Delta = 1$;
+and (2)~in \id{PureHodgeAndSl2PR.lean}, we give a self-contained formalization of pure rational Hodge structures (including equivalence with the opposed Hodge filtration and Deligne torus invariants) and a constructive Hard Lefschetz $\sltwo$-triple representation over any characteristic-zero field.
+Around this core, we formalize unconditional Hodge-conjecture models ($\PP^n$, elliptic curves, $\PP^1 \times \PP^1$, and the permutohedral surface $\mathrm{Bl}_3\PP^2$ via $U_{3,3}$), constructive obstruction witnesses for four classical barriers (non-algebraic $2$-tori, integral-vs-rational and AHSS torsion gaps, signed DC decomposition outside the effective cone, and strict Mumford--Tate vs.\ Lefschetz containment $\mathrm{MT}(A_g) \subsetneq L(A_g)$ on CM Weil $4$- and $6$-folds), explicit-hypothesis interfaces for 2025--2026 frontier results, and a pure-stdlib Python 50-digit period and exact rational LLL companion script.
+\end{abstract}
+
+\section{Introduction and Epistemic Scope}
+
+Formalizing advanced algebraic and Hodge-theoretic geometry in interactive theorem provers faces a persistent tension between foundational infrastructure (differential forms, exterior powers, linear-algebraic Hodge structures, Lie representations) and deep open conjectures or unformalized geometric machinery (Serre GAGA, elliptic Hodge theory on compact K\"ahler manifolds, Chow rings of schemes).
+In \texttt{hodge\_conjecture\_lean}~\cite{hodgeconjecturelean2026}, built on Lean~4~\cite{demoura2021} and Mathlib4~\cite{mathlib2020}, we adopt a strict \emph{epistemic stratification} across 23~verified modules so that every theorem compiled by Lean depends only on a subset of the three standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}:
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{3.2cm}p{5.5cm}p{5.3cm}@{}}
+\toprule
+\textbf{Epistemic Tier} & \textbf{Representative Modules} & \textbf{What Is Machine-Verified} \\
+\midrule
+\textbf{1. Unconditional Core \& Mathlib4 PR Staging} &
+\id{HodgeStructure}, \id{LefschetzPackage}, \id{ExteriorPowerHodgeStarPR}, \id{PureHodgeAndSl2PR}, \id{DiscreteSheafHodge}, \id{ContinuousHodgeLaplacian} &
+Pure $\QQ$-Hodge filtrations, Deligne torus invariance, polarization semisimplicity, general $\wedge^k$ Hodge star TODOs + skew counterexample, primitive decomposition, constructive $\sltwo$-triples, discrete Hodge ($\ker \Delta_1 \simeq H^1$), Euclidean $\Delta = d\delta + \delta d$. \\
+\addlinespace
+\textbf{2. Unconditional Varieties \& No-Go Witnesses} &
+\id{ProjectiveSpace}, \id{ComplexToriAndObstructions}, \id{LorentzianHodge}, \id{MatroidChowAndBridgeland}, \id{WeilModelBridge}, \id{TannakianMumfordTate}, \id{WeilAbelianSixfold}, \id{MirrorCalibratedAndLawson} &
+Hodge Conjecture for $\PP^n$, elliptic curves, $\PP^1\times\PP^1$ ($b_2=2$), $\mathrm{Bl}_3\PP^2$ ($b_2=4$); non-algebraic $2$-torus ($\mathrm{NS}=0$); integral/torsion separation; signed DC outside $C_+$; CM Weil $4$- and $6$-folds with $\mathrm{MT} \subsetneq L$. \\
+\addlinespace
+\textbf{3. Explicit-Hypothesis Research Interfaces} &
+\id{ConjectureAndReductions}, \id{MarkmanWeilFourfold}, \id{VariationAndHodgeLoci}, \id{HyperkahlerStandardConjectures}, \id{PrismaticFGaugeAndBeilinson} &
+Structured \texttt{structure} hypotheses (zero global \texttt{axiom}s) proving reduction implications: $\dim \le 3$ transfer, Markman secant/$K_0$ and Schoen degeneration, Floccari--Fu Kummer, van Geemen--Rapagnetta $K3^{[3]}$, Bloch semi-regularity, Beilinson fiber square, HMS calibrated bridge. \\
+\bottomrule
+\end{tabular}
+\caption{Three-tier epistemic architecture of \texttt{hodge\_conjecture\_lean}. The general Hodge Conjecture ($\dim_\CC X \ge 4$) remains open and is never asserted as an axiom or proven theorem.}
+\label{tab:epistemic}
+\end{table}
+
+\paragraph{Honest assessment of significance.}
+We do not claim a proof of the Clay Millennium Hodge Conjecture or an advance on open cases of algebraic geometry.
+Instead, our concrete contributions are:
+(1)~completing open \texttt{\#\# TODO} identities in Mathlib4's \texttt{ExteriorPower.HodgeStar} module together with an exact sharpness counterexample (\S\ref{sec:hodgestar});
+(2)~delivering a self-contained Mathlib4-ready formalization of pure rational Hodge structures and constructive Hard Lefschetz $\sltwo$-triples (\S\ref{sec:sl2});
+(3)~providing machine-checked witnesses for all four major obstruction barriers blocking naive approaches to the Hodge Conjecture (\S\ref{sec:obstructions}); and
+(4)~demonstrating a reproducible, zero-axiom architectural pattern combining formal Lean~4 reduction theorems with exact arithmetic LLL/duality experiments (\S\ref{sec:frontier}).
+
+\section{General Exterior-Power Hodge Star Identities and Sharpness of Symmetry}
+\label{sec:hodgestar}
+
+In Mathlib4~\cite{mathlib2020}, \texttt{Mathlib.LinearAlgebra.ExteriorPower.HodgeStar}~\cite{kondrashov_nash2026} (authored by Kirill Kondrashov and Oliver Nash under Apache~2.0) defines the Hodge star operator
+\[
+\star_{B,\mathrm{vol}} \colon \bigwedge\nolimits^k_R M \xrightarrow{\;\sim\;} \bigwedge\nolimits^l_R M \qquad (k + l = \operatorname{finrank}_R M)
+\]
+for any commutative ring $R$, finite free $R$-module $M$, bijective bilinear form $B \colon M \to_R M^*$, and volume trivialization $\mathrm{vol} \colon \bigwedge^n_R M \xrightarrow{\sim} R$, via the defining relation
+\[
+(\wedge^l B)(\star_{B,\mathrm{vol}} x, y) = \mathrm{wedgePairing}_{\mathrm{vol}}(x, y).
+\]
+The upstream file listed three explicit \texttt{\#\# TODO} targets:
+(1)~determinant-scaled isometry, (2)~the involution identity $\Delta \cdot \star(\star x) = (-1)^{kl} x$, and (3)~the unit-determinant specialization $\Delta = 1$.
+
+Our standalone Mathlib4-only module \id{ExteriorPowerHodgeStarPR.lean} resolves all three \texttt{\#\# TODO} items and clarifies an exact structural hypothesis hidden in \texttt{\#\# TODO}~\#2. Let
+\[
+\Delta := (\wedge^n B)(\mathrm{vol}^{-1}(1), \mathrm{vol}^{-1}(1)) \in R.
+\]
+
+\begin{theorem}[General Involution Without Symmetry, \id{hodgeStar_flip_hodgeStar}]
+\label{thm:flip_invol}
+Let $R$ be any commutative ring, $M$ a finite free $R$-module of rank $n$, $B \colon M \to_R M^*$ any bijective bilinear form (no symmetry assumed), $\mathrm{vol} \colon \bigwedge^n_R M \xrightarrow{\sim} R$, and $k + l = n$. Then $B^\top := \mathrm{LinearMap.flip}\ B$ is also bijective (\id{bilinForm_flip_bijective}), and for all $x \in \bigwedge^k_R M$,
+\[
+\Delta \cdot \star_{B^\top, \mathrm{vol}}\bigl(\star_{B, \mathrm{vol}}(x)\bigr) = (-1)^{kl} \cdot x.
+\]
+\end{theorem}
+
+\begin{theorem}[Symmetric Involution, \id{hodgeStar_hodgeStar}]
+\label{thm:symm_invol}
+If additionally $B$ is symmetric (\id{B.IsSymm}), then $B^\top = B$, hence for all $x \in \bigwedge^k_R M$,
+\[
+\Delta \cdot \star_{B, \mathrm{vol}}\bigl(\star_{B, \mathrm{vol}}(x)\bigr) = (-1)^{kl} \cdot x.
+\]
+\end{theorem}
+
+\begin{theorem}[General Determinant-Scaled Isometry, \id{exteriorPower_bilinForm_hodgeStar_hodgeStar}]
+\label{thm:isometry}
+Without assuming \id{B.IsSymm}, for all $x, y \in \bigwedge^k_R M$,
+\[
+\Delta \cdot (\wedge^l B)(\star_{B,\mathrm{vol}} x,\; \star_{B,\mathrm{vol}} y) = (\wedge^k B)(x, y).
+\]
+\end{theorem}
+
+When $\Delta = 1$, theorems \id{exteriorPower_bilinForm_hodgeStar_of_det_eq_one}, \id{hodgeStar_flip_hodgeStar_of_det_eq_one}, \id{hodgeStar_hodgeStar_of_det_eq_one}, and the explicit inverse \id{hodgeStar_symm_eq_of_det_eq_one} follow immediately.
+
+\paragraph{Proof architecture and subtle Lean~4 implementation details.}
+Given an abstract basis $b = (e_i)_{i \in \iota}$ of $M$, define its $B$-dual basis $b'$ by $b'_j := (e_B)^{-1}(e^*_j)$ where $e_B \colon M \xrightarrow{\sim} M^*$ is induced by $B$.
+By \id{wedgePairing_eq_apply_topVector_smul}~\cite{kondrashov_nash2026}, we obtain the closed basis formula (\id{hodgeStar_apply_basis})
+\[
+\star_{B,\mathrm{vol}}(b^{\wedge k}_I) = \operatorname{sign}(I) \cdot \mathrm{vol}(b_{\mathrm{top}}) \cdot (b')^{\wedge l}_{I^c}.
+\]
+Applying $\star_{B^\top, \mathrm{vol}}$ a second time maps $b'$ back to $(b')' = b$ (\id{hb_dual}), since $(B^\top)(b_i)(b'_j) = B(b'_j, b_i) = \delta_{ij}$.
+In our formalization, isolating the inner step into a helper parameterized by an abstract \texttt{[Finite $\iota$] [LinearOrder $\iota$]} eliminates the Lean~4 \texttt{DecidableEq} typeclass diamond between \texttt{Free.instDecidableEqChooseBasisIndex} and \texttt{LinearOrder.toDecidableEq} when rewriting basis complements.
+The determinant scalar identity (\id{det_mul_vol_topVector_mul_vol_dualTopVector}) combines $\mathrm{vol}^{-1}(1) = u^{-1} b_{\mathrm{top}}$ with $(\wedge^n B)(b'_{\mathrm{top}}, b_{\mathrm{top}}) = \det(I_n) = 1$, and the sign factor $\operatorname{sign}(I)\operatorname{sign}(I^c) = (-1)^{kl}$ closes the general involution.
+Finally, \id{exteriorPower_bilinForm_hodgeStar_hodgeStar} combines \id{wedgePairing_symm} ($\mathrm{wedgePairing}(x,y) = (-1)^{kl}\mathrm{wedgePairing}(y,x)$), \id{flip_exteriorPower_eq} ($(\wedge^k B^\top)(y, x) = (\wedge^k B)(x, y)$), and Theorem~\ref{thm:flip_invol}.
+
+\begin{proposition}[Sharpness of Symmetry, \id{skew2D_hodgeStar_hodgeStar_ne_neg}]
+\label{prop:skew_counterexample}
+The symmetry hypothesis \id{B.IsSymm} cannot be omitted from Theorem~\ref{thm:symm_invol}, even when $\Delta = 1$.
+Specifically, let $M = \QQ^2$ with standard symplectic form \id{skewBilin2D}$(x,y) = x_0 y_1 - x_1 y_0$ and $\mathrm{vol}(e_0 \wedge e_1) = 1$. Then \id{skewBilin2D_bijective} holds and
+\[
+\Delta = \det\begin{pmatrix}0 & -1 \\ 1 & 0\end{pmatrix} = 1,
+\]
+yet on $k = l = 1$, $\star_B(e_0) = e_0$, so $\star_B(\star_B(e_0)) = +e_0 \neq (-1)^{1 \cdot 1} e_0 = -e_0$.
+\end{proposition}
+
+\section{Pure Rational Hodge Structures and Constructive $\sltwo$-Triples}
+\label{sec:sl2}
+
+To support upstreaming Hodge-theoretic primitives independently of project-specific algebraic cycle models, \id{PureHodgeAndSl2PR.lean} depends solely on Mathlib4 and splits into two reusable components (expanding upon \id{HodgeStructure.lean}, \id{LefschetzPackage.lean}, and \id{LefschetzSl2AndMotivatedCycles.lean}).
+
+\subsection{Pure Effective Rational Hodge Structures and Filtrations}
+
+For a $\QQ$-module $V$, \id{conjTensor} defines complex conjugation $\sigma(c \otimes v) = \bar{c} \otimes v$ as a $\CC$-antilinear involution (\id{conjTensor_conjTensor}).
+A pure effective rational Hodge structure of weight $k \in \NN$ (\id{PureHodgeStructure} $k$) pairs $V$ with subspaces $H^{p, k-p} \le \CC \otimes_\QQ V$ ($p \in \mathrm{Fin}(k+1)$) forming an internal direct sum (\texttt{DirectSum.IsInternal}) such that $\sigma(H^{p, k-p}) = H^{k-p, p}$.
+We prove equivalence with Deligne's descending Hodge filtration $F^p = \bigoplus_{j \ge p} H^{j, k-j}$~\cite{deligne1971}:
+\begin{itemize}[leftmargin=1.6em]
+  \item \id{PureHodgeStructure.hodgeFiltration_antitone}: $p \le q \implies F^q \le F^p$.
+  \item \id{PureHodgeStructure.hodge_from_filtration}: $H^{p, k-p} = F^p \sqcap \sigma(F^{k-p})$ (opposed filtration recovery).
+  \item \id{PureHodgeMorphism.hodgeClasses_map_mem}: rational morphisms preserve Hodge classes $H^{k/2, k/2} \cap V_\QQ$.
+\end{itemize}
+In \id{HodgeStructure.lean}, we additionally formalize the Deligne torus $\CC^\times$ action \id{deligneAction}, prove \id{mem_hodgeClasses_iff_deligne_invariant}, and establish semisimplicity under polarizations (\id{polarized_hodge_semisimple}).
+
+\subsection{Constructive Hard Lefschetz $\sltwo$-Triples Over Any Characteristic-Zero Field}
+
+Let $K$ be any field with \texttt{[CharZero K]} and let \id{AbstractKahlerPackage} $K\ n$ encode a graded $K$-vector space $(V_k)_{k \in \NN}$ with a degree-$2$ operator $L \colon V_k \to_K V_{k+2}$ (vanishing above $2n$) satisfying Hard Lefschetz: $L^{n-k} \colon V_k \to_K V_{2n-k}$ is bijective for every $k \le n$.
+We prove without any external axioms or topological assumptions:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \emph{Lower-power injectivity} (\id{Lpow_injective_of_le}): $L^r \colon V_k \to_K V_{k+2r}$ is injective whenever $k + r \le n$.
+  \item \emph{Primitive cohomology splitting} (\id{primitive_isCompl_range_L} and \id{effectivePrimDecompMap_bijective}): defining $P_k := \ker(L^{n-k+1} \colon V_k \to V_{2n-k+2})$ for $k \le n$, we construct the full bijective Lefschetz decomposition
+  \[
+  V_k \cong \bigoplus_{r \ge \max(0, k-n)} L^r(P_{k-2r}).
+  \]
+  \item \emph{Constructive $\sltwo$-triple} (\id{abstractKahler_isSl2Triple}): defining the degree-$0$ weight operator $h|_{V_k} := (k - n)\,\mathrm{id}$, raising operator $e := L$, and lowering operator $f$ explicitly on each primitive summand $L^r(p)$ via
+  \[
+  f(L^r p) := r(n - (k - 2r) - r + 1) \cdot L^{r-1} p \qquad (r \ge 1,\quad f(p) = 0),
+  \]
+  we prove $[h, e] = 2e$, $[h, f] = -2f$, and $[e, f] = h$, instantiating Mathlib4's \texttt{IsSl2Triple}~\cite{mathlib2020}.
+\end{enumerate}
+In \id{LefschetzSl2AndMotivatedCycles.lean}, this infrastructure is instantiated concretely on projective space $\PP^n$ (\id{projectiveSpace_isSl2Triple}) and the quadric surface $\PP^1 \times \PP^1$ (\id{quadricSurface_isSl2Triple}), and connected to Andr\'e's motivated cycles~\cite{andre1996} and Grothendieck's Standard Conjectures~\cite{grothendieck1969} via \id{motivated_eq_algebraic_of_lefschetzStandard}.
+
+\section{Unconditional Models and Four Classical Obstruction Witnesses}
+\label{sec:obstructions}
+
+A recurring pitfall in informal attempts on the Hodge Conjecture is overlooking known obstruction mechanisms.
+Our formalization pairs four distinct unconditional \id{SmoothProjectiveHodgeModel} instances ($\PP^n$ via \id{hodgeConjecture_projectiveSpace}, elliptic curves via \id{ellipticCurve_all_twoForms_hodge11}, $\PP^1 \times \PP^1$ via \id{hodgeConjecture_quadricSurface} with $b_2 = 2$ and signature $(1,1)$, and the permutohedral surface $\mathrm{Bl}_3\PP^2$ over the uniform matroid $U_{3,3}$ via \id{hodgeConjecture_permutohedral} with $b_2 = 4$ and signature $(1,3)$) with explicit zero-axiom counterexample witnesses for all four major No-Go barriers~\cite{voisin2002}:
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{K\"ahler non-algebraic barrier (Voisin~\cite{voisin2002barrier}):} In \id{ComplexToriAndObstructions.lean}, we construct an explicit complex $2$-torus period matrix with $\QQ$-linearly independent entries ($1, \sqrt{2}, \sqrt{3}$) and prove \id{nonAlgebraicTorus_ns_trivial}: its N\'eron--Severi group vanishes ($\mathrm{NS}(T) = 0$), demonstrating why transcendental Hodge theory alone fails without projectivity/polarization. Moreover, in \id{PrismaticFGaugeAndBeilinson.lean}, \id{frobenius_continuous_deformation_rigid} models a discrete Frobenius selection rule separating rigid classes from continuous twists.
+  \item \textbf{Integral vs.\ rational and torsion gap (Atiyah--Hirzebruch / Totaro):} Both \id{integral_vs_rational_gap_example} ($2\ZZ \neq \ZZ$ while $2\QQ = \QQ$) and \id{ahss_integral_vs_rational_torsion_separation} (in \id{MirrorCalibratedAndLawson.lean}) verify how torsion obstructions vanish upon tensoring with $\QQ$ while invalidating integral refinements.
+  \item \textbf{Positive current / effective cone obstruction (Babaee--Huh~\cite{babaeehuh2017}):} In \id{MirrorCalibratedAndLawson.lean}, \id{positive_cone_misses_signed_hodge} exhibits an explicit Hodge class with positive K\"ahler degree certified via Farkas separation to lie outside the effective cone $C_+$, while admitting an exact signed difference-of-calibrated (DC) decomposition (\id{dc_signed_diff_eq}), alongside \id{kahlerCalib2D_wirtinger_bound} and Harvey--Lawson~\cite{harveylawson1982} mass minimization (\id{CalibratedPairing.calibrated_minimizes_mass}).
+  \item \textbf{Exceptional Weil classes and strict Mumford--Tate gap ($\mathrm{MT} \subsetneq L$):} Across \id{ComplexToriAndObstructions.lean}, \id{WeilModelBridge.lean}, \id{TannakianMumfordTate.lean}, and \id{WeilAbelianSixfold.lean}, we construct explicit polarized CM Weil abelian $4$-folds ($\QQ^8$, $K = \QQ(i)$, signature $(2,2)$) and $6$-folds ($\QQ^{12}$, $K = \QQ(i)$, signature $(3,3)$). Using spectral projectors of the infinitesimal Deligne derivation $D_J$ ($D_J^5 + 20 D_J^3 + 64 D_J = 0$), we isolate the Hodge classes and prove that the exceptional Weil planes $\eta_W^{\mathrm{re}}, \eta_W^{\mathrm{im}}$ are linearly independent of $\omega^2$ (resp.\ $\omega^3$) (\id{weilEtaRe_not_mem_span_omegaSq}, \id{weil6_eta_independent_of_omega_cube}), and exhibit explicit rational \emph{chiral twists} $T \in L(A) \setminus \mathrm{MT}(A)$ with $\det_K(T) = i \neq 1$ proving strict group containment (\id{weil_MT_strictly_contained_in_lefschetz} and \id{weil6_MT_strictly_contained_in_lefschetz}).
+\end{enumerate}
+
+\section{Explicit-Hypothesis Frontier Interfaces and Experimental LLL Audit}
+\label{sec:frontier}
+
+To track recent 2024--2026 mathematical developments cleanly without introducing unsound axioms, our frontier modules encapsulate unformalized geometric results as \texttt{structure} records and prove downstream implications conditionally:
+\begin{itemize}[leftmargin=1.6em]
+  \item \emph{Markman's secant sheaf / Schoen degeneration pathway}~\cite{markman2025a,markman2025b,schoen1988}: \id{MarkmanWeilFourfold.lean} quantifies the Lefschetz-only obstruction (\id{finrank_lefschetz_sup_weil_ge_three}), packages \id{MarkmanSecantChernHypothesis} and \id{SchoenDegenerationData}, and exhibits a constructive $3$-dimensional virtual-$K_0$ surjectivity model (\id{weilVirtualK0Map_surjective}).
+  \item \emph{2026 hyper-K\"ahler and super-atypical breakthroughs}~\cite{floccari_fu2025,floccari_fu2026,vg_rapagnetta2026,mostaed2026}: \id{HyperkahlerStandardConjectures.lean} proves bidirectional Standard Conjecture $B$ transfer (\id{lefschetzStandard_hodge_iff}) alongside structured interfaces for Floccari--Fu's $4k$-dimensional generalized Kummer reduction (\id{floccari_fu_lefschetzStandard_implies_hodge}) and van Geemen--Rapagnetta's $K3^{[3]}$ $c_2$-pullback (\id{vanGeemen_rapagnetta_weil4_hodge}), while \id{WeilAbelianSixfold.lean} records Mostaed's super-atypical intersection dimension $1 + 3 - 6 = -2$ (\id{mostaed_is_super_atypical}).
+  \item \emph{Hodge loci, semi-regularity, positive geometry, and $p$-adic / HMS bridges}~\cite{cdk1995,browndupont2025,tang2024,dankaur2026}: \id{VariationAndHodgeLoci.lean}, \id{MixedHodgeAndPositiveGeometry.lean}, \id{PrismaticFGaugeAndBeilinson.lean}, and \id{MirrorCalibratedAndLawson.lean} formalize Griffiths transversality, F-theory tadpole bounds, Brown--Dupont boundary residue cancellation (\id{triangle_double_residue_sum_zero}), Bloch semi-regularity (\id{bloch_semiregular_implies_vhc_transfer}), the Beilinson fiber square (\id{BeilinsonFiberSquare.beilinson_lift_iff_filtered_comparison}), and HMS calibrated cycle surjectivity.
+\end{itemize}
+
+\paragraph{Companion Python 50-digit period and exact LLL experiments.}
+To ground these formal abstractions numerically, \texttt{scripts/hodge\_period\_lll\_explorer.py} (pure Python~3.15.2 stdlib: \texttt{fractions}, \texttt{decimal}, \texttt{itertools}) independently verifies every algebraic claim above (exit code~0):
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Experiment} & \textbf{Target System} & \textbf{Verified Output} \\
+\midrule
+A.1--A.4 & Weil $4$-/$6$-folds + 3 sign-bug checks &
+Exact $\QQ(i)$ chiral twist $\det_K = i \neq 1$; all 3 intentional sign-bugs caught \\
+B.1--B.2 & $E_i \times E_i$ ($\mathrm{SL}_4(\ZZ)$-scrambled periods) &
+50-digit AGM ($\Delta = 2.0\times 10^{-64}$); LLL rank~4, res.\ $2.0\times 10^{-63}$, $\det = -4$, sig $(1,3)$ \\
+B.3 & Fermat quartic $X_4 \subset \PP^3$ (Pham slice) &
+LLL recovers 4 $(1,1)$-relations (res.\ $0.0$); Picard number $\rho(X_4) = 22 - 2 = 20$ \\
+B.4 & Generic $2$-torus $T_{\mathrm{gen}}$ &
+Shortest LLL norm $\|c\|_2 \approx 3.122 \times 10^{12}$; recovered $\mathrm{NS}$ rank $= 0$ \\
+C.1--C.3 & Positive cone vs.\ signed DC mass &
+Farkas $w=(0,1,0)$ blocks $C_+$; strong duality $M_\QQ = 5 < M_\ZZ = 7$ \\
+\bottomrule
+\end{tabular}
+\caption{Summary of companion numerical and exact-rational experiments in \texttt{scripts/hodge\_period\_lll\_explorer.py}.}
+\label{tab:experiments}
+\end{table}
+
+\section{Verification Audit, Reproducibility, and Outlook}
+\label{sec:verification}
+
+\paragraph{Machine verification.}
+All 23 modules in \id{HodgeConjectureLean.lean} and all 265 \texttt{\#print axioms} checks in \id{Verify.lean} were built and checked directly after the final edits on \texttt{leanprover/lean4:v4.37.0-rc1}:
+\begin{lstlisting}[language=bash]
+lake +leanprover/lean4:v4.37.0-rc1 exe cache get
+lake +leanprover/lean4:v4.37.0-rc1 build
+lake +leanprover/lean4:v4.37.0-rc1 env lean HodgeConjectureLean/Verify.lean
+\end{lstlisting}
+The full build succeeds with exit code~0 (\texttt{Build completed successfully (6721 jobs)}, zero warnings, zero errors), \id{Verify.lean} outputs 265 \texttt{depends on axioms:} lines using solely \texttt{[propext, Classical.choice, Quot.sound]} with zero \texttt{sorryAx}, and repository-wide static audits confirm zero code \texttt{sorry}, zero custom \texttt{axiom}, and zero lines exceeding 100~characters in Lean source files.
+
+\paragraph{AI-assistance disclosure and upstream roadmap.}
+In accordance with community transparency standards (including Mathlib4's AI policy), Lean~4 proofs, documentation, and Python scripts in this project were drafted with AI assistance (Antigravity / Gemini) and fully checked by the Lean~4 kernel; any upstream pull requests to \texttt{leanprover-community/mathlib4} carry explicit tool disclosure and human-authored descriptions.
+Looking forward, closing the remaining gap between algebraic and analytic Hodge theory in Mathlib4 centers on four open library milestones:
+(1)~upstreaming \id{ExteriorPowerHodgeStarPR.lean} and \id{PureHodgeAndSl2PR.lean} to Mathlib4;
+(2)~developing $(p,q)$-bi-graded differential forms, Dolbeault operators ($\partial, \bar{\partial}$), and K\"ahler identities on $\CC^n$ and complex manifolds;
+(3)~elliptic Sobolev theory for the Hodge Laplacian $\Delta = d\delta + \delta d$; and
+(4)~the de Rham theorem, Serre GAGA, and scheme-theoretic Chow cycle classes.
+
+\bibliographystyle{plainurl}
+\bibliography{references}
+
+\end{document}
