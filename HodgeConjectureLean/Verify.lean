@@ -1,0 +1,322 @@
+import HodgeConjectureLean
+
+/-!
+# Formal Verification & Axiom Audit
+
+Audits the axiom dependencies of every major theorem across all twenty-three modules of
+`HodgeConjectureLean`, verifying that every result depends strictly on standard Lean/Mathlib
+axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorryAx` and zero custom axioms.
+-/
+
+open HodgeConjectureLean
+
+-- Module 1: HodgeConjectureLean.Basic.HodgeStructure
+#print axioms EffectiveHodgeStructure.hodgeFiltration_antitone
+#print axioms EffectiveHodgeStructure.hodge_from_filtration
+#print axioms EffectiveHodgeStructure.hodgeFiltration_opposed
+#print axioms hodgeClasses_equiv_tateHom
+#print axioms EffectiveHodgeStructure.mem_hodgeClasses_iff_deligne_invariant
+#print axioms EffectiveHodgeStructure.weilOp_sq
+#print axioms Polarization.hodgeHermitian_pos_def
+#print axioms Polarization.nondegenerate
+#print axioms polarized_hodge_semisimple
+
+-- Module 2: HodgeConjectureLean.Basic.LefschetzPackage
+#print axioms KahlerHodgePackage.hardLefschetz_hodge_equiv
+#print axioms hodge_index_inequality
+#print axioms hodge_index_eq_iff
+
+-- Module 3: HodgeConjectureLean.Algebraic.ConjectureAndReductions
+#print axioms SmoothProjectiveHodgeModel.hodgeConjectureAt_zero
+#print axioms SmoothProjectiveHodgeModel.hodgeConjectureAt_hardLefschetz_transfer
+#print axioms SmoothProjectiveHodgeModel.hodgeConjectureAt_top
+#print axioms SmoothProjectiveHodgeModel.hodgeConjecture_of_dim_le_three
+#print axioms hodgeConjecture_iff_chernCharacter_surjective
+#print axioms hodgeConjecture_of_dominated
+#print axioms hodgeConjecture_iff_directSum_components
+#print axioms hodgeConjecture_of_variational_specialization
+
+-- Module 4: HodgeConjectureLean.Cases.ProjectiveSpace
+#print axioms hodgeConjecture_projectiveSpace
+
+-- Module 5: HodgeConjectureLean.Cases.ComplexToriAndObstructions
+#print axioms periodComplexStructure_sq
+#print axioms isHodge11_iff_J_invariant
+#print axioms isHodge11_iff_riemann_first_relation
+#print axioms ellipticCurve_all_twoForms_hodge11
+#print axioms linIndep_one_sqrt2_sqrt3
+#print axioms nonAlgebraicTorus_ns_trivial
+#print axioms integral_vs_rational_gap_example
+#print axioms weil_phi_sq
+#print axioms weil_JQ_sq
+#print axioms weil_J_sq
+#print axioms weil_phi_comm_JQ
+#print axioms weil_omega_skew
+#print axioms weil_omega_J_invariant
+#print axioms weil_omega_pos_def
+#print axioms weilAlpha_deligne_invariant
+#print axioms weilEtaRe_deligne_invariant
+#print axioms weilEtaIm_deligne_invariant
+#print axioms weil_eta_independent_of_omega_sq
+
+-- Module 6: HodgeConjectureLean.Frontier.CliffordKugaSatake
+#print axioms evenBaseChangeEquiv
+#print axioms kugaSatakeHodgeStructure
+#print axioms spinToOrthogonal
+#print axioms spinToOrthogonal_preserves_Q
+#print axioms sig21KugaSatake
+#print axioms sig21Hodge
+#print axioms sig21Hodge_nontrivial
+
+-- Module 7: HodgeConjectureLean.Frontier.LorentzianHodge
+#print axioms lorentzian_orthog_neg_semidef
+#print axioms lorentzian_reverse_cauchy_schwarz
+#print axioms lorentzian_reverse_cauchy_schwarz_eq_iff
+#print axioms lorentzian_orthog_neg_def_of_nondegenerate
+#print axioms lorentzian_log_concavity
+#print axioms lorentzian_matrix_log_concavity
+#print axioms lorentzian_seq_log_concavity
+#print axioms hodgeConjecture_quadricSurface
+#print axioms quadricSurface_h2_finrank
+#print axioms quadricSurface_not_equiv_projectiveSpace
+#print axioms quadricIntersection_pos_on_L
+#print axioms quadricIntersection_neg_on_prim
+#print axioms quadricPol2_eq_lefschetz_signed_intersection
+#print axioms quadricSurface_LpowToDual_zero_pos
+#print axioms quadricSurface_sigPos_eq_one
+#print axioms quadricSurface_sigNeg_eq_one
+#print axioms quadricSurface_hodge_index
+
+-- Module 8: HodgeConjectureLean.Frontier.WeilModelBridge
+#print axioms directSum_isInternal_range_of_projectors
+#print axioms hodge_symm_range_of_projectors
+#print axioms weilH1
+#print axioms weilPol1
+#print axioms weilDeriv4_poly
+#print axioms weilH4
+#print axioms mem_weilH4_hodgeClasses_iff
+#print axioms weilOmegaSq_mem_weilH4_hodgeClasses
+#print axioms weilEtaRe_mem_weilH4_hodgeClasses
+#print axioms weilEtaIm_mem_weilH4_hodgeClasses
+#print axioms weilEtaRe_not_mem_span_omegaSq
+#print axioms weilEtaIm_not_mem_span_omegaSq
+
+-- Module 9: HodgeConjectureLean.Frontier.MarkmanWeilFourfold
+#print axioms lefschetzOnly_fails_weilH4
+#print axioms weilH4_subspace_closure
+#print axioms weil_eta_pair_not_in_lefschetz
+#print axioms finrank_lefschetz_sup_weil_ge_three
+#print axioms hodgeConjectureAt2_of_markmanSecant
+#print axioms hodgeConjecture_fourfold_of_markman_and_lefschetz11
+#print axioms schoen_degeneration_weil4_of_sixfold
+#print axioms weilVirtualK0Map_surjective
+#print axioms markman_weil_gap_closed_model
+
+-- Module 10: HodgeConjectureLean.Frontier.VariationAndHodgeLoci
+#print axioms FixedVHodgeStructure.toEffective
+#print axioms PolarizedVHS.GriffithsTransversality
+#print axioms PolarizedVHS.griffithsTransversality_add
+#print axioms PolarizedVHS.hodgeLocus
+#print axioms PolarizedVHS.fluxEnergy_pos_of_ne_zero
+#print axioms PolarizedVHS.tadpoleBoundedFluxLocus_empty_of_nonpos
+#print axioms mem_periodHodgeLocus_iff_riemann
+#print axioms nonAlgPeriodPair_not_mem_periodHodgeLocus
+#print axioms OMinimalDefinableSpec.definable_hodgeLocus_biInter_finset
+#print axioms OMinimalDefinableSpec.definable_hodgeLocus_biUnion_finset
+#print axioms hodgeConjecture_transfer_along_locus
+
+-- Module 11: HodgeConjectureLean.Frontier.DiscreteSheafHodge
+#print axioms InnerProductCochain3.hodgeLaplacian1_inner_self
+#print axioms InnerProductCochain3.hodgeLaplacian1_pos_semidef
+#print axioms InnerProductCochain3.hodgeLaplacian1_isSymmetric
+#print axioms InnerProductCochain3.mem_ker_hodgeLaplacian1_iff
+#print axioms InnerProductCochain3.range_d0_orthogonal_range_d1Adj
+#print axioms InnerProductCochain3.ker_hodgeLaplacian1_eq_inf_orthogonal
+#print axioms InnerProductCochain3.discrete_hodge_decomposition
+#print axioms InnerProductCochain3.harmonic_equiv_cohomology
+#print axioms triangle_harmonic_eq_const
+#print axioms triangle_harmonic_finrank_eq_one
+#print axioms triangle_orthogonal_flow_decomposition
+#print axioms CSSQuantumCode.css_logical_cohomology_equiv_harmonic
+#print axioms CSSQuantumCode.css_logical_finrank_eq_harmonic
+#print axioms signed_vs_positive_harmonic_witness
+
+-- Module 12: HodgeConjectureLean.Frontier.AnalyticHodgeBridge
+#print axioms hodgeStar_basis_apply
+#print axioms hodgeStar_hodgeStar
+#print axioms hodgeStar_isometry
+#print axioms dForm
+#print axioms dForm_comp_dForm
+#print axioms deRhamCohomology
+#print axioms pullbackForm
+#print axioms dForm_pullback
+#print axioms SchemeCycleClassBridge.schemeCycle_pushforward_id
+#print axioms SchemeCycleClassBridge.schemeCycle_degree_add
+
+-- Module 13: HodgeConjectureLean.Frontier.MixedHodgeAndPositiveGeometry
+#print axioms MixedHodgeStructure.grW
+#print axioms MixedHodgeStructure.grF_opposed
+#print axioms ofPureEffectiveHodgeStructure
+#print axioms ofPure_W_eq_top
+#print axioms ofPure_W_eq_bot
+#print axioms ofPure_grW_equiv
+#print axioms MixedHodgeMorphism.ofHodgeMorphism
+#print axioms PositiveGeometryResidueSystem.pairing_residue_sum_zero
+#print axioms intervalCanonicalResidue
+#print axioms interval_residue_sum_zero
+#print axioms triangleCanonicalResidue
+#print axioms triangle_double_residue_sum_zero
+#print axioms triangle_edge_endpoint_residue_sum_zero
+#print axioms bloch_semiregular_unobstructed
+#print axioms bloch_semiregular_ker_eq_bot
+#print axioms bloch_semiregular_implies_vhc_transfer
+#print axioms BlochDeformationLiftData.hodgeConjecture_transfer
+
+-- Module 14: HodgeConjectureLean.Frontier.HyperkahlerStandardConjectures
+#print axioms lefschetzStandardAt_symm
+#print axioms lefschetzStandard_hodge_iff
+#print axioms lefschetzStandard_quadricSurface
+#print axioms hodgeStandardAt_one_hodge_index
+#print axioms quadricSurface_hodgeStandard_one
+#print axioms kunnethStandard_quadricSurface
+#print axioms HyperkahlerBBFModel.fujikiTopValue_pos
+#print axioms floccari_fu_lefschetzStandard_implies_hodge
+#print axioms vanGeemen_rapagnetta_weil4_hodgeAt2
+#print axioms vanGeemen_rapagnetta_weil4_hodge
+
+-- Module 15: HodgeConjectureLean.Frontier.TannakianMumfordTate
+#print axioms complexifyTensorEquiv
+#print axioms EffectiveHodgeStructure.tensor
+#print axioms deligneAction_tensor
+#print axioms tmul_mem_tensor_H
+#print axioms tmul_mem_hodgeClasses_tensor
+#print axioms HodgeMorphism.tensor
+#print axioms isHodgeAut_iff_comm_deligne
+#print axioms weilLefschetz_fixes_omegaSq
+#print axioms weilChiralTwist_isWeilLefschetz
+#print axioms weilChiralTwist_alphaQ
+#print axioms weil_MT_strictly_contained_in_lefschetz
+#print axioms weilEtaRe_not_fixed_by_lefschetz
+#print axioms weilEtaIm_not_fixed_by_lefschetz
+
+-- Module 16: HodgeConjectureLean.Frontier.LefschetzSl2AndMotivatedCycles
+#print axioms KahlerHodgePackage.Lpow_injective_of_le
+#print axioms KahlerHodgePackage.primitive_isCompl_range_L
+#print axioms KahlerHodgePackage.primitive_decomposition_exists
+#print axioms KahlerHodgePackage.primitive_decomposition_unique
+#print axioms KahlerHodgePackage.primitive_hodge_splitting
+#print axioms KahlerHodgePackage.fOp_Lpow_prim_zero
+#print axioms KahlerHodgePackage.fOp_Lpow_prim_succ
+#print axioms KahlerHodgePackage.kahler_isSl2Triple
+#print axioms projectiveSpace_isSl2Triple
+#print axioms quadricSurface_isSl2Triple
+#print axioms algebraic_le_motivated
+#print axioms motivated_eq_algebraic_of_lefschetzStandard
+#print axioms hodgeConjectureAt_of_motivated_and_lefschetzStandard
+#print axioms motivated_iff_hardLefschetz
+#print axioms motivatedDualEquiv
+#print axioms motivated_symmetric
+#print axioms standardConjectureD_of_pos_or_neg_def
+
+-- Module 17: HodgeConjectureLean.Frontier.ContinuousHodgeLaplacian
+#print axioms starAlt
+#print axioms starForm
+#print axioms starForm_starForm
+#print axioms codiffForm
+#print axioms codiffForm_comp_codiffForm
+#print axioms hodgeLaplacianForm
+#print axioms hodgeLaplacianForm_comm_d
+#print axioms hodgeLaplacianForm_comm_codiff
+#print axioms hodgeLaplacianForm_comm_star
+#print axioms hodgeLaplacianForm_zero_eq_neg_sum_second_deriv
+#print axioms hodgeLaplacianForm_harmonicSaddle2D
+
+-- Module 18: HodgeConjectureLean.Frontier.MatroidChowAndBridgeland
+#print axioms u33Matroid_isBase_iff
+#print axioms u33Matroid_indep_all
+#print axioms hodgeConjecture_permutohedral
+#print axioms permutohedral_h2_finrank
+#print axioms permutohedral_not_equiv_projectiveSpace
+#print axioms permutohedral_not_equiv_quadricSurface
+#print axioms permutohedral_sigPos_eq_one
+#print axioms permutohedral_sigNeg_eq_three
+#print axioms permutohedral_reverse_cauchy_schwarz
+#print axioms permutohedral_hodge_index
+#print axioms tropical_balanced_pairing_zero
+#print axioms bridgelandSlope_lt_iff_wallDet_pos
+#print axioms hodgeConjectureAt_of_bridgelandModuli
+
+-- Module 19: HodgeConjectureLean.Frontier.WeilAbelianSixfold
+#print axioms weil6_phi_sq
+#print axioms weil6_JQ_sq
+#print axioms weil6_J_sq
+#print axioms weil6_phi_comm_JQ
+#print axioms weil6_omega_skew
+#print axioms weil6_omega_J_invariant
+#print axioms weil6_omega_pos_def
+#print axioms weil6Alpha_deligne_invariant
+#print axioms weil6EtaRe_deligne_invariant
+#print axioms weil6EtaIm_deligne_invariant
+#print axioms weil6_eta_independent_of_omega_cube
+#print axioms weil6Lefschetz_fixes_omegaCube
+#print axioms weil6ChiralTwist_isWeil6Lefschetz
+#print axioms weil6ChiralTwist_alphaQ
+#print axioms weil6_MT_strictly_contained_in_lefschetz
+#print axioms weil6EtaRe_not_fixed_by_lefschetz
+#print axioms weil6EtaIm_not_fixed_by_lefschetz
+#print axioms mostaed_expected_intersection_dim
+#print axioms mostaed_is_super_atypical
+
+-- Module 20: HodgeConjectureLean.Frontier.PrismaticFGaugeAndBeilinson
+#print axioms FilteredFrobeniusGauge.syntomicClasses_le_nygaard
+#print axioms FilteredFrobeniusGauge.syntomicClasses_disjoint_of_ne
+#print axioms FilteredFrobeniusGauge.morphism_maps_syntomic
+#print axioms BeilinsonFiberSquare.beilinson_lift_iff_filtered_comparison
+#print axioms BeilinsonFiberSquare.mayerVietoris_exact
+#print axioms BeilinsonFiberSquare.fiberProductEquiv
+#print axioms prismatic_variational_hodge_lift
+#print axioms prismatic_variational_hodge_lift_along_locus
+#print axioms diagGauge2D_syntomicClasses_compl
+#print axioms frobenius_excludes_generic_rational_twist
+#print axioms frobenius_excludes_generic_twist
+#print axioms frobenius_continuous_deformation_rigid
+
+-- Module 21: HodgeConjectureLean.Frontier.MirrorCalibratedAndLawson
+#print axioms CalibratedPairing.calibrated_minimizes_mass
+#print axioms CalibratedPairing.calibrated_minimizes_mass_of_homologous
+#print axioms kahlerCalib2D_wirtinger_bound
+#print axioms complexPlane_calibrated
+#print axioms complexPlane_isCalibrated_in_pairing
+#print axioms kahlerCalibPairing4D_homologous_mass_witness
+#print axioms dc_signed_diff_eq
+#print axioms dc_mass_subadditive
+#print axioms positive_cone_misses_signed_hodge
+#print axioms torsion_vanishes_in_rationalization
+#print axioms zmod2_torsion_vanishes_in_rationalization
+#print axioms ahss_integral_vs_rational_torsion_separation
+#print axioms HMSCycleMirrorBridge.hodgeConjecture_of_hms_calibrated_surjective
+#print axioms HMSCycleMirrorBridge.hodgeConjectureAt_of_hms_calibrated_lift
+
+-- Module 22: HodgeConjectureLean.MathlibPR.ExteriorPowerHodgeStarPR
+#print axioms ExteriorPowerHodgeStarPR.bilinForm_flip_bijective
+#print axioms ExteriorPowerHodgeStarPR.flip_exteriorPower_eq
+#print axioms ExteriorPowerHodgeStarPR.wedgePairing_symm
+#print axioms ExteriorPowerHodgeStarPR.hodgeStar_flip_hodgeStar
+#print axioms ExteriorPowerHodgeStarPR.hodgeStar_hodgeStar
+#print axioms ExteriorPowerHodgeStarPR.exteriorPower_bilinForm_hodgeStar_hodgeStar
+#print axioms ExteriorPowerHodgeStarPR.exteriorPower_bilinForm_hodgeStar_of_det_eq_one
+#print axioms ExteriorPowerHodgeStarPR.hodgeStar_flip_hodgeStar_of_det_eq_one
+#print axioms ExteriorPowerHodgeStarPR.hodgeStar_hodgeStar_of_det_eq_one
+#print axioms ExteriorPowerHodgeStarPR.hodgeStar_symm_eq_of_det_eq_one
+#print axioms ExteriorPowerHodgeStarPR.skewBilin2D_bijective
+#print axioms ExteriorPowerHodgeStarPR.skew2D_hodgeStar_hodgeStar_ne_neg
+
+-- Module 23: HodgeConjectureLean.MathlibPR.PureHodgeAndSl2PR
+#print axioms PureHodgeAndSl2PR.conjTensor_conjTensor
+#print axioms PureHodgeAndSl2PR.PureHodgeStructure.hodgeFiltration_antitone
+#print axioms PureHodgeAndSl2PR.PureHodgeStructure.hodge_from_filtration
+#print axioms PureHodgeAndSl2PR.PureHodgeMorphism.hodgeClasses_map_mem
+#print axioms PureHodgeAndSl2PR.AbstractKahlerPackage.Lpow_injective_of_le
+#print axioms PureHodgeAndSl2PR.AbstractKahlerPackage.primitive_isCompl_range_L
+#print axioms PureHodgeAndSl2PR.AbstractKahlerPackage.effectivePrimDecompMap_bijective
+#print axioms PureHodgeAndSl2PR.AbstractKahlerPackage.abstractKahler_isSl2Triple

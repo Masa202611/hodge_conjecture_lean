@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "hodge_conjecture_lean: Hodge Theory, Structural Reductions, Obstruction Witnesses, and Mathlib4 PR Bridges in Lean 4"
+message: "If you use this Lean 4 formalization repository, please cite it using these metadata."
+type: software
+authors:
+  - name: "Masa"
+repository-code: "https://github.com/Masa202611/hodge_conjecture_lean"
+url: "https://github.com/Masa202611/hodge_conjecture_lean"
+license: Apache-2.0
+version: "0.7.0"
+date-released: "2026-11-28"
+keywords:
+  - lean4
+  - mathlib4
+  - hodge-theory
+  - kahler-geometry
+  - exterior-power
+  - hodge-star
+  - hard-lefschetz
+  - weil-classes
