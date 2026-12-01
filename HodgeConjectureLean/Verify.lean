@@ -3,7 +3,7 @@ import HodgeConjectureLean
 /-!
 # Formal Verification & Axiom Audit
 
-Audits the axiom dependencies of every major theorem across all twenty-three modules of
+Audits the axiom dependencies of every major theorem across the imported modules of
 `HodgeConjectureLean`, verifying that every result depends strictly on standard Lean/Mathlib
 axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorryAx` and zero custom axioms.
 -/
@@ -31,6 +31,8 @@ open HodgeConjectureLean
 #print axioms SmoothProjectiveHodgeModel.hodgeConjectureAt_hardLefschetz_transfer
 #print axioms SmoothProjectiveHodgeModel.hodgeConjectureAt_top
 #print axioms SmoothProjectiveHodgeModel.hodgeConjecture_of_dim_le_three
+#print axioms SmoothProjectiveHodgeModel.hodgeConjecture_iff_primitive
+#print axioms SmoothProjectiveHodgeModel.hodgeConjecture_fourfold_iff_primitive_codim_two
 #print axioms hodgeConjecture_iff_chernCharacter_surjective
 #print axioms hodgeConjecture_of_dominated
 #print axioms hodgeConjecture_iff_directSum_components
@@ -38,6 +40,31 @@ open HodgeConjectureLean
 
 -- Module 4: HodgeConjectureLean.Cases.ProjectiveSpace
 #print axioms hodgeConjecture_projectiveSpace
+#print axioms ProjectiveLine.point
+#print axioms ProjectiveLine.point_mem_firstChart
+#print axioms ProjectiveLine.point_not_mem_secondChart
+#print axioms ProjectiveLine.point_coheight
+#print axioms ProjectiveLine.pointCycle_at_point
+#print axioms ProjectiveLine.pointCycle_support
+#print axioms ProjectiveLine.pointCycle_isWeilDivisor
+#print axioms ProjectiveLine.puncturedAnalyticLine
+#print axioms ProjectiveLine.rationalSingularCohomology
+#print axioms ProjectiveLine.isZero_rationalSingularCohomology_of_contractible
+#print axioms ProjectiveLine.isZero_rationalSingularCohomology_puncturedAnalyticLine
+#print axioms ProjectiveLine.rationalRelativeCohomology
+#print axioms ProjectiveLine.relativeCohomologyForgetIsoOfContractible
+#print axioms ProjectiveLine.projectiveLineCohomologyForgetIso
+#print axioms ProjectiveLine.affinePointIdeal
+#print axioms ProjectiveLine.affinePointIdeal_prime
+#print axioms ProjectiveLine.secondVariable_not_mem_affinePointIdeal
+#print axioms ProjectiveLine.affineSchemePoint_mem_secondChart
+#print axioms ProjectiveLine.affineSchemePoint_ne_point
+#print axioms ProjectiveLine.affineSchemePoint_injective
+#print axioms ProjectiveLine.affinePointIdeal_height
+#print axioms ProjectiveLine.closedPointToAnalytic_bijective
+#print axioms ProjectiveLine.closedPointToScheme_injective
+#print axioms ProjectiveLine.pointCycleNormalizedClass_val
+#print axioms ProjectiveLine.pointCycleNormalizedClass_ne_zero_and_ne_neg
 
 -- Module 5: HodgeConjectureLean.Cases.ComplexToriAndObstructions
 #print axioms periodComplexStructure_sq

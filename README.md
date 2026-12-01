@@ -7,13 +7,41 @@
 
 > [!IMPORTANT]
 > **Mathematical & Formalization Disclaimer / 数学的免責事項**
-> - The **general Hodge Conjecture** (Clay Millennium Prize Problem) remains **open** as of November 2026. This repository does **not** claim a proof of the general Hodge Conjecture.
-> - 本プロジェクトは一般のホッジ予想の証明を主張するものではありません。代数的・線形代数的ホッジ理論の厳密な基礎、主要な還元定理、無条件に成立する代表例（$\mathbb{P}^n$・楕円曲線）、**突破すべき 4 大障壁（No-Go フィルタ）** の具体的反例証人、および 2025–2026 年最前線（Weil 型アーベル多様体・Markman 路線等）への橋渡し基盤を **ゼロ `sorry`・ゼロ独自 `axiom`** で形式化することを目的としています。
-> - **Milestones 1–7 / Release & PR Prep Verified Status (All 23 Modules)**:
->   - **Milestones 1–6 + Mathlib4 PR Staging (Verified Exit 0)**: All **23 modules** (`HodgeStructure` through `MirrorCalibratedAndLawson`, plus `MathlibPR/ExteriorPowerHodgeStarPR` and `MathlibPR/PureHodgeAndSl2PR`) and root [HodgeConjectureLean.lean](HodgeConjectureLean.lean) compiled cleanly with exit code 0 (`lake +leanprover/lean4:v4.37.0-rc1 build`, **6,721 jobs**, zero warnings, zero errors, zero `sorry`, zero custom `axiom`).
->   - **Formal Axiom Audit (`265` Declarations)**: [Verify.lean](HodgeConjectureLean/Verify.lean) checks **265 theorems and definitions** via `#print axioms`, exiting 0 with zero warnings/errors/`sorryAx` and confirming every declaration depends strictly on a subset of `[propext, Classical.choice, Quot.sound]`.
->   - **Public Release & Mathlib4 PR Readiness**: Apache 2.0 [LICENSE](LICENSE), [CITATION.cff](CITATION.cff), CI workflow [.github/workflows/lean_action_ci.yml](.github/workflows/lean_action_ci.yml), and upstream contribution guides in [docs/pr_prep/](docs/pr_prep/).
+> - The **general Hodge Conjecture** (Clay Millennium Prize Problem) remains **open** as of December 2026. This repository does **not** claim a proof of the general Hodge Conjecture.
+> - 本プロジェクトは一般のホッジ予想の証明を主張するものではありません。代数的・線形代数的ホッジ理論の厳密な基礎、主要な還元定理、無条件に成立する代表例、実幾何（$\mathbb{P}^1(\mathbb{C})$ のスキーム・Weil 因子・解析空間・特異コホモロジー局所化）への橋渡し、**突破すべき 4 大障壁（No-Go フィルタ）** の具体的反例証人、および 2025–2026 年最前線への構造的整理を **ゼロ `sorry`・ゼロ独自 `axiom`** で形式化することを目的としています。
+> - **v0.8.0 Verified Status (All 30 Modules)**:
+>   - **Full Build (`30` Modules, Verified Exit 0)**: All **30 modules** (Milestones 1–6, Mathlib4 PR staging Modules 22–23, `Algebraic/PrimitiveReduction`, and the 6 real-geometry `Cases/ProjectiveLine*` modules) and root [HodgeConjectureLean.lean](HodgeConjectureLean.lean) compiled cleanly with exit code 0 (`lake +leanprover/lean4:v4.37.0-rc1 build`, **7,071 jobs**, zero warnings, zero errors, zero `sorry`, zero custom `axiom`).
+>   - **Formal Axiom Audit (`292` Declarations)**: [Verify.lean](HodgeConjectureLean/Verify.lean) checks **292 theorems and definitions** via `#print axioms`, exiting 0 with zero `sorryAx`/warnings/errors and confirming every declaration depends strictly on a subset of `[propext, Classical.choice, Quot.sound]`.
+>   - **Public Release & Mathlib4 Upstream PRs**: Apache 2.0 [LICENSE](LICENSE), [CITATION.cff](CITATION.cff), CI workflow [.github/workflows/lean_action_ci.yml](.github/workflows/lean_action_ci.yml), upstream Mathlib4 PR #46705 (`ExteriorPower/HodgeStar` involution & `discr = 1` API, CI green), and [docs/10_master_roadmap_and_devils_advocate.md](docs/10_master_roadmap_and_devils_advocate.md).
 >   - **Experimental Companion (`Python` Stdlib)**: [scripts/hodge_period_lll_explorer.py](scripts/hodge_period_lll_explorer.py) verifies Weil 4/6-fold rational chiral twists & sign-bug regressions, 50-digit AGM/Beta periods + exact `Fraction` LLL Hodge lattice recovery (`E_i × E_i`, Fermat quartic `X_4`, `T_gen`), and signed DC mass strong duality (`0` external dependencies, exit code 0).
+
+---
+
+## 0. At a Glance: Essence & Current Frontier / 30 秒でわかる本質と現在地
+
+**何ができていて、どこが未解決か？**  
+これまでの線形代数モデル（`projectiveSpaceModel` など）に加えて `v0.8.0` では、**本物のスキーム $\mathbb{P}^1_{\mathbb{C}} = \mathrm{Proj}\,\mathbb{C}[X_0, X_1]$ と解析空間 $\mathbb{P}^1(\mathbb{C})$ の実幾何ブリッジ**を接続しました。
+
+- **直観的な本質（なぜ 1 点を抜くと 2 次コホモロジーが捉えられるか）**：リーマン球面 $\mathbb{P}^1(\mathbb{C})$ から無限遠点 $[1:0]$ を 1 点だけ除くと、残りの開集合 $U$ は複素平面 $\mathbb{C}$ と同相（可縮）になるため、正次数の穴がすべて消えます（$H^1(U;\mathbb{Q}) = H^2(U;\mathbb{Q}) = 0$）。相対コホモロジーの長完全列の両隣がゼロになる結果、2 次コホモロジー全体が「無限遠点 $[1:0]$ の周囲に台を持つ相対類」へ 1 対 1 に局所化されます。
+- **反証可能性と正直な境界線（[悪魔の代弁者監査](docs/10_master_roadmap_and_devils_advocate.md)）**：`v0.8.0` は忘却同型 $H^2(X, U; \mathbb{Q}) \cong H^2(X; \mathbb{Q})$ と符号評価 $+1$（$0$ や $-1$ を排除）まで厳密化しましたが、$H^2(\mathbb{P}^1(\mathbb{C}); \mathbb{Q}) \cong \mathbb{Q}$ 自体の非自明性計算と層コホモロジーの支持忘却四角形は次段階の課題です。また 4 次元以上の原始類を代数サイクルで実現する一般予想は依然未解決です。
+
+```mermaid
+flowchart LR
+  S["スキーム Proj C[X0, X1]"] -->|"無限遠点 [1:0] (余次元1)"| C["Weil 因子 pointCycle (重複度 +1)"]
+  A["解析空間 P(C x C)"] -->|"1点を抜くと U ≅ C (可縮)"| Z["H¹(U;Q) = H²(U;Q) = 0"]
+  Z -->|"長完全列の両端が消滅"| R["相対忘却同型 H²(X, U) ≅ H²(X)"]
+  S <-->|"ProjectiveLineBridge: Option C 対応"| A
+  C -->|"projCl 1 1 による評価ガード"| N["+1 を確認 (0 と -1 を排除)"]
+```
+
+```mermaid
+flowchart TD
+  L1["第1層: 抽象ホッジ構造・還元・No-Go 反例 (✅ 完了・監査済み)"]
+  L2["第2層: v0.8.0 実 P¹(C) 幾何・特異コホモロジー局所化 (✅ 今回統合・拡張)"]
+  L3["第3層: H²(P¹)≅Q 計算・支持忘却比較・Lefschetz (1,1)・具体4次元族 (🚧 次期実装対象)"]
+  L4["第4層: 一般の滑らか射影多様体 (dim >= 4) の原始ホッジ類 (🔴 未解決ミレニアム問題)"]
+  L1 --> L2 --> L3 -.-> L4
+```
 
 ---
 
@@ -21,31 +49,36 @@
 
 ```mermaid
 flowchart LR
-  M1["Basic/HodgeStructure.lean (Pure Q-Hodge, Deligne Torus, Polarization)"] --> M2["Basic/LefschetzPackage.lean (Kahler Package, Hard Lefschetz, Hodge Index)"]
-  M2 --> M3["Algebraic/ConjectureAndReductions.lean (SmoothProjectiveHodgeModel, Reductions)"]
-  M3 --> M4["Cases/ProjectiveSpace.lean (P^n Unconditional Model)"]
-  M1 -.-> M5["Cases/ComplexToriAndObstructions.lean (Tori, NS=0, Weil (2,2) Classes)"]
-  M1 --> M6["Frontier/CliffordKugaSatake.lean (Kuga-Satake & Spin(Q) -> O(Q))"]
-  M2 --> M7["Frontier/LorentzianHodge.lean (Lorentzian sigPos=1 & P1 x P1)"]
-  M5 --> M8["Frontier/WeilModelBridge.lean (D_J Spectral Projectors & weilH4)"]
-  M8 --> M9["Frontier/MarkmanWeilFourfold.lean (Markman Secant K0 & Schoen Degeneration)"]
+  M1["Basic/HodgeStructure.lean"] --> M2["Basic/LefschetzPackage.lean"]
+  M2 --> M3["Algebraic/ConjectureAndReductions.lean"]
+  M3 --> M4["Cases/ProjectiveSpace.lean"]
+  M3 --> PR["Algebraic/PrimitiveReduction.lean (hodgeConjecture_iff_primitive)"]
+  M4 --> PB["Cases/ProjectiveLineBridge.lean (Scheme <-> Analytic & +1 Guard)"]
+  PG["Cases/ProjectiveLineGeometry.lean"] --> PP["Cases/ProjectiveLinePointCycle.lean"]
+  PA["Cases/ProjectiveLineAnalytic.lean"] --> PC["Cases/ProjectiveLineCohomology.lean"]
+  PC --> PRE["Cases/ProjectiveLineRelative.lean (Forget Iso H²(X,U) ≅ H²(X))"]
+  PP --> PB
+  PRE --> PB
+  M1 -.-> M5["Cases/ComplexToriAndObstructions.lean"]
+  M1 --> M6["Frontier/CliffordKugaSatake.lean"]
+  M2 --> M7["Frontier/LorentzianHodge.lean"]
+  M5 --> M8["Frontier/WeilModelBridge.lean"]
+  M8 --> M9["Frontier/MarkmanWeilFourfold.lean"]
   M3 --> M9
-  M5 --> M10["Frontier/VariationAndHodgeLoci.lean (PolarizedVHS, F-Theory Flux, CDK/VHC)"]
-  M1 --> M11["Frontier/DiscreteSheafHodge.lean (Discrete Hodge Decomp, qLDPC CSS, CRN)"]
-  M3 --> M12["Frontier/AnalyticHodgeBridge.lean (HodgeStar TODOs, SmoothDiffForm, AlgebraicCycle)"]
-  M10 --> M13["Frontier/MixedHodgeAndPositiveGeometry.lean (Deligne MHS, Brown-Dupont, Bloch)"]
-  M9 --> M14["Frontier/HyperkahlerStandardConjectures.lean (Standard Conjectures, 2026 HK Reductions)"]
-  M8 --> M15["Frontier/TannakianMumfordTate.lean (Tensor Hodge, Deligne Commutant, MT ⊊ L)"]
-  M14 --> M16["Frontier/LefschetzSl2AndMotivatedCycles.lean (Primitive Decomp, sl2 Triple, Motivated Cycles)"]
-  M12 --> M17["Frontier/ContinuousHodgeLaplacian.lean (Smooth ★, δ, Δ, Harmonic Saddle)"]
-  M7 --> M18["Frontier/MatroidChowAndBridgeland.lean (U3,3 Bl3P2, Tropical, Bridgeland)"]
-  M15 --> M19["Frontier/WeilAbelianSixfold.lean (CM 6-Fold MT ⊊ L & Mostaed Super-Atypical -2)"]
-  M10 --> M20["Frontier/PrismaticFGaugeAndBeilinson.lean (Syntomic F-Gauge, Beilinson Square, Voisin Rigidity)"]
-  M18 --> M21["Frontier/MirrorCalibratedAndLawson.lean (Harvey-Lawson Calib, Signed DC, AHSS Torsion, HMS)"]
-  M12 -.-> M22["MathlibPR/ExteriorPowerHodgeStarPR.lean (PR #1: HodgeStar TODOs & Skew Counterexample)"]
-  M16 -.-> M23["MathlibPR/PureHodgeAndSl2PR.lean (PR #2: PureHodgeStructure & AbstractKahler sl2)"]
-  M19 -.-> PY["scripts/hodge_period_lll_explorer.py (50-Digit Periods, Exact Fraction LLL, DC Duality)"]
-  M3 --> PD["docs/03..07 & docs/pr_prep (Phase D Blueprints, Synthesis, Release & Mathlib4 PR Guides)"]
+  M5 --> M10["Frontier/VariationAndHodgeLoci.lean"]
+  M1 --> M11["Frontier/DiscreteSheafHodge.lean"]
+  M3 --> M12["Frontier/AnalyticHodgeBridge.lean"]
+  M10 --> M13["Frontier/MixedHodgeAndPositiveGeometry.lean"]
+  M9 --> M14["Frontier/HyperkahlerStandardConjectures.lean"]
+  M8 --> M15["Frontier/TannakianMumfordTate.lean"]
+  M14 --> M16["Frontier/LefschetzSl2AndMotivatedCycles.lean"]
+  M12 --> M17["Frontier/ContinuousHodgeLaplacian.lean"]
+  M7 --> M18["Frontier/MatroidChowAndBridgeland.lean"]
+  M15 --> M19["Frontier/WeilAbelianSixfold.lean"]
+  M10 --> M20["Frontier/PrismaticFGaugeAndBeilinson.lean"]
+  M18 --> M21["Frontier/MirrorCalibratedAndLawson.lean"]
+  M12 -.-> M22["MathlibPR/ExteriorPowerHodgeStarPR.lean"]
+  M16 -.-> M23["MathlibPR/PureHodgeAndSl2PR.lean"]
 ```
 
 ### Formalization Modules (`HodgeConjectureLean/`)
@@ -55,7 +88,14 @@ flowchart LR
 | [HodgeStructure.lean](HodgeConjectureLean/Basic/HodgeStructure.lean) | `conjTensor`, `EffectiveHodgeStructure`, `hodgeFiltration`, `hodge_from_filtration`, `hodgeFiltration_opposed`, `tateHodgeStructure`, `hodgeClasses_equiv_tateHom`, `deligneAction`, `mem_hodgeClasses_iff_deligne_invariant`, `weilOp`, `Polarization`, `polarized_hodge_semisimple` | Linear-algebraic core: pure rational Hodge structures, Hodge-to-filtration equivalence, Deligne torus `ℂˣ` characterization, Weil operator, and semisimplicity of polarized Hodge structures. |
 | [LefschetzPackage.lean](HodgeConjectureLean/Basic/LefschetzPackage.lean) | `iterLefschetz`, `KahlerHodgePackage`, `LpowToDual`, `hardLefschetz_hodge_equiv`, `hodge_index_inequality`, `hodge_index_eq_iff` | Purely cohomological Kähler package shared by projective varieties, compact Kähler manifolds, and combinatorial Hodge theory (matroids / Lorentzian polynomials). |
 | [ConjectureAndReductions.lean](HodgeConjectureLean/Algebraic/ConjectureAndReductions.lean) | `SmoothProjectiveHodgeModel`, `HodgeConjectureAt`, `HodgeConjecture`, `hodgeConjectureAt_zero`, `hodgeConjectureAt_hardLefschetz_transfer`, `hodgeConjectureAt_top`, `hodgeConjecture_of_dim_le_three`, `hodgeConjecture_iff_chernCharacter_surjective`, `hodgeConjecture_of_dominated`, `hodgeConjecture_iff_directSum_components`, `hodgeConjecture_of_variational_specialization` | Separates the open conjecture from machine-verified structural reductions: $\dim \le 3$ modulo Lefschetz $(1,1)$, Grothendieck $K_0$ Chern character form, dominated varieties, Kuznetsov/direct-sum splitting, and flat variational specialization. |
+| [PrimitiveReduction.lean](HodgeConjectureLean/Algebraic/PrimitiveReduction.lean) | `hodgeConjecture_iff_primitive`, `hodgeConjecture_fourfold_iff_primitive_codim_two` | Reduces the conjecture on any `SmoothProjectiveHodgeModel` to algebraicity of primitive Hodge classes up to middle degree (specifically primitive codimension-2 classes on 4-folds satisfying the divisor case). |
 | [ProjectiveSpace.lean](HodgeConjectureLean/Cases/ProjectiveSpace.lean) | `projH`, `projL`, `projectiveSpaceKahler`, `projCl`, `projectiveSpaceModel`, `hodgeConjecture_projectiveSpace` | Unconditional constructive `SmoothProjectiveHodgeModel.{0} n` and proof of the Hodge Conjecture for complex projective space $\mathbb{P}^n$ across all $n$ and $0 \le p \le n$. |
+| [ProjectiveLineGeometry.lean](HodgeConjectureLean/Cases/ProjectiveLineGeometry.lean) | `grading`, `scheme`, `pointIdeal`, `point`, `point_mem_firstChart`, `point_not_mem_secondChart`, `point_coheight` | Scheme-theoretic complex projective line $\mathrm{Proj}\,\mathbb{C}[X_0, X_1]$ and the point at infinity `[1:0]` with height-1 homogeneous prime proof (`Order.coheight = 1`). |
+| [ProjectiveLinePointCycle.lean](HodgeConjectureLean/Cases/ProjectiveLinePointCycle.lean) | `pointCycle`, `pointCycle_at_point`, `pointCycle_support`, `pointCycle_isWeilDivisor` | Explicit rational `AlgebraicCycle scheme ℚ` (`Weil` divisor) supported at `[1:0]` with coefficient `1`. |
+| [ProjectiveLineAnalytic.lean](HodgeConjectureLean/Cases/ProjectiveLineAnalytic.lean) | `Analytic`, `affinePoint`, `pointAtInfinity`, `range_affinePoint`, `isOpenEmbedding_affinePoint`, `puncturedAnalyticLine` | Analytic quotient space `ℙ ℂ (ℂ × ℂ)` with affine open embedding $z \mapsto [z:1]$ and homeomorphism $\mathbb{C} \simeq_t (\{[1:0]\})^c$. |
+| [ProjectiveLineCohomology.lean](HodgeConjectureLean/Cases/ProjectiveLineCohomology.lean) | `rationalSingularCohomology`, `isZero_rationalSingularCohomology_of_contractible`, `isZero_rationalSingularCohomology_puncturedAnalyticLine` | Rational singular cohomology via opposite-category homology and vanishing in all positive degrees on contractible spaces and $\mathbb{P}^1(\mathbb{C}) \setminus \{[1:0]\}$. |
+| [ProjectiveLineRelative.lean](HodgeConjectureLean/Cases/ProjectiveLineRelative.lean) | `rationalCochainsOp`, `rationalRelativeCohomology`, `relativeCohomologyForgetIsoOfContractible`, `projectiveLineCohomologyForgetIso` | Relative singular cohomology as the kernel of restriction and degree-2 localization isomorphism $H^2(\mathbb{P}^1, U; \mathbb{Q}) \cong H^2(\mathbb{P}^1; \mathbb{Q})$. |
+| [ProjectiveLineBridge.lean](HodgeConjectureLean/Cases/ProjectiveLineBridge.lean) | `affinePointIdeal`, `affineSchemePoint`, `affinePointIdeal_height`, `closedPointToAnalytic_bijective`, `closedPointToScheme_injective`, `pointCycleNormalizedClass_val`, `pointCycleNormalizedClass_ne_zero_and_ne_neg` | Bridges affine closed points `(X₀ - z X₁)` on `Proj ℂ[X₀, X₁]` with `[z:1]` on `Analytic` via `Option ℂ`, and enforces `+1` vs `0`/`-1` sign normalization on `pointCycle`. |
 | [ComplexToriAndObstructions.lean](HodgeConjectureLean/Cases/ComplexToriAndObstructions.lean) | `periodComplexStructure`, `periodComplexStructure_sq`, `deligneRot`, `IsHodge11`, `isHodge11_iff_riemann_first_relation`, `ellipticCurve_all_twoForms_hodge11`, `nonAlgebraicTorus_ns_trivial`, `integral_vs_rational_gap_example`, `GaussRat`, `weilPhi`, `weilJQ`, `weilOmegaMat`, `weil_omega_pos_def`, `weilAlpha`, `weilAlpha_deligne_invariant`, `weilEtaRe`, `weilEtaIm`, `weilOmegaSq`, `weil_eta_independent_of_omega_sq` | Concrete period-matrix models: Riemann's first bilinear relation, elliptic curves ($g=1$), an explicit non-algebraic 2-torus with $\mathrm{NS}(T)=0$ (Voisin Kähler barrier), integral-vs-rational gap witness, and a polarized Weil abelian fourfold ($g=4, K=\mathbb{Q}(i)$) whose rational $(2,2)$ Weil classes are linearly independent from $\omega \wedge \omega$. |
 | [CliffordKugaSatake.lean](HodgeConjectureLean/Frontier/CliffordKugaSatake.lean) | `evenBaseChangeEquiv`, `KugaSatakeData`, `ksGenEven`, `ksComplexOp`, `kugaSatakeHodgeStructure`, `spinToOrthogonal`, `spinToOrthogonal_preserves_Q`, `sig21Form`, `sig21KugaSatake`, `sig21Hodge`, `sig21Hodge_nontrivial` | Even Clifford algebra base-change equivalence, weight-1 Kuga–Satake `EffectiveHodgeStructure 1` from a polarized real 2-plane `(e₁, e₂)`, `Spin(Q) → O(Q)` representation preserving `Q`, and concrete signature `(2,1)` model. |
 | [LorentzianHodge.lean](HodgeConjectureLean/Frontier/LorentzianHodge.lean) | `lorentzian_orthog_neg_semidef`, `lorentzian_reverse_cauchy_schwarz`, `lorentzian_reverse_cauchy_schwarz_eq_iff`, `lorentzian_log_concavity`, `lorentzian_seq_log_concavity`, `quadricSurfaceKahler`, `quadricSurfaceModel`, `hodgeConjecture_quadricSurface`, `quadricSurface_h2_finrank`, `quadricSurface_not_equiv_projectiveSpace`, `quadricPol2_eq_lefschetz_signed_intersection`, `quadricSurface_sigPos_eq_one`, `quadricSurface_sigNeg_eq_one`, `quadricSurface_hodge_index` | Lorentzian `sigPos = 1` reverse Cauchy–Schwarz & log-concavity plus an unconditional non-$\mathbb{P}^n$ surface model (`ℙ¹ × ℙ¹`, `b₂ = 2`, signature `(1, 1)`) verifying the signed Lefschetz intersection / Hodge index inequality. |
@@ -75,7 +115,7 @@ flowchart LR
 | [MirrorCalibratedAndLawson.lean](HodgeConjectureLean/Frontier/MirrorCalibratedAndLawson.lean) | `CalibratedPairing.calibrated_minimizes_mass`, `kahlerCalib2D_wirtinger_bound`, `complexPlane_calibrated`, `kahlerCalibPairing4D_homologous_mass_witness`, `dc_signed_diff_eq`, `dc_mass_subadditive`, `positive_cone_misses_signed_hodge`, `torsion_vanishes_in_rationalization`, `ahss_integral_vs_rational_torsion_separation`, `HMSCycleMirrorBridge.hodgeConjecture_of_hms_calibrated_surjective` | Harvey–Lawson calibrated mass minimization & $\mathbb{R}^4$ Wirtinger bound, signed DC decomposition outside the effective cone $C_+$ (Babaee–Huh shadow), AHSS/Totaro torsion vanishing under $\mathbb{Q} \otimes_{\mathbb{Z}} A$, and HMS calibrated cycle bridge. |
 | [ExteriorPowerHodgeStarPR.lean](HodgeConjectureLean/MathlibPR/ExteriorPowerHodgeStarPR.lean) | `bilinForm_flip_bijective`, `flip_exteriorPower_eq`, `wedgePairing_symm`, `hodgeStar_flip_hodgeStar`, `hodgeStar_hodgeStar`, `exteriorPower_bilinForm_hodgeStar_hodgeStar`, `hodgeStar_hodgeStar_of_det_eq_one`, `hodgeStar_symm_eq_of_det_eq_one`, `skew2D_hodgeStar_hodgeStar_ne_neg` | Standalone Mathlib4 PR #1 staging module (Mathlib-only imports): resolves all `Mathlib/LinearAlgebra/ExteriorPower/HodgeStar.lean` `## TODO` items for arbitrary non-degenerate bilinear forms (`B.flip` without `B.IsSymm`, `Δ`-scaled & `Δ = 1` involutions/isometries) plus a 2D skew counterexample proving `B.IsSymm` is essential. |
 | [PureHodgeAndSl2PR.lean](HodgeConjectureLean/MathlibPR/PureHodgeAndSl2PR.lean) | `conjTensor_conjTensor`, `PureHodgeStructure.hodgeFiltration_antitone`, `PureHodgeStructure.hodge_from_filtration`, `PureHodgeMorphism.hodgeClasses_map_mem`, `AbstractKahlerPackage.Lpow_injective_of_le`, `AbstractKahlerPackage.primitive_isCompl_range_L`, `AbstractKahlerPackage.effectivePrimDecompMap_bijective`, `AbstractKahlerPackage.abstractKahler_isSl2Triple` | Standalone Mathlib4 PR #2 staging module (Mathlib-only imports): self-contained `PureHodgeStructure` (opposite filtration & Hodge classes) and `AbstractKahlerPackage` over any `[Field K] [CharZero K]` with constructive Hard Lefschetz `IsSl2Triple` (`h`, `e = L`, `f`) and primitive decomposition. |
-| [HodgeConjectureLean.lean](HodgeConjectureLean.lean) & [Verify.lean](HodgeConjectureLean/Verify.lean) | Root library export (all **23 modules**) and formal verification (`#print axioms` on **265** theorems/definitions) | **Verified clean (`exit code 0`)**: **6,721 build jobs**, zero errors/warnings, zero `sorry`/custom axioms, and all **265** declarations depend strictly on a subset of `[propext, Classical.choice, Quot.sound]`. |
+| [HodgeConjectureLean.lean](HodgeConjectureLean.lean) & [Verify.lean](HodgeConjectureLean/Verify.lean) | Root library export (all **30 modules**) and formal verification (`#print axioms` on **292** theorems/definitions) | **Verified clean (`exit code 0`)**: **7,071 build jobs**, zero errors/warnings, zero `sorry`/custom axioms, and all **292** declarations depend strictly on a subset of `[propext, Classical.choice, Quot.sound]`. |
 
 ### Research & PR Preparation Documentation (`docs/`, Release Metadata)
 
@@ -88,6 +128,9 @@ flowchart LR
 | [docs/05_2026_frontier_and_millennium_audit.md](docs/05_2026_frontier_and_millennium_audit.md) | Japanese / Lean 4 | 2025–2026 breakthrough audit (`2502.03415`, `2504.13607`, `2607.18341`, `2610.31740`, Brown–Dupont *CMP* 2025, Dan–Kaur 2026, Tang 2024) mapped across all 14 Lean modules, plus a 4-layer anatomy of why the general Hodge Conjecture ($\dim \ge 4$) remains open. |
 | [docs/06_milestone5_tannakian_sl2_laplacian_matroid.md](docs/06_milestone5_tannakian_sl2_laplacian_matroid.md) | Japanese / Lean 4 | Milestone 5 synthesis covering Tannakian tensor products & $\mathrm{MT}(A_W) \subsetneq L(A_W)$, Hard Lefschetz $\mathfrak{sl}_2$ & Yves André's motivated cycles, continuous Euclidean Hodge Laplacian $\Delta = d\delta + \delta d$, and $U_{3,3}$ matroid Chow ring ($\mathrm{Bl}_3\mathbb{P}^2$) + Bridgeland stability wall-crossing. |
 | [docs/07_milestone6_cross_science_ideation.md](docs/07_milestone6_cross_science_ideation.md) | Japanese / Lean 4 | Milestone 6 six-track cross-science ideation, numerical period + exact rational LLL experimental report (`A`, `B`, `C`), and verified mapping to Modules 19–21 (preserving explicit Clay Millennium open boundary). |
+| [docs/08_geometry_bridge_handoff.md](docs/08_geometry_bridge_handoff.md) | Japanese / Lean 4 | Real $\mathbb{P}^1(\mathbb{C})$ scheme/analytic geometry and singular cohomology localization handoff notes. |
+| [docs/09_proof_paths_and_publication.md](docs/09_proof_paths_and_publication.md) | Japanese / Lean 4 | Proof-path prioritization comparing against Paul Lezert's formalization (sheaf vs singular support-forgetting square, Hassett cubic 4-fold numerical contrast). |
+| [docs/10_master_roadmap_and_devils_advocate.md](docs/10_master_roadmap_and_devils_advocate.md) | Japanese / Lean 4 | **v0.8.0 Master Roadmap & Devil's Advocate Audit**: falsifiability checks, honest mathematical contribution boundaries, and 4-layer roadmap toward complete formalization. |
 | [scripts/hodge_period_lll_explorer.py](scripts/hodge_period_lll_explorer.py) | Python 3 (Stdlib) | Dependency-free 50-digit AGM/Beta period & exact `Fraction` LLL explorer verifying Weil 4/6-folds + 3 sign-bug checks, `E_i × E_i` blind Hodge lattice recovery (`det = -4`, sig `(1,3,0)`), Fermat quartic `X₄` ($\rho = 20$), `T_gen` ($\rho = 0$), and signed DC strong duality (`M_ℚ = 5 < M_ℤ = 7`). |
 | [LICENSE](LICENSE) & [CITATION.cff](CITATION.cff) | Apache 2.0 / CFF 1.2.0 | Open-source Apache 2.0 license and Zenodo-ready CFF citation metadata (`v0.7.0`, ready for GitHub/Zenodo DOI minting). |
 | [docs/pr_prep/GITHUB_ZENODO_RELEASE_GUIDE.md](docs/pr_prep/GITHUB_ZENODO_RELEASE_GUIDE.md) | Japanese / English | Step-by-step release checklist for GitHub publication, Lean Action CI ([.github/workflows/lean_action_ci.yml](.github/workflows/lean_action_ci.yml)), Zenodo DOI archiving, and author/handle personalization. |
@@ -130,7 +173,7 @@ On Windows PowerShell, if invoking via explicit `elan` binary path:
 & "$env:USERPROFILE\.elan\bin\lake.exe" +leanprover/lean4:v4.37.0-rc1 env lean HodgeConjectureLean\Verify.lean
 ```
 
-> **Verification Status**: All **23 modules** (Milestones 1–6 + Mathlib4 PR staging Modules 22–23) pass `lake +leanprover/lean4:v4.37.0-rc1 build` (**6,721 jobs**, exit code 0, zero warnings/errors) and `lake +leanprover/lean4:v4.37.0-rc1 env lean HodgeConjectureLean\Verify.lean` (**265 `#print axioms` checks**, exit code 0, zero `sorryAx`/warnings/errors, every declaration strictly in a subset of `[propext, Classical.choice, Quot.sound]`). Milestone 6 (`6,717 jobs`, `245` checks) and Python stdlib period/LLL experiments ([scripts/hodge_period_lll_explorer.py](scripts/hodge_period_lll_explorer.py), exit code 0) are also verified.
+> **Verification Status**: All **30 modules** pass `lake +leanprover/lean4:v4.37.0-rc1 build` (**7,071 jobs**, exit code 0, zero warnings/errors) and `lake +leanprover/lean4:v4.37.0-rc1 env lean HodgeConjectureLean\Verify.lean` (**292 `#print axioms` checks**, exit code 0, zero `sorryAx`/warnings/errors, every declaration strictly in a subset of `[propext, Classical.choice, Quot.sound]`). Python stdlib period/LLL experiments ([scripts/hodge_period_lll_explorer.py](scripts/hodge_period_lll_explorer.py), exit code 0) are also verified.
 
 ---
 
@@ -153,4 +196,4 @@ See [docs/03_phase_d_frontier_blueprint.md](docs/03_phase_d_frontier_blueprint.m
 
 - **Lean 4 & Mathlib4 (Apache 2.0)**: Built upon the Lean 4 theorem prover (`leanprover/lean4:v4.37.0-rc1`) and `leanprover-community/mathlib4` (Apache 2.0). In particular, [ExteriorPowerHodgeStarPR.lean](HodgeConjectureLean/MathlibPR/ExteriorPowerHodgeStarPR.lean) builds directly upon `Mathlib.LinearAlgebra.ExteriorPower.HodgeStar` and `WedgePairing` authored by Kirill Kondrashov and Oliver Nash.
 - **Mathematical Literature**: Classical and recent 2024–2026 sources (Deligne, Voisin, Grothendieck, André, Schoen, Cattani–Deligne–Kaplan, Harvey–Lawson, Markman, Brown–Dupont, Floccari–Fu, van Geemen–Rapagnetta, Mostaed, etc.) are cited explicitly in [docs/01_prior_research_survey.md](docs/01_prior_research_survey.md) through [docs/07_milestone6_cross_science_ideation.md](docs/07_milestone6_cross_science_ideation.md) and module docstrings.
-- **AI Assistance Disclosure**: Lean 4 formalization code, module scaffolding, documentation drafts, and Python verification scripts were drafted with AI assistance (Antigravity / Gemini) and mechanically verified via `lake build` and `HodgeConjectureLean/Verify.lean` (`#print axioms`). Any upstream submissions to `leanprover-community/mathlib4` follow Mathlib4's AI policy with explicit disclosure and human-written PR descriptions/comments.
+- **AI Assistance Disclosure**: Lean 4 formalization code, module scaffolding, documentation drafts, and Python verification scripts were drafted with AI assistance (Antigravity / Gemini and Codex) and mechanically verified via `lake build` and `HodgeConjectureLean/Verify.lean` (`#print axioms`). Any upstream submissions to `leanprover-community/mathlib4` follow Mathlib4's AI policy with explicit disclosure and human-written PR descriptions/comments.

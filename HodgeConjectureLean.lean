@@ -3,7 +3,14 @@ module
 public import HodgeConjectureLean.Basic.HodgeStructure
 public import HodgeConjectureLean.Basic.LefschetzPackage
 public import HodgeConjectureLean.Algebraic.ConjectureAndReductions
+public import HodgeConjectureLean.Algebraic.PrimitiveReduction
 public import HodgeConjectureLean.Cases.ProjectiveSpace
+public import HodgeConjectureLean.Cases.ProjectiveLineGeometry
+public import HodgeConjectureLean.Cases.ProjectiveLinePointCycle
+public import HodgeConjectureLean.Cases.ProjectiveLineAnalytic
+public import HodgeConjectureLean.Cases.ProjectiveLineCohomology
+public import HodgeConjectureLean.Cases.ProjectiveLineRelative
+public import HodgeConjectureLean.Cases.ProjectiveLineBridge
 public import HodgeConjectureLean.Cases.ComplexToriAndObstructions
 public import HodgeConjectureLean.Frontier.CliffordKugaSatake
 public import HodgeConjectureLean.Frontier.LorentzianHodge
