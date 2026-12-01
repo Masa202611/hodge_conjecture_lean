@@ -6,40 +6,40 @@
 ---
 
 > [!IMPORTANT]
-> **Mathematical & Formalization Disclaimer / 数学的免責事項**
+> **Mathematical & Formalization Disclaimer**
 > - The **general Hodge Conjecture** (Clay Millennium Prize Problem) remains **open** as of December 2026. This repository does **not** claim a proof of the general Hodge Conjecture.
-> - 本プロジェクトは一般のホッジ予想の証明を主張するものではありません。代数的・線形代数的ホッジ理論の厳密な基礎、主要な還元定理、無条件に成立する代表例、実幾何（$\mathbb{P}^1(\mathbb{C})$ のスキーム・Weil 因子・解析空間・特異コホモロジー局所化）への橋渡し、**突破すべき 4 大障壁（No-Go フィルタ）** の具体的反例証人、および 2025–2026 年最前線への構造的整理を **ゼロ `sorry`・ゼロ独自 `axiom`** で形式化することを目的としています。
+> - Instead, it formalizes rigorous linear-algebraic Hodge foundations, structural reductions, unconditional constructive examples, a real-geometry bridge on $\mathbb{P}^1(\mathbb{C})$ (schemes, Weil divisors, analytic quotient topology, singular cohomology localization), **four explicit No-Go obstruction witnesses**, and structural bridges to 2025–2026 research frontiers with **zero `sorry` and zero custom axioms**.
 > - **v0.8.0 Verified Status (All 30 Modules)**:
->   - **Full Build (`30` Modules, Verified Exit 0)**: All **30 modules** (Milestones 1–6, Mathlib4 PR staging Modules 22–23, `Algebraic/PrimitiveReduction`, and the 6 real-geometry `Cases/ProjectiveLine*` modules) and root [HodgeConjectureLean.lean](HodgeConjectureLean.lean) compiled cleanly with exit code 0 (`lake +leanprover/lean4:v4.37.0-rc1 build`, **7,071 jobs**, zero warnings, zero errors, zero `sorry`, zero custom `axiom`).
+>   - **Full Build (`30` Modules, Verified Exit 0)**: All **30 modules** (Milestones 1–6, Mathlib4 PR staging Modules 22–23, `Algebraic/PrimitiveReduction`, and 7 real-geometry `Cases/ProjectiveLine*` modules) and root [HodgeConjectureLean.lean](HodgeConjectureLean.lean) compiled cleanly with exit code 0 (`lake +leanprover/lean4:v4.37.0-rc1 build`, **7,071 jobs**, zero warnings, zero errors, zero `sorry`, zero custom `axiom`).
 >   - **Formal Axiom Audit (`292` Declarations)**: [Verify.lean](HodgeConjectureLean/Verify.lean) checks **292 theorems and definitions** via `#print axioms`, exiting 0 with zero `sorryAx`/warnings/errors and confirming every declaration depends strictly on a subset of `[propext, Classical.choice, Quot.sound]`.
->   - **Public Release & Mathlib4 Upstream PRs**: Apache 2.0 [LICENSE](LICENSE), [CITATION.cff](CITATION.cff), CI workflow [.github/workflows/lean_action_ci.yml](.github/workflows/lean_action_ci.yml), upstream Mathlib4 PR #46705 (`ExteriorPower/HodgeStar` involution & `discr = 1` API, CI green), and [docs/10_master_roadmap_and_devils_advocate.md](docs/10_master_roadmap_and_devils_advocate.md).
+>   - **Public Release & Mathlib4 Upstream PRs**: Apache 2.0 [LICENSE](LICENSE), [CITATION.cff](CITATION.cff) (`v0.8.0`), CI workflow [.github/workflows/lean_action_ci.yml](.github/workflows/lean_action_ci.yml), upstream Mathlib4 PR #46705 (`ExteriorPower/HodgeStar` involution & `discr = 1` API, CI green), and [docs/10_master_roadmap_and_devils_advocate.md](docs/10_master_roadmap_and_devils_advocate.md).
 >   - **Experimental Companion (`Python` Stdlib)**: [scripts/hodge_period_lll_explorer.py](scripts/hodge_period_lll_explorer.py) verifies Weil 4/6-fold rational chiral twists & sign-bug regressions, 50-digit AGM/Beta periods + exact `Fraction` LLL Hodge lattice recovery (`E_i × E_i`, Fermat quartic `X_4`, `T_gen`), and signed DC mass strong duality (`0` external dependencies, exit code 0).
 
 ---
 
-## 0. At a Glance: Essence & Current Frontier / 30 秒でわかる本質と現在地
+## 0. At a Glance: Core Essence & Current Frontier
 
-**何ができていて、どこが未解決か？**  
-これまでの線形代数モデル（`projectiveSpaceModel` など）に加えて `v0.8.0` では、**本物のスキーム $\mathbb{P}^1_{\mathbb{C}} = \mathrm{Proj}\,\mathbb{C}[X_0, X_1]$ と解析空間 $\mathbb{P}^1(\mathbb{C})$ の実幾何ブリッジ**を接続しました。
+**What is verified today vs. what remains open?**  
+Alongside abstract `SmoothProjectiveHodgeModel`s, `v0.8.0` connects **genuine complex algebraic and analytic geometry on $\mathbb{P}^1(\mathbb{C})$** using Mathlib's `Proj`, `AlgebraicCycle`, `Projectivization`, and `singularHomologyFunctor`:
 
-- **直観的な本質（なぜ 1 点を抜くと 2 次コホモロジーが捉えられるか）**：リーマン球面 $\mathbb{P}^1(\mathbb{C})$ から無限遠点 $[1:0]$ を 1 点だけ除くと、残りの開集合 $U$ は複素平面 $\mathbb{C}$ と同相（可縮）になるため、正次数の穴がすべて消えます（$H^1(U;\mathbb{Q}) = H^2(U;\mathbb{Q}) = 0$）。相対コホモロジーの長完全列の両隣がゼロになる結果、2 次コホモロジー全体が「無限遠点 $[1:0]$ の周囲に台を持つ相対類」へ 1 対 1 に局所化されます。
-- **反証可能性と正直な境界線（[悪魔の代弁者監査](docs/10_master_roadmap_and_devils_advocate.md)）**：`v0.8.0` は忘却同型 $H^2(X, U; \mathbb{Q}) \cong H^2(X; \mathbb{Q})$ と符号評価 $+1$（$0$ や $-1$ を排除）まで厳密化しましたが、$H^2(\mathbb{P}^1(\mathbb{C}); \mathbb{Q}) \cong \mathbb{Q}$ 自体の非自明性計算と層コホモロジーの支持忘却四角形は次段階の課題です。また 4 次元以上の原始類を代数サイクルで実現する一般予想は依然未解決です。
+- **Intuitive Essence (Why puncturing $\mathbb{P}^1(\mathbb{C})$ localizes degree-2 cohomology)**: Removing the single point at infinity $[1:0]$ from the Riemann sphere $\mathbb{P}^1(\mathbb{C})$ leaves the affine complex plane $U \cong \mathbb{C}$, which contracts to a point. All positive-degree rational cohomology of $U$ therefore vanishes ($H^1(U;\mathbb{Q}) = H^2(U;\mathbb{Q}) = 0$). By the pair long exact sequence, global degree-2 cohomology on $\mathbb{P}^1(\mathbb{C})$ is canonically isomorphic to relative cohomology localized at $[1:0]$: $H^2(X, U; \mathbb{Q}) \cong H^2(X; \mathbb{Q})$.
+- **Falsifiability & Honest Boundary ([Devil's Advocate Audit](docs/10_master_roadmap_and_devils_advocate.md))**: `v0.8.0` formalizes the localization isomorphism and enforces `+1` cycle normalization (ruling out `0` and `-1`), while computing $H^2(\mathbb{P}^1(\mathbb{C}); \mathbb{Q}) \cong \mathbb{Q}$ via Mayer–Vietoris and proving the sheaf-vs-singular support-forgetting commutative square remain the next milestones. General primitive codimension $\ge 2$ algebraicity in dimension $\ge 4$ remains open.
 
 ```mermaid
 flowchart LR
-  S["スキーム Proj C[X0, X1]"] -->|"無限遠点 [1:0] (余次元1)"| C["Weil 因子 pointCycle (重複度 +1)"]
-  A["解析空間 P(C x C)"] -->|"1点を抜くと U ≅ C (可縮)"| Z["H¹(U;Q) = H²(U;Q) = 0"]
-  Z -->|"長完全列の両端が消滅"| R["相対忘却同型 H²(X, U) ≅ H²(X)"]
-  S <-->|"ProjectiveLineBridge: Option C 対応"| A
-  C -->|"projCl 1 1 による評価ガード"| N["+1 を確認 (0 と -1 を排除)"]
+  S["Scheme: Proj C[X0, X1]"] -->|"Point at infinity [1:0] (height 1)"| C["Weil divisor: pointCycle (mult +1)"]
+  A["Analytic space: P(C x C)"] -->|"Puncture [1:0] -> U ≅ C (contractible)"| Z["H^1(U;Q) = H^2(U;Q) = 0"]
+  Z -->|"Long exact sequence ends vanish"| R["Localization Iso: H^2(X,U) ≅ H^2(X)"]
+  S <-->|"ProjectiveLineBridge: Option C map"| A
+  C -->|"projCl 1 1 sign check"| N["Normalized +1 (rules out 0 and -1)"]
 ```
 
 ```mermaid
 flowchart TD
-  L1["第1層: 抽象ホッジ構造・還元・No-Go 反例 (✅ 完了・監査済み)"]
-  L2["第2層: v0.8.0 実 P¹(C) 幾何・特異コホモロジー局所化 (✅ 今回統合・拡張)"]
-  L3["第3層: H²(P¹)≅Q 計算・支持忘却比較・Lefschetz (1,1)・具体4次元族 (🚧 次期実装対象)"]
-  L4["第4層: 一般の滑らか射影多様体 (dim >= 4) の原始ホッジ類 (🔴 未解決ミレニアム問題)"]
+  L1["Layer 1: Abstract Hodge Core, Reductions & No-Go Counterexamples (Verified)"]
+  L2["Layer 2: v0.8.0 Real P^1(C) Geometry & Singular Localization (Verified)"]
+  L3["Layer 3: H^2(P^1) ≅ Q Mayer-Vietoris, Support Square, Lefschetz (1,1) & 4-Fold Schemes (Next)"]
+  L4["Layer 4: Primitive (p,p) Algebraicity in General dim >= 4 (Open Clay Millennium Problem)"]
   L1 --> L2 --> L3 -.-> L4
 ```
 
@@ -130,7 +130,7 @@ flowchart LR
 | [docs/07_milestone6_cross_science_ideation.md](docs/07_milestone6_cross_science_ideation.md) | Japanese / Lean 4 | Milestone 6 six-track cross-science ideation, numerical period + exact rational LLL experimental report (`A`, `B`, `C`), and verified mapping to Modules 19–21 (preserving explicit Clay Millennium open boundary). |
 | [docs/08_geometry_bridge_handoff.md](docs/08_geometry_bridge_handoff.md) | Japanese / Lean 4 | Real $\mathbb{P}^1(\mathbb{C})$ scheme/analytic geometry and singular cohomology localization handoff notes. |
 | [docs/09_proof_paths_and_publication.md](docs/09_proof_paths_and_publication.md) | Japanese / Lean 4 | Proof-path prioritization comparing against Paul Lezert's formalization (sheaf vs singular support-forgetting square, Hassett cubic 4-fold numerical contrast). |
-| [docs/10_master_roadmap_and_devils_advocate.md](docs/10_master_roadmap_and_devils_advocate.md) | Japanese / Lean 4 | **v0.8.0 Master Roadmap & Devil's Advocate Audit**: falsifiability checks, honest mathematical contribution boundaries, and 4-layer roadmap toward complete formalization. |
+| [docs/10_master_roadmap_and_devils_advocate.md](docs/10_master_roadmap_and_devils_advocate.md) | English / Lean 4 | **v0.8.0 Master Roadmap & Devil's Advocate Audit**: falsifiability checks, honest mathematical contribution boundaries, and 4-layer roadmap toward complete formalization. |
 | [scripts/hodge_period_lll_explorer.py](scripts/hodge_period_lll_explorer.py) | Python 3 (Stdlib) | Dependency-free 50-digit AGM/Beta period & exact `Fraction` LLL explorer verifying Weil 4/6-folds + 3 sign-bug checks, `E_i × E_i` blind Hodge lattice recovery (`det = -4`, sig `(1,3,0)`), Fermat quartic `X₄` ($\rho = 20$), `T_gen` ($\rho = 0$), and signed DC strong duality (`M_ℚ = 5 < M_ℤ = 7`). |
 | [LICENSE](LICENSE) & [CITATION.cff](CITATION.cff) | Apache 2.0 / CFF 1.2.0 | Open-source Apache 2.0 license and Zenodo-ready CFF citation metadata (`v0.7.0`, ready for GitHub/Zenodo DOI minting). |
 | [docs/pr_prep/GITHUB_ZENODO_RELEASE_GUIDE.md](docs/pr_prep/GITHUB_ZENODO_RELEASE_GUIDE.md) | Japanese / English | Step-by-step release checklist for GitHub publication, Lean Action CI ([.github/workflows/lean_action_ci.yml](.github/workflows/lean_action_ci.yml)), Zenodo DOI archiving, and author/handle personalization. |
