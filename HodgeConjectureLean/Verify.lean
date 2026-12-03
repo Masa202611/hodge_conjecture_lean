@@ -347,3 +347,65 @@ open HodgeConjectureLean
 #print axioms PureHodgeAndSl2PR.AbstractKahlerPackage.primitive_isCompl_range_L
 #print axioms PureHodgeAndSl2PR.AbstractKahlerPackage.effectivePrimDecompMap_bijective
 #print axioms PureHodgeAndSl2PR.AbstractKahlerPackage.abstractKahler_isSl2Triple
+
+-- Module 24: HodgeConjectureLean.Cases.ProjectiveLineClosedPoints
+#print axioms ProjectiveLine.shearEquiv_isHomogeneous
+#print axioms ProjectiveLine.shearEquiv_symm_isHomogeneous
+#print axioms ProjectiveLine.exists_linear_form_mem_of_isHomogeneous
+#print axioms ProjectiveLine.eq_point_of_pointIdeal_le
+#print axioms ProjectiveLine.eq_affineSchemePoint_of_affinePointIdeal_le
+#print axioms ProjectiveLine.every_scheme_point_generic_or_closed
+#print axioms ProjectiveLine.closedPointToScheme_ne_bot
+#print axioms ProjectiveLine.closedSchemePointEquivOption
+#print axioms ProjectiveLine.closedSchemePointEquivAnalytic
+#print axioms ProjectiveLine.closedSchemePoint_height_one
+
+-- Module 25: HodgeConjectureLean.Cases.ProjectiveLineCohomologyComplete
+#print axioms ProjectiveLine.rationalSingularCohomologyZeroIso
+#print axioms ProjectiveLine.rationalSingularCohomology_zero_analytic
+#print axioms ProjectiveLine.rationalSingularCohomology_zero_punctured
+#print axioms ProjectiveLine.singularHomology₀ε_naturality
+#print axioms ProjectiveLine.isZero_rationalRelativeCohomology_zero
+#print axioms ProjectiveLine.projectiveLineCohomologyForgetIso_one
+#print axioms ProjectiveLine.sphere2D1_comp_sphere2D0
+#print axioms ProjectiveLine.sphere2H0EquivQ
+#print axioms ProjectiveLine.sphere2H0_finrank
+#print axioms ProjectiveLine.sphere2_ker_d1_eq_range_d0
+#print axioms ProjectiveLine.sphere2H1_subsingleton
+#print axioms ProjectiveLine.sphere2H1_finrank
+#print axioms ProjectiveLine.sphere2_range_d1_eq_ker_orientInt
+#print axioms ProjectiveLine.sphere2H2EquivQ
+#print axioms ProjectiveLine.sphere2H2_finrank
+#print axioms ProjectiveLine.sphere2PointFaceClass_eval
+#print axioms ProjectiveLine.sphere2PointFaceClass_ne_zero_and_ne_neg
+#print axioms ProjectiveLine.sphere2_euler_characteristic
+#print axioms ProjectiveLine.eilenbergSteenrod_twoChart_degree2_iso
+
+-- Module 26: HodgeConjectureLean.Cases.CubicFourfoldPlane
+#print axioms CubicFourfoldPlane.cubicPoly_isHomogeneous
+#print axioms CubicFourfoldPlane.cubicPoly_euler_identity
+#print axioms CubicFourfoldPlane.cubicPoly_smooth
+#print axioms CubicFourfoldPlane.planeIdeal_isPrime
+#print axioms CubicFourfoldPlane.cubicPoly_mem_planeIdeal
+#print axioms CubicFourfoldPlane.planeGenericPoint_mem_cubicZeroLocus
+#print axioms CubicFourfoldPlane.plane_complex_point_mem_cubic
+#print axioms CubicFourfoldPlane.hassettC8Form_symm
+#print axioms CubicFourfoldPlane.hassettC8Form_det_eq_eight
+#print axioms CubicFourfoldPlane.hassettC8Form_h2_prim
+#print axioms CubicFourfoldPlane.hassettC8Form_prim_self
+#print axioms CubicFourfoldPlane.hassettC8Form_posDef
+#print axioms CubicFourfoldPlane.cubicFourfoldC8Kahler
+#print axioms CubicFourfoldPlane.cubicFourfoldC8Model
+#print axioms CubicFourfoldPlane.cubicFourfoldC8_primPlane_isPrimitive
+#print axioms CubicFourfoldPlane.cubicFourfoldC8_primitive_eq_span
+#print axioms CubicFourfoldPlane.cubicFourfoldC8_primPlane_not_in_range_L
+#print axioms CubicFourfoldPlane.cubicFourfoldC8_hodgeConjecture
+
+-- Module 27: HodgeConjectureLean.Algebraic.ExponentialLefschetz11
+#print axioms ExponentialSequencePackage.integral_lefschetz_11
+#print axioms ExponentialSequencePackage.rational_lefschetz_11
+#print axioms hodgeConjectureAt_one_of_exponentialSequence
+#print axioms hodgeConjecture_of_dim_le_three_of_exponentialSequence
+#print axioms hodgeConjecture_fourfold_iff_primitive_of_exponentialSequence
+#print axioms projectiveLineExponentialPackage
+#print axioms projectiveLine_hodgeAt_one_via_exponential
