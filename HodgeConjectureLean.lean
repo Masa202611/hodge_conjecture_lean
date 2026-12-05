@@ -35,5 +35,7 @@ public import HodgeConjectureLean.Frontier.PrismaticFGaugeAndBeilinson
 public import HodgeConjectureLean.Frontier.MirrorCalibratedAndLawson
 public import HodgeConjectureLean.Frontier.CrossDisciplinaryHodgeEngines
 public import HodgeConjectureLean.Frontier.ExternalFrontierSynthesis2026
+public import HodgeConjectureLean.Frontier.DiagonalAndKuznetsovBottleneck
+public import HodgeConjectureLean.Cases.FermatCubicComplete21D
 public import HodgeConjectureLean.MathlibPR.ExteriorPowerHodgeStarPR
 public import HodgeConjectureLean.MathlibPR.PureHodgeAndSl2PR

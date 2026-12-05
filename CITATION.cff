@@ -7,8 +7,8 @@ authors:
 repository-code: "https://github.com/Masa202611/hodge_conjecture_lean"
 url: "https://github.com/Masa202611/hodge_conjecture_lean"
 license: Apache-2.0
-version: "0.10.0"
-date-released: "2026-12-05"
+version: "0.11.0"
+date-released: "2026-12-06"
 keywords:
   - lean4
   - mathlib4
@@ -24,6 +24,10 @@ keywords:
   - cubic-fourfold
   - lefschetz-11
   - fermat-cubic-fourfold
+  - fermat-405-planes
+  - diagonal-decomposition
+  - kuznetsov-component
+  - l-equivalence
   - gram-certificate
   - reynolds-descent
   - standard-conjectures
