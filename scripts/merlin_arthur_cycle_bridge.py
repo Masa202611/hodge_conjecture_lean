@@ -227,6 +227,7 @@ def run_self_test() -> None:
         "hassett_C8_2x2": ([[3, 1], [1, 3]], 8),
         "fermat_two_planes_3x3": ([[3, 1, 1], [1, 3, 0], [1, 0, 3]], 21),
         "klein_two_planes_3x3": ([[3, 1, 1], [1, 3, 0], [1, 0, 3]], 21),
+        "split_weil_sixfold_3x3": ([[6, 0, 0], [0, 2, 0], [0, 0, 2]], 24),
     }
     for label, (mat, expected_det) in benchmarks.items():
         cert = build_certificate(label, mat)
@@ -243,19 +244,34 @@ def run_self_test() -> None:
     klein_prim = primitive_gram_from_hyperplane(benchmarks["klein_two_planes_3x3"][0], 0)
     assert klein_prim == [[24, -3], [-3, 24]], f"Unexpected Klein prim Gram: {klein_prim}"
     print("[OK] Klein primitive 2x2 Gram == [[24, -3], [-3, 24]] (det = 567)")
+    weil6_prim = primitive_gram_from_hyperplane(benchmarks["split_weil_sixfold_3x3"][0], 0)
+    assert weil6_prim == [[72, 0], [0, 72]], f"Unexpected Split Weil 6-fold prim Gram: {weil6_prim}"
+    print("[OK] Split Weil 6-fold primitive 2x2 Gram == [[72, 0], [0, 72]] (det = 5184)")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Merlin-Arthur Hodge Gram certificate generator")
     parser.add_argument("--self-test", action="store_true", help="Run exact benchmark verification")
-    parser.add_argument("--emit-klein", action="store_true", help="Emit Lean 4 certificate tables for Klein cubic fourfold")
+    parser.add_argument(
+        "--emit-klein",
+        action="store_true",
+        help="Emit Lean 4 certificate tables for Klein cubic fourfold",
+    )
+    parser.add_argument(
+        "--emit-weil6",
+        action="store_true",
+        help="Emit Lean 4 certificate tables for split Weil abelian sixfold",
+    )
     args = parser.parse_args()
 
-    if args.self_test or not args.emit_klein:
+    if args.self_test or (not args.emit_klein and not args.emit_weil6):
         run_self_test()
     if args.emit_klein:
         print()
         print(emit_lean_certificate("klein", [[3, 1, 1], [1, 3, 0], [1, 0, 3]], include_primitive=True))
+    if args.emit_weil6:
+        print()
+        print(emit_lean_certificate("weil6", [[6, 0, 0], [0, 2, 0], [0, 0, 2]], include_primitive=True))
 
 
 if __name__ == "__main__":

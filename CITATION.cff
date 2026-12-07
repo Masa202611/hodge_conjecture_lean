@@ -7,7 +7,7 @@ authors:
 repository-code: "https://github.com/Masa202611/hodge_conjecture_lean"
 url: "https://github.com/Masa202611/hodge_conjecture_lean"
 license: Apache-2.0
-version: "0.12.0"
+version: "0.13.0"
 date-released: "2026-12-07"
 keywords:
   - lean4
@@ -36,3 +36,9 @@ keywords:
   - gram-certificate
   - reynolds-descent
   - standard-conjectures
+  - markman-secant-sheaves
+  - split-weil-sixfold
+  - generalized-kummer
+  - fourier-mukai
+  - tannakian-frobenius
+  - abelian-powers
