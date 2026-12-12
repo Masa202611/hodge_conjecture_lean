@@ -1,4 +1,4 @@
-# Scholarly Attribution, Prior Art & Reference Registry (`v0.1.0`–`v0.14.0`)
+# Scholarly Attribution, Prior Art & Reference Registry (`v0.1.0`–`v0.15.0`)
 
 > [!IMPORTANT]
 > **Originality, Attribution & Non-Appropriation Policy**  
@@ -47,6 +47,9 @@
 | **Farhad Babaee & June Huh** | 2017 (*J. Eur. Math. Soc.*) | Failure of the effective/positive current cone alone to generate all Hodge classes (necessity of signed `Z^+ - Z^-` differences). | `MirrorCalibratedAndLawson.lean` |
 | **Arnaud Beauville, Fedor Bogomolov, Akira Fujiki; Tom Bridgeland** | 1983–1987 / 2007 | BBF quadratic form, Fujiki relation on hyperkähler manifolds, and stability conditions. | `HyperkahlerStandardConjectures.lean`, `MatroidChowAndBridgeland.lean`, `GeneralizedKummerAndFourierMukai.lean` |
 | **Alexander Beilinson; Bhargav Bhatt & Jacob Lurie** | 1980s / 2022 | Beilinson fiber square and prismatic F-gauges / syntomic filtration. | `PrismaticFGaugeAndBeilinson.lean` |
+| **Yuri G. Zarhin** | Classical (*Minuscule Weights*) | Minuscule weights constraint (`∈ {-1, 0, 1}`) on abelian varieties. | `MotivicEntropyAndMinusculeRigidity.lean` |
+| **Fedor Bogomolov & Daniel Guan** | 1995–2001 | Non-Kähler irreducible holomorphic symplectic (Bogomolov–Guan) manifolds lacking Kähler polarizations. | `MotivicEntropyAndMinusculeRigidity.lean` |
+| **Claude Shannon** | 1948 (*Bell Syst. Tech. J.* 27) | Information-theoretic data-processing monotonicity (cross-domain inspiration for `hodgeDefect`). | `MotivicEntropyAndMinusculeRigidity.lean` |
 | **Olivier Debarre & Claire Voisin** | 2010 (*Acta Math.* 205) | Hyperkähler fourfolds `X_6^sigma` associated to cubic trivectors `sigma in Alt^3 V_{10}^*`. | `GeneralizedHodgeConiveau.lean` |
 
 ---
@@ -56,7 +59,11 @@
 | Author(s) | Year / Identifier | Paper Title / Topic | Core Contribution Credited to Original Author(s) | Module(s) Formalized |
 | :--- | :--- | :--- | :--- | :--- |
 | **Eyal Markman** | 2025–2026 (`arXiv:2502.03415`, `arXiv:2509.23403`, ICM 2026) | Secant sheaves, monodromy orbits & Hodge Conjecture for abelian fourfolds and split Weil sixfolds | Lifting a single `K_0` secant-sheaf class and generating the Weil subspace via monodromy orbits; Lefschetz-only obstruction ("Clifford vs. magic"). | `MarkmanWeilFourfold.lean`, `MarkmanICM2026SplitWeilSixfold.lean` |
-| **Salvatore Floccari & Lie Fu** | Oct 2026 (`arXiv:2610.31740`) | Hodge conjecture for generalized Kummer hyper-Kähler varieties and their powers | Resolution for `Kum^n` (`dim 4k` and `n+1` prime) via BBF lattice and abelian/Kummer reductions. | `HyperkahlerStandardConjectures.lean`, `ExternalFrontierSynthesis2026.lean`, `GeneralizedKummerAndFourierMukai.lean` |
+| **Salvatore Floccari & Lie Fu** | Oct & Dec 2026 (`arXiv:2610.31740`, `arXiv:2612.14964`) | Hodge conjecture for generalized Kummer hyper-Kähler varieties (both `4 | dim` and conceptual `4 ∤ dim` cases) and their powers | Resolution across all `Kum^n` parity cases via BBF lattice, parity-doubling transfers, and abelian/Kummer reductions. | `HyperkahlerStandardConjectures.lean`, `ExternalFrontierSynthesis2026.lean`, `GeneralizedKummerAndFourierMukai.lean`, `ParityDoublingAndResonance.lean` |
+| **Elena Sammarco** | Dec 2026 (`arXiv:2612.06713`) | The geometry of a Verra fourfold through its Pfaffian cubic model | Explicit birational map from Pfaffian cubic fourfolds and two rational surface families exchanged by the covering involution. | `PfaffianVerraAndIntegralRC.lean` |
+| **Wenchuan Hu & Peihan Wu** | Nov 2026 (`arXiv:2612.11775`) | The integral Hodge conjecture for one-cycles on rationally connected varieties | Integral 1-cycle algebraicity including torsion classes on smooth projective rationally connected varieties in all dimensions. | `PfaffianVerraAndIntegralRC.lean` |
+| **Matt Broe & Ruofan Jiang** | Nov 2026 (`arXiv:2611.30237`) | The Tate conjecture for abelian fourfolds | `l`-adic monodromy classification, Zarhin minuscule weights up to dimension 4, and Tate conjecture over finitely generated fields. | `MotivicEntropyAndMinusculeRigidity.lean` |
+| **Nikon Kurnosov & Ángel David Ríos Ortiz** | Oct 2026 (`arXiv:2611.01210`) | Hodge theory and topology of Bogomolov–Guan manifolds | Hodge structures and non-Kähler obstruction analysis on Bogomolov–Guan IHS manifolds. | `MotivicEntropyAndMinusculeRigidity.lean` |
 | **Xueqing Wen & Yaoxiong Wen** | Dec 2026 (`arXiv:2612.01140`) | Hodge conjecture for `Kum^n`-type hyper-Kähler varieties (odd `n`) | Equivariant localization and Fourier–Mukai kernels for remaining odd-dimensional Kummer varieties. | `ExternalFrontierSynthesis2026.lean`, `GeneralizedKummerAndFourierMukai.lean` |
 | **Thomas Foster** | Dec 2025 (`arXiv:2512.04114`) | Lefschetz standard conjecture criteria on hyper-Kähler varieties | BBF–Lefschetz transfer mechanisms across hyperkähler families. | `ExternalFrontierSynthesis2026.lean`, `GeneralizedKummerAndFourierMukai.lean` |
 | **Will Donovan, Chengxi Wang & Nantao Zhang** | Nov 2026 (`arXiv:2611.04118`) | D-equivalence conjecture for generalized Kummer hyper-Kähler varieties | Derived/Fourier–Mukai equivalence across birational `Kum^n` models. | `GeneralizedKummerAndFourierMukai.lean` |
@@ -81,7 +88,7 @@
 
 ---
 
-## 4. Version-by-Version Release Attribution Summary (`v0.1.0`–`v0.14.0`)
+## 4. Version-by-Version Release Attribution Summary (`v0.1.0`–`v0.15.0`)
 
 - **`v0.1.0`–`v0.7.0` (23 Core & Phase D Modules + 2 Mathlib4 PR Staging Modules)**: Formalizes foundations due to **W. V. D. Hodge**, **S. Lefschetz**, **A. Grothendieck**, **P. Deligne**, **A. Weil**, **C. Voisin**, **E. Markman**, **M. Kuga & I. Satake**, **C. Schoen**, **Y. André**, **E. Cattani–P. Deligne–A. Kaplan**, **K. Adiprasito–J. Huh–E. Katz**, **P. Brändén–J. Huh**, **F. Brown–C. Dupont**, **A. Dan–I. Kaur**, **S. Floccari–L. Fu**, **B. van Geemen–A. Rapagnetta**, **F. Harvey–H. B. Lawson Jr.**, **F. Babaee–J. Huh**, **A. Beilinson**, **B. Bhatt–J. Lurie**, **A. Mostaed**, and upstream `Mathlib4` APIs by **Kirill Kondrashov & Oliver Nash** (`leanprover-community/mathlib4`).
 - **`v0.8.0`–`v0.9.0` (Real Geometry $\mathbb{P}^1(\mathbb{C})$, Smooth Cubic Fourfold & Exponential `(1,1)`)**: Formalizes **B. Hassett** (2000), **S. Lefschetz** (1924), **S. Eilenberg & N. Steenrod** (1952), **H. Cartan & J.-P. Serre** (1950s), and addresses **Paul Lezert**'s real-geometry `P^1(C)` benchmark.
@@ -90,3 +97,4 @@
 - **`v0.12.0` (2026 Third-Party Guards, O-Minimal Phases & Smooth Klein Fourfold)**: Formalizes **J. C. Ottem**, **Y. Lekili–N. Sheridan** (`arXiv:2610.30976`), **P. Engel–O. de Gaay Fortman–S. Schreieder** (`arXiv:2507.15704`), **G. Baldi–B. Klingler–E. Ullmo** (`arXiv:2502.03071`), **P. Griffiths** (`arXiv:2510.01155`), and **M. Pastrana–R. Villaflor** (`arXiv:2611.29763`).
 - **`v0.13.0` (Split Weil Sixfolds, Generalized Kummer & Tannakian Frobenius)**: Formalizes **E. Markman** (`arXiv:2502.03415`, `arXiv:2509.23403`, ICM 2026), **C. Schoen** (1988), **S. Floccari–L. Fu** (`arXiv:2610.31740`), **X. Wen–Y. Wen** (`arXiv:2612.01140`), **W. Donovan–C. Wang–N. Zhang** (`arXiv:2611.04118`), **Y. Lekili–N. Sheridan** (`arXiv:2610.30976`), **S. Harashita** (`arXiv:2610.01731`), and **T. Agugliaro** (2025).
 - **`v0.14.0` (Derived Torelli, `C_14`/Verra, Grothendieck Coniveau & `P^1` Sheaf Comparison)**: Formalizes **H. Guo–R. Zhang** (`arXiv:2611.01716`), **F. Russo–G. Staglianò** (`arXiv:2611.40083`), **S. K. Singh** (`arXiv:2611.39155`), **F. Galluzzi–B. van Geemen** (`arXiv:2611.15908`), **W. V. D. Hodge** (1950/1952), **A. Grothendieck** (1969), **R. Akazawa** (`arXiv:2611.04602`), **O. Debarre–C. Voisin** (2010), **Paul Lezert**, and community Generalized Hodge benchmarks (**`hodge-computer/statement`**, **`Soodok/HodgeStatement`**, **`lean-dojo/LeanMillenniumPrizeProblems`**).
+- **`v0.15.0` (Parity-Doubling Resonance, Sammarco Involution Split, Motivic Defect Entropy & Dec 2026 Frontier)**: Formalizes **Salvatore Floccari & Lie Fu** (`arXiv:2612.14964`, `arXiv:2610.31740`), **Xueqing Wen & Yaoxiong Wen** (`arXiv:2612.01140`), **Elena Sammarco** (`arXiv:2612.06713`), **Federica Galluzzi & Bert van Geemen** (`arXiv:2611.15908`), **Wenchuan Hu & Peihan Wu** (`arXiv:2612.11775`), **Philip Engel–Olivier de Gaay Fortman–Stefan Schreieder** (`arXiv:2507.15704`), **Matt Broe & Ruofan Jiang** (`arXiv:2611.30237`), **Yuri G. Zarhin**, **Nikon Kurnosov & Ángel David Ríos Ortiz** (`arXiv:2611.01210`), **Fedor Bogomolov & Daniel Guan**, and cross-domain inspiration from **Claude Shannon** (`1948` data-processing monotonicity).

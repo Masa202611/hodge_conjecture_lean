@@ -1,6 +1,6 @@
 # External Hodge Conjecture Frontier Watch (arXiv math.AG & Lean 4 Ecosystem)
 
-> **Last Refreshed (UTC)**: `2026-12-05 07:09 UTC`  
+> **Last Refreshed (UTC)**: `2026-12-12 02:38 UTC`  
 > **Generator**: [scripts/hodge_literature_watch.py](../scripts/hodge_literature_watch.py) (automated weekly watch + curated synthesis)  
 > **Scope**: Tracks external mathematical breakthroughs and Lean 4 formalizations relevant to the Hodge Conjecture so verified mechanisms can be continuously folded into `HodgeConjectureLean`.
 
@@ -42,21 +42,21 @@ flowchart LR
 
 | Date | arXiv ID | Title | Authors | Focus Summary |
 | :--- | :--- | :--- | :--- | :--- |
-| 2026-12-01 | [2612.01140](https://arxiv.org/abs/2612.01140) | On the Hodge conjecture for hyper-Kähler varieties of $\mathrm{Kum}^n$-type of $n$ odd case | Xueqing Wen, Yaoxiong Wen | Recently, Floccari and Fu proved the Hodge conjecture for hyper-Kähler varieties of generalized Kummer type... |
+| 2026-12-09 | [2612.14966](https://arxiv.org/abs/2612.14966) | The Diamond of Integrability | Peter Koroteev | Oper flags describe nine type-A families with rational, trigonometric, or elliptic dependence on positions ... |
+| 2026-12-09 | [2612.14964](https://arxiv.org/abs/2612.14964) | On the Hodge conjecture for hyper-Kähler varieties of generalized Kummer type of dimension n... | Salvatore Floccari, Lie Fu | Our recent work proves the Hodge conjecture for powers of hyper-Kähler varieties of generalized Kummer type... |
+| 2026-12-04 | [2612.06713](https://arxiv.org/abs/2612.06713) | The geometry of a Verra fourfold through its Pfaffian cubic model | Elena Sammarco | We exhibit explicit cubic forms defining a birational map from a general Pfaffian cubic fourfold $X$ in $\m... |
+| 2026-12-01 | [2612.01140](https://arxiv.org/abs/2612.01140) | On the Hodge conjecture for hyper-Kähler varieties of generalized Kummer type: the remaining... | Xueqing Wen, Yaoxiong Wen | Recently, Floccari and Fu proved the Hodge conjecture for hyper-Kähler varieties of generalized Kummer type... |
 | 2026-11-30 | [2611.41331](https://arxiv.org/abs/2611.41331) | Approximation of sections over real curves | Peihan Wu | We study approximation of sections over smooth projective real curves for proper flat regular models with s... |
 | 2026-11-29 | [2611.40083](https://arxiv.org/abs/2611.40083) | Some rational cubic fourfolds containing a plane and their associated K3 surfaces | Francesco Russo, Giovanni Staglianò | We give geometric descriptions of general members of the irreducible divisors $\mathcal S_δ\subset\mathcal ... |
 | 2026-11-28 | [2611.39155](https://arxiv.org/abs/2611.39155) | Rationality of cubic fourfolds containing a plane | Sumit K Singh | Let \(X\) be a smooth complex cubic fourfold containing a plane. We prove that \(X\) is rational if and onl... |
 | 2026-11-24 | [2611.32494](https://arxiv.org/abs/2611.32494) | Integral Hodge/Tate conjecture of quotients via weak approximation | Yang Cao, Zhiyu Tian | For a finite group acting on a smooth projective separably rationally connected variety over an algebraical... |
 | 2026-11-23 | [2611.30237](https://arxiv.org/abs/2611.30237) | The Tate conjecture for abelian fourfolds | Matt Broe, Ruofan Jiang | We prove the Tate conjecture for non-CM and non-ordinary abelian fourfolds over positive characteristic fun... |
 | 2026-11-22 | [2611.29763](https://arxiv.org/abs/2611.29763) | Hodge cycles of Klein hypersurfaces | Mario Pastrana, Roberto Villaflor | We study the space of Hodge cycles on Klein varieties. Relating it to the Hodge characters in a covering Fe... |
+| 2026-11-20 | [2612.11775](https://arxiv.org/abs/2612.11775) | The integral Hodge conjecture for one-cycles on rationally connected varieties | Wenchuan Hu, Peihan Wu | We prove the integral Hodge conjecture for one-cycles on smooth projective rationally connected complex var... |
 | 2026-11-12 | [2611.16593](https://arxiv.org/abs/2611.16593) | A locally complete family of Kummer type hyperkähler fourfolds | Franco Giovenzana, Andrés Rojas, Jieao Song | We construct a 4-dimensional family of projective hyperkähler fourfolds of Kummer type. A general member of... |
 | 2026-11-11 | [2611.15908](https://arxiv.org/abs/2611.15908) | Some families of birational cubic and Verra fourfolds | Federica Galluzzi, Bert Van Geemen | We study the birational relationship between cubic fourfolds and Verra fourfolds, which are double covers o... |
 | 2026-11-10 | [2611.14747](https://arxiv.org/abs/2611.14747) | Cubic fourfolds with a symplectic involution from finite Prym data | Lucas Li Bassi | We reconstruct smooth cubic fourfolds with a symplectic involution through classical interpolation of smoot... |
 | 2026-11-04 | [2611.05915](https://arxiv.org/abs/2611.05915) | Categorical Torelli and Fourier-Mukai partners of hypersurfaces | Xun Lin, Shizhuo Zhang | Let $X\subset\PP^{M-1}$ be a smooth hypersurface of degree $d<M$, and let $\Ku(X)$ be its Kuznetsov compone... |
-| 2026-11-03 | [2611.04602](https://arxiv.org/abs/2611.04602) | K3 Categories and Mukai Homomorphisms for Debarre-Voisin Varieties | Ryo Akazawa | Let $M=X_6^σ$ be a smooth Debarre-Voisin hyperkähler fourfold and $X=X_3^σ$ the associated smooth hyperplan... |
-| 2026-11-03 | [2611.04118](https://arxiv.org/abs/2611.04118) | D-equivalence conjecture for hyperkähler varieties of generalized Kummer type | Will Donovan, Chengxi Wang, Nantao Zhang | We show that birationally equivalent hyperkähler varieties of generalized Kummer type are derived equivalen... |
-| 2026-11-01 | [2611.01716](https://arxiv.org/abs/2611.01716) | Derived Torelli for Kuznetsov components of cubic fourfolds | Hanfei Guo, Ruxuan Zhang | We prove that every orientation-preserving Hodge isometry between the integral Mukai lattices of the Kuznet... |
-| 2026-10-31 | [2611.01210](https://arxiv.org/abs/2611.01210) | Hodge theory and topology of Bogomolov--Guan manifolds | Nikon Kurnosov, Ángel David Ríos Ortiz | Bogomolov--Guan manifolds are simply connected, irreducible holomorphic symplectic manifolds that are not K... |
 
 ---
 
@@ -64,11 +64,11 @@ flowchart LR
 
 | Repository | Stars | Last Push | Description |
 | :--- | :---: | :--- | :--- |
-| [Soodok/HodgeStatement](https://github.com/Soodok/HodgeStatement) | 0 | 2026-12-04 | Lean 4 formalization of Grothendieck's amended Generalized Hodge Conjecture and the classical Hodge Conject... |
-| [BenFrohman/HODGE](https://github.com/BenFrohman/HODGE) | 1 | 2026-12-03 | Lean 4 formal skeleton of the Hodge conjecture: statement, formal consequences, and the isolated missing co... |
-| [gai-mua/alien-hodge-motives-iv](https://github.com/gai-mua/alien-hodge-motives-iv) | 0 | 2026-12-03 | Alien Hodge Motives IV: Spectral Transfer and the Hodge Standard Conjecture in Positive Characteristic. Pap... |
-| [gai-mua/alien-hodge-motives-ii](https://github.com/gai-mua/alien-hodge-motives-ii) | 0 | 2026-12-03 | Alien Hodge Motives II: Unitarity, Temperedness and the Hodge-Type Standard Conjecture. Paper, Lean 4 compa... |
-| [BenFrohman/TateConjecture](https://github.com/BenFrohman/TateConjecture) | 0 | 2026-12-03 | Lean 4 skeleton of the Tate conjecture: statement only. Does not prove Tate. Does not prove Hodge. Author: ... |
-| [hodge-computer/statement](https://github.com/hodge-computer/statement) | 7 | 2026-12-02 | Lean formalization of Grothendieck's generalized Hodge conjecture and the classical Hodge conjecture. |
-| [H0-LawJik/hodgeconjecture](https://github.com/H0-LawJik/hodgeconjecture) | 1 | 2026-11-29 | Lean 4 formalization of the Hodge conjecture, machine-checked, built in public by people and coding agents |
-| [chengzhouSAMA/fermat-hodge-counts](https://github.com/chengzhouSAMA/fermat-hodge-counts) | 0 | 2026-11-28 | Primitive Hodge numbers of Fermat hypersurfaces: floor-criterion counts, two independent implementations, a... |
+| [BenFrohman/HODGE](https://github.com/BenFrohman/HODGE) | 1 | 2026-12-10 | Lean 4 formal skeleton of the Hodge conjecture: statement, formal consequences, and the isolated missing co... |
+| [BenFrohman/TateConjecture](https://github.com/BenFrohman/TateConjecture) | 0 | 2026-12-10 | Lean 4 skeleton of the Tate conjecture: statement only. Does not prove Tate. Does not prove Hodge. Author: ... |
+| [H0-LawJik/hodgeconjecture](https://github.com/H0-LawJik/hodgeconjecture) | 1 | 2026-12-07 | Lean 4 formalization of the Hodge conjecture, machine-checked, built in public by people and coding agents |
+| [gai-mua/alien-hodge-motives-iv](https://github.com/gai-mua/alien-hodge-motives-iv) | 0 | 2026-12-07 | Alien Hodge Motives IV: Spectral Transfer and the Hodge Standard Conjecture in Positive Characteristic. Pap... |
+| [gai-mua/alien-hodge-motives-ii](https://github.com/gai-mua/alien-hodge-motives-ii) | 0 | 2026-12-07 | Alien Hodge Motives II: Unitarity, Temperedness and the Hodge-Type Standard Conjecture. Paper, Lean 4 compa... |
+| [gai-mua/alien-hodge-motives-v](https://github.com/gai-mua/alien-hodge-motives-v) | 0 | 2026-12-07 | Alien Hodge Motives V: The Lefschetz Tide. Motivic moduli stacks, motivic anabelian geometry, and the Lefsc... |
+| [drakestapleton/omega-hodge](https://github.com/drakestapleton/omega-hodge) | 0 | 2026-12-06 | Pure Seeded Omega (OM-2) + Lean 4 Hodge Conjecture (Algebraic Cycles Collider) mirror from omega-principia |
+| [baobao1044/HodgeLean](https://github.com/baobao1044/HodgeLean) | 0 | 2026-12-06 | Formal Lean 4 Benchmark for the Hodge Conjecture: 6 Disproofs, 14 Reverse-Engineered Lock Theorems & Nonlin... |

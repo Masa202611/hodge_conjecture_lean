@@ -230,6 +230,7 @@ def run_self_test() -> None:
         "split_weil_sixfold_3x3": ([[6, 0, 0], [0, 2, 0], [0, 0, 2]], 24),
         "hassett_C14_2x2": ([[3, 4], [4, 10]], 14),
         "verra_fourfold_3x3": ([[12, 2, 4], [2, 2, 0], [4, 0, 2]], 8),
+        "sammarco_verra_involution_3x3": ([[12, 4, 4], [4, 6, 2], [4, 2, 6]], 256),
     }
     for label, (mat, expected_det) in benchmarks.items():
         cert = build_certificate(label, mat)
@@ -249,6 +250,11 @@ def run_self_test() -> None:
     weil6_prim = primitive_gram_from_hyperplane(benchmarks["split_weil_sixfold_3x3"][0], 0)
     assert weil6_prim == [[72, 0], [0, 72]], f"Unexpected Split Weil 6-fold prim Gram: {weil6_prim}"
     print("[OK] Split Weil 6-fold primitive 2x2 Gram == [[72, 0], [0, 72]] (det = 5184)")
+    sam_mat = benchmarks["sammarco_verra_involution_3x3"][0]
+    perm = (0, 2, 1)
+    sam_swapped = [[sam_mat[perm[i]][perm[j]] for j in range(3)] for i in range(3)]
+    assert sam_swapped == sam_mat, f"Sammarco matrix not tau-invariant: {sam_swapped}"
+    print("[OK] Sammarco Verra 3x3 Gram == [[12,4,4],[4,6,2],[4,2,6]] is tau-invariant (det = 256)")
 
 
 def main() -> None:
@@ -274,10 +280,19 @@ def main() -> None:
         action="store_true",
         help="Emit Lean 4 certificate tables for smooth Verra fourfold",
     )
+    parser.add_argument(
+        "--emit-sammarco",
+        action="store_true",
+        help="Emit Lean 4 certificate tables for Sammarco involution Verra fourfold",
+    )
     args = parser.parse_args()
 
     if args.self_test or (
-        not args.emit_klein and not args.emit_weil6 and not args.emit_c14 and not args.emit_verra
+        not args.emit_klein
+        and not args.emit_weil6
+        and not args.emit_c14
+        and not args.emit_verra
+        and not args.emit_sammarco
     ):
         run_self_test()
     if args.emit_klein:
@@ -292,6 +307,9 @@ def main() -> None:
     if args.emit_verra:
         print()
         print(emit_lean_certificate("verra", [[12, 2, 4], [2, 2, 0], [4, 0, 2]], include_primitive=True))
+    if args.emit_sammarco:
+        print()
+        print(emit_lean_certificate("sammarco", [[12, 4, 4], [4, 6, 2], [4, 2, 6]], include_primitive=True))
 
 
 if __name__ == "__main__":

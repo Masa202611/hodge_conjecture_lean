@@ -7,7 +7,7 @@ authors:
 repository-code: "https://github.com/Masa202611/hodge_conjecture_lean"
 url: "https://github.com/Masa202611/hodge_conjecture_lean"
 license: Apache-2.0
-version: "0.14.0"
+version: "0.15.0"
 date-released: "2026-12-12"
 keywords:
   - lean4
@@ -48,6 +48,11 @@ keywords:
   - generalized-hodge-conjecture
   - coniveau-filtration
   - cech-singular-comparison
+  - parity-doubling
+  - sammarco-verra-fourfold
+  - integral-hodge-rationally-connected
+  - motivic-defect-entropy
+  - bogomolov-guan-barrier
 references:
   - type: software
     title: "The Mathlib4 Mathematical Library"
@@ -148,3 +153,46 @@ references:
         given-names: "Nick"
     year: 2026
     url: "https://arxiv.org/abs/2610.30976"
+  - type: article
+    title: "On the Hodge conjecture for hyper-Kähler varieties of generalized Kummer type of dimension not divisible by 4"
+    authors:
+      - family-names: "Floccari"
+        given-names: "Salvatore"
+      - family-names: "Fu"
+        given-names: "Lie"
+    year: 2026
+    url: "https://arxiv.org/abs/2612.14964"
+  - type: article
+    title: "The geometry of a Verra fourfold through its Pfaffian cubic model"
+    authors:
+      - family-names: "Sammarco"
+        given-names: "Elena"
+    year: 2026
+    url: "https://arxiv.org/abs/2612.06713"
+  - type: article
+    title: "The integral Hodge conjecture for one-cycles on rationally connected varieties"
+    authors:
+      - family-names: "Hu"
+        given-names: "Wenchuan"
+      - family-names: "Wu"
+        given-names: "Peihan"
+    year: 2026
+    url: "https://arxiv.org/abs/2612.11775"
+  - type: article
+    title: "The Tate conjecture for abelian fourfolds"
+    authors:
+      - family-names: "Broe"
+        given-names: "Matt"
+      - family-names: "Jiang"
+        given-names: "Ruofan"
+    year: 2026
+    url: "https://arxiv.org/abs/2611.30237"
+  - type: article
+    title: "Hodge theory and topology of Bogomolov--Guan manifolds"
+    authors:
+      - family-names: "Kurnosov"
+        given-names: "Nikon"
+      - family-names: "Ríos Ortiz"
+        given-names: "Ángel David"
+    year: 2026
+    url: "https://arxiv.org/abs/2611.01210"
