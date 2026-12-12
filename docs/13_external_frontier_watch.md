@@ -20,16 +20,19 @@
 | `arXiv:2610.01731` (Oct 2026) | S. Harashita | Explicit Standard Conjecture of Hodge Type for Hermitian varieties with `p`-adic descent | `gramMatrix_det_ne_zero_of_posDef` + `linearIndependent_iff_gramMatrix_det_ne_zero_of_posDef` (exact equivalence between Hodge positivity and invertible Gram certificates) |
 | `arXiv:2507.15704` (updated 2026) & `arXiv:2611.32494` | P. Engel, O. de Gaay Fortman, S. Schreieder; Y. Cao, Z. Tian | Matroidal obstructions to the *integral* Hodge conjecture on abelian varieties & cubic 3-folds; integral quotient 1-cycles via weak approximation | `mem_range_cl_of_pos_nsmul` & `integral_quotient_obstruction_vanishes_over_Q` separating `ℤ`-torsion/matroid obstructions from `ℚ`-algebraicity |
 | `arXiv:2512.01968` (Mar 2026) | S. Billi, L. Li Bassi | `L`-equivalence vs isomorphism/`D`-equivalence for very general cubic fourfolds and HK manifolds | Motivates Fourier-Mukai correspondence invariance (`AlgebraicCorrespOp`) and explicit smooth cubic fourfold `V(F)` schemes |
+| `arXiv:2610.10509` & `arXiv:2403.10198v2` (2025–2026) | J. Hotchkiss; K. Kok, L. Zhou; S. Schreieder | Absence of Chow diagonal decomposition for very general `d ≥ 5` hypersurfaces via functorial refined unramified cohomology | `RefinedUnramifiedObstructionData` (6th No-Go Barrier) bypassed on the `(p, p)` passband via `HodgeBandPassProjector` ([UnramifiedDiagonalAndBandPass.lean](../HodgeConjectureLean/Frontier/UnramifiedDiagonalAndBandPass.lean)) |
+| `arXiv:2510.21562`, `arXiv:2504.13607`, `arXiv:2011.06563` & `arXiv:1710.04644` | T. Agugliaro; S. Floccari, L. Fu; J. S. Milne; G. Tabuada | Standard Conjecture of Hodge Type for abelian threefold/prime powers, discriminant-1 Weil via singular `OG6`, finite-field & TP standard conjectures | `RatLDLtFactor`, `ratLDLt_kronecker`, & `standardGap_zero_of_anisotropic_pairing` collapsing `standardConjectureGap` ([TensorPowerHodgePositivityAndOG6.lean](../HodgeConjectureLean/Frontier/TensorPowerHodgePositivityAndOG6.lean)) |
+| `arXiv:2605.30418`, `arXiv:2504.00865`, `arXiv:2502.19988` & `arXiv:2312.12363` | R. Angius, R. Volpato; B. Klingler, S. Tayou; H. Movasati; R. Kloosterman | Non-invertible topological defect lines (TDLs) on CY Hodge/CM loci, Zilber–Pink beyond `ℚ-bar`, Gauss–Manin leaf schemes & `k ≥ 5` counterexamples | `TopologicalDefectFusionAlgebra` (single-seed resolution without invertibility) & `kloosterman_k_ge_five_forces_atypical_phase` ([GeneralizedSymmetryDefectFusion.lean](../HodgeConjectureLean/Frontier/GeneralizedSymmetryDefectFusion.lean)) |
 | `hodge-computer/statement`, `H0-LawJik/hodgeconjecture`, `Soodok/HodgeStatement`, `BenFrohman/HODGE`, `chengzhouSAMA/fermat-hodge-counts` | Lean 4 community | Formalized Hodge/Generalized Hodge statements, skeleton reductions, Fermat hypersurface primitive Hodge counts | Verified `HodgeConjectureAt`, `ExternalFrontier2026`, `FermatCubicFourfoldPlanes`, zero-`sorry` `#print axioms`, and mathlib4 PRs `#46705`, `#46875` |
 
 ```mermaid
 flowchart LR
   FF["Floccari-Fu 2610.31740 & Ningyi Li 2609.27916 (Kum^n & CM Powers)"] -->|"Product spanning"| KP["KunnethProductPiece & hodgeConjectureAt_of_kunneth_span"]
   WW["Wen-Wen 2612.01140, Foster 2512.04114 & vG-R 2607.18341 (FM Kernels)"] -->|"Cycle-commuting transfer"| CT["CorrespondenceTransfer & Chain Rule"]
-  HA["Harashita 2610.01731 (Standard Conjecture of Hodge Type)"] -->|"Pos-def iff det != 0"| GC["linearIndependent_iff_gramMatrix_det_ne_zero_of_posDef"]
-  EF["Engel-Fortman-Schreieder 2507.15704 & Cao-Tian 2611.32494"] -->|"Integral vs Rational split"| IQ["mem_range_cl_of_pos_nsmul & Q-spanning"]
-  PV["Pastrana-Villaflor 2611.29763 & Russo-Stagliano 2611.40083 (Fermat & Cubic 4-Folds)"] -->|"Explicit hypersurface schemes"| FC["CubicFourfoldPlane & FermatCubicFourfoldPlanes"]
-  KP --> EF_MOD["HodgeConjectureLean.ExternalFrontier2026"]
+  HA["Harashita 2610.01731, Agugliaro 2510.21562 & OG6 2504.13607"] -->|"Kronecker LDL^T & Anisotropy"| GC["ratLDLt_kronecker & standardGap_zero"]
+  EF["Hotchkiss 2610.10509, Kok-Zhou 2403.10198 & EF-S 2507.15704"] -->|"Unramified Stop-Band vs Passband"| IQ["HodgeBandPassProjector & Q-spanning"]
+  AV["Angius-Volpato 2605.30418, Kloosterman 2312.12363 & P-V 2611.29763"] -->|"TDL Fusion & k>=5 Guard"| FC["TopologicalDefectFusionAlgebra & Phase Guard"]
+  KP --> EF_MOD["HodgeConjectureLean Frontier Suite (57 Modules)"]
   CT --> EF_MOD
   GC --> EF_MOD
   IQ --> EF_MOD
