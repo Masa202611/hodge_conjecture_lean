@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Masa / HodgeConjectureLean Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: HodgeConjectureLean Contributors
+-/
 module
 
 public import HodgeConjectureLean.Basic.HodgeStructure
@@ -43,5 +48,8 @@ public import HodgeConjectureLean.Frontier.GeneralizedKummerAndFourierMukai
 public import HodgeConjectureLean.Frontier.TannakianFrobeniusAndAbelianPowers
 public import HodgeConjectureLean.Cases.FermatCubicComplete21D
 public import HodgeConjectureLean.Cases.KleinCoverFourfoldDescent
+public import HodgeConjectureLean.Frontier.CubicFourfoldKuznetsovTorelli
+public import HodgeConjectureLean.Frontier.GeneralizedHodgeConiveau
+public import HodgeConjectureLean.Cases.ProjectiveLineSheafComparison
 public import HodgeConjectureLean.MathlibPR.ExteriorPowerHodgeStarPR
 public import HodgeConjectureLean.MathlibPR.PureHodgeAndSl2PR

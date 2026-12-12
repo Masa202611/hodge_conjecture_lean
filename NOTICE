@@ -1,25 +1,47 @@
 hodge_conjecture_lean
 Copyright (c) 2026 Masa / HodgeConjectureLean Contributors
+Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+================================================================================
+ATTRIBUTION, PRIOR ART, AND ORIGINALITY NOTICE (Apache-2.0 Section 4(d))
+================================================================================
 
-Third-Party Attributions & Dependencies:
-1. Lean 4 Theorem Prover
-   Copyright (c) Lean FRO, LLC and Microsoft Corporation
-   License: Apache License 2.0
-   Source: https://github.com/leanprover/lean4
+1. No Claim of Original Mathematical Discovery or Third-Party IP Appropriation
+   The general Hodge Conjecture (Clay Millennium Prize Problem) remains OPEN.
+   This repository contains clean-room Lean 4 / Mathlib4 formalizations,
+   pure-kernel verification certificates, and original Python diagnostic
+   scripts. All underlying mathematical conjectures, theorems, counterexamples,
+   lattice formulas, and research insights belong strictly to their respective
+   original authors, journals, and research organizations credited in
+   ATTRIBUTION_AND_REFERENCES.md and CITATION.cff.
 
-2. Mathlib4
-   Copyright (c) Mathlib4 Contributors
-   License: Apache License 2.0
-   Source: https://github.com/leanprover-community/mathlib4
-   In particular, `HodgeConjectureLean/MathlibPR/ExteriorPowerHodgeStarPR.lean`
-   builds directly upon the public interfaces and definitions in
-   `Mathlib.LinearAlgebra.ExteriorPower.HodgeStar` and `WedgePairing`
-   authored by Kirill Kondrashov and Oliver Nash (Apache License 2.0).
+2. Upstream Open-Source Software & Formalization Foundations
+   - Lean 4 Theorem Prover (`leanprover/lean4`, Apache License 2.0)
+     Copyright (c) Lean FRO, LLC and Microsoft Corporation.
+   - Mathlib4 (`leanprover-community/mathlib4`, Apache License 2.0)
+     Copyright (c) Mathlib4 Contributors / Lean FRO Community.
+     In particular, `HodgeConjectureLean/MathlibPR/ExteriorPowerHodgeStarPR.lean`
+     extends `Mathlib.LinearAlgebra.ExteriorPower.HodgeStar` and `WedgePairing`
+     authored by Kirill Kondrashov and Oliver Nash.
 
-AI-Assistance Transparency Note:
-Lean 4 proof engineering, documentation, and companion Python scripts were
-drafted with AI assistance (Antigravity / Gemini) and mechanically verified
-against `leanprover/lean4:v4.37.0-rc1` with zero `sorry` and zero custom
-axioms (verified via `HodgeConjectureLean/Verify.lean`).
+3. Mathematical Problem Statement & Independent Lean 4 Community Benchmarks
+   - Clay Mathematics Institute (Pierre Deligne, official Hodge Conjecture
+     Millennium Prize problem description, 2000).
+   - Independent Lean 4 Hodge / Tate formalization efforts and workshops whose
+     open architectural benchmarks informed clean-room comparisons (zero
+     copying of third-party code):
+       * `hodge-computer/statement` (Lean 4 Hodge & Generalized Hodge statements)
+       * `Soodok/HodgeStatement` (Lean 4 Grothendieck Generalized Hodge)
+       * `BenFrohman/HODGE` & `BenFrohman/TateConjecture`
+       * `H0-LawJik/hodgeconjecture`
+       * `chengzhouSAMA/fermat-hodge-counts`
+       * `lean-dojo/LeanMillenniumPrizeProblems` & Imperial College London
+         Formal Conjectures Workshop
+       * Paul Lezert (sheaf-vs-singular support-forgetting square discussions on
+         `(P^1(C), C)`)
+
+4. Clean-Room Verification Principle
+   No third-party unlicensed source code or copyrighted paper prose is copied
+   into this repository. All proofs are independently mechanized in Lean 4
+   from Mathlib4 primitives and explicitly cited in each module's docstring and
+   in `ATTRIBUTION_AND_REFERENCES.md`.

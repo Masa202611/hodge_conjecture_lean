@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 title: "hodge_conjecture_lean: Hodge Theory, Structural Reductions, Obstruction Witnesses, and Mathlib4 PR Bridges in Lean 4"
-message: "If you use this Lean 4 formalization repository, please cite it using these metadata."
+message: "If you use this Lean 4 formalization repository, please cite it using these metadata. All original mathematical discoveries, conjectures, counterexamples, and frameworks belong strictly to the original researchers and organizations cited in `references` and `ATTRIBUTION_AND_REFERENCES.md`."
 type: software
 authors:
   - name: "Masa"
 repository-code: "https://github.com/Masa202611/hodge_conjecture_lean"
 url: "https://github.com/Masa202611/hodge_conjecture_lean"
 license: Apache-2.0
-version: "0.13.0"
-date-released: "2026-12-07"
+version: "0.14.0"
+date-released: "2026-12-12"
 keywords:
   - lean4
   - mathlib4
@@ -42,3 +42,109 @@ keywords:
   - fourier-mukai
   - tannakian-frobenius
   - abelian-powers
+  - derived-torelli
+  - hassett-c14
+  - verra-fourfold
+  - generalized-hodge-conjecture
+  - coniveau-filtration
+  - cech-singular-comparison
+references:
+  - type: software
+    title: "The Mathlib4 Mathematical Library"
+    authors:
+      - name: "Mathlib4 Community (Lean FRO)"
+    repository-code: "https://github.com/leanprover-community/mathlib4"
+    license: Apache-2.0
+  - type: article
+    title: "Hodge's general conjecture is false for trivial reasons"
+    authors:
+      - family-names: "Grothendieck"
+        given-names: "Alexander"
+    journal: "Topology"
+    volume: 8
+    year: 1969
+    pages: "299-303"
+  - type: article
+    title: "On the Hodge conjecture for abelian fourfolds and split Weil sixfolds"
+    authors:
+      - family-names: "Markman"
+        given-names: "Eyal"
+    year: 2025
+    url: "https://arxiv.org/abs/2502.03415"
+  - type: article
+    title: "The Hodge conjecture for generalized Kummer hyper-Kähler varieties and their powers"
+    authors:
+      - family-names: "Floccari"
+        given-names: "Salvatore"
+      - family-names: "Fu"
+        given-names: "Lie"
+    year: 2026
+    url: "https://arxiv.org/abs/2610.31740"
+  - type: article
+    title: "On the Hodge conjecture for hyper-Kähler varieties of Kum^n-type of n odd case"
+    authors:
+      - family-names: "Wen"
+        given-names: "Xueqing"
+      - family-names: "Wen"
+        given-names: "Yaoxiong"
+    year: 2026
+    url: "https://arxiv.org/abs/2612.01140"
+  - type: article
+    title: "Derived Torelli for Kuznetsov components of cubic fourfolds"
+    authors:
+      - family-names: "Guo"
+        given-names: "Hanfei"
+      - family-names: "Zhang"
+        given-names: "Ruxuan"
+    year: 2026
+    url: "https://arxiv.org/abs/2611.01716"
+  - type: article
+    title: "Some rational cubic fourfolds containing a plane and their associated K3 surfaces"
+    authors:
+      - family-names: "Russo"
+        given-names: "Francesco"
+      - family-names: "Staglianò"
+        given-names: "Giovanni"
+    year: 2026
+    url: "https://arxiv.org/abs/2611.40083"
+  - type: article
+    title: "Some families of birational cubic and Verra fourfolds"
+    authors:
+      - family-names: "Galluzzi"
+        given-names: "Federica"
+      - family-names: "van Geemen"
+        given-names: "Bert"
+    year: 2026
+    url: "https://arxiv.org/abs/2611.15908"
+  - type: article
+    title: "K3 Categories and Mukai Homomorphisms for Debarre-Voisin Varieties"
+    authors:
+      - family-names: "Akazawa"
+        given-names: "Ryo"
+    year: 2026
+    url: "https://arxiv.org/abs/2611.04602"
+  - type: article
+    title: "Explicit Standard Conjecture of Hodge Type"
+    authors:
+      - family-names: "Harashita"
+        given-names: "Shushi"
+    year: 2026
+    url: "https://arxiv.org/abs/2610.01731"
+  - type: article
+    title: "Hodge cycles of Klein hypersurfaces"
+    authors:
+      - family-names: "Pastrana"
+        given-names: "Mario"
+      - family-names: "Villaflor"
+        given-names: "Roberto"
+    year: 2026
+    url: "https://arxiv.org/abs/2611.29763"
+  - type: article
+    title: "Sign compatibility and homological mirror symmetry guards"
+    authors:
+      - family-names: "Lekili"
+        given-names: "Yankı"
+      - family-names: "Sheridan"
+        given-names: "Nick"
+    year: 2026
+    url: "https://arxiv.org/abs/2610.30976"

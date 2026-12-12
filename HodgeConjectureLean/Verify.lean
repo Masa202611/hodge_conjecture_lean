@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Masa / HodgeConjectureLean Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: HodgeConjectureLean Contributors
+-/
 module
 
 import HodgeConjectureLean
@@ -577,3 +582,46 @@ open HodgeConjectureLean
 #print axioms TannakianFrobenius2026.weil_tannakian_gap_summary
 #print axioms TannakianFrobenius2026.splitWeilSixfoldFrobenius
 #print axioms TannakianFrobenius2026.splitWeilSixfold_tannakian_frobenius_witness
+
+-- Module 39: HodgeConjectureLean.Frontier.CubicFourfoldKuznetsovTorelli
+#print axioms CubicFourfoldKuznetsovTorelli.derivedTorelli_transfers_hodgeConjectureAt_two
+#print axioms CubicFourfoldKuznetsovTorelli.derivedTorelli_orientation_reversal_obstruction
+#print axioms CubicFourfoldKuznetsovTorelli.hassettC14Form_posDef
+#print axioms CubicFourfoldKuznetsovTorelli.hassettC14Model
+#print axioms CubicFourfoldKuznetsovTorelli.hassettC14_hodgeConjecture
+#print axioms CubicFourfoldKuznetsovTorelli.hassettC14_ghostValuation_eq_bot
+#print axioms CubicFourfoldKuznetsovTorelli.hassettC14HyperplaneOnly_not_hodgeConjectureAt_two
+#print axioms CubicFourfoldKuznetsovTorelli.verraForm_posDef
+#print axioms CubicFourfoldKuznetsovTorelli.verraFourfoldModel
+#print axioms CubicFourfoldKuznetsovTorelli.verraFourfold_hodgeConjecture
+#print axioms CubicFourfoldKuznetsovTorelli.verraFourfold_ghostValuation_eq_bot
+#print axioms CubicFourfoldKuznetsovTorelli.c8ToC14TorelliTransfer
+#print axioms CubicFourfoldKuznetsovTorelli.hassettC14_via_derivedTorelli
+#print axioms CubicFourfoldKuznetsovTorelli.verraToKleinTorelliTransfer
+#print axioms CubicFourfoldKuznetsovTorelli.kleinFourfold_via_verraDerivedTorelli
+#print axioms CubicFourfoldKuznetsovTorelli.verraIncomplete_not_hodgeConjectureAt_two
+
+-- Module 40: HodgeConjectureLean.Frontier.GeneralizedHodgeConiveau
+#print axioms GeneralizedHodgeConiveau.isSubHodgeStructure_bot
+#print axioms GeneralizedHodgeConiveau.isSubHodgeStructure_sSup
+#print axioms GeneralizedHodgeConiveau.hodgeConiveau_isSubHodgeStructure
+#print axioms GeneralizedHodgeConiveau.complexify_hodgeConiveau_le_filtration
+#print axioms GeneralizedHodgeConiveau.hodgeConiveau_antitone
+#print axioms GeneralizedHodgeConiveau.hodgeConiveau_middle_eq_hodgeClasses
+#print axioms GeneralizedHodgeConiveau.geometricConiveau_le_hodgeConiveau
+#print axioms GeneralizedHodgeConiveau.generalizedHodge_middle_iff_classical
+#print axioms GeneralizedHodgeConiveau.grothendieckWeight3Hodge
+#print axioms GeneralizedHodgeConiveau.grothendieck1969_naive_intersection_nontrivial
+#print axioms GeneralizedHodgeConiveau.grothendieck1969_hodgeConiveau_one_eq_bot
+#print axioms GeneralizedHodgeConiveau.grothendieck_1969_naive_coniveau_refutation
+#print axioms GeneralizedHodgeConiveau.debarreVoisin_coniveau_collapses_ghostValuations
+
+-- Module 41: HodgeConjectureLean.Cases.ProjectiveLineSheafComparison
+#print axioms ProjectiveLine.cechH0EquivQ
+#print axioms ProjectiveLine.cechH0_finrank_eq_one
+#print axioms ProjectiveLine.cechDelta_surjective
+#print axioms ProjectiveLine.mayerVietorisWindingIso
+#print axioms ProjectiveLine.mayerVietorisWindingIso_one
+#print axioms ProjectiveLine.canonicalProjectiveLineComparisonSquare
+#print axioms ProjectiveLine.projectiveLine_comparison_square_normalized
+#print axioms ProjectiveLine.projectiveLine_realGeometry_hodge_complete

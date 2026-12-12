@@ -228,6 +228,8 @@ def run_self_test() -> None:
         "fermat_two_planes_3x3": ([[3, 1, 1], [1, 3, 0], [1, 0, 3]], 21),
         "klein_two_planes_3x3": ([[3, 1, 1], [1, 3, 0], [1, 0, 3]], 21),
         "split_weil_sixfold_3x3": ([[6, 0, 0], [0, 2, 0], [0, 0, 2]], 24),
+        "hassett_C14_2x2": ([[3, 4], [4, 10]], 14),
+        "verra_fourfold_3x3": ([[12, 2, 4], [2, 2, 0], [4, 0, 2]], 8),
     }
     for label, (mat, expected_det) in benchmarks.items():
         cert = build_certificate(label, mat)
@@ -262,9 +264,21 @@ def main() -> None:
         action="store_true",
         help="Emit Lean 4 certificate tables for split Weil abelian sixfold",
     )
+    parser.add_argument(
+        "--emit-c14",
+        action="store_true",
+        help="Emit Lean 4 certificate tables for Hassett C14 cubic fourfold",
+    )
+    parser.add_argument(
+        "--emit-verra",
+        action="store_true",
+        help="Emit Lean 4 certificate tables for smooth Verra fourfold",
+    )
     args = parser.parse_args()
 
-    if args.self_test or (not args.emit_klein and not args.emit_weil6):
+    if args.self_test or (
+        not args.emit_klein and not args.emit_weil6 and not args.emit_c14 and not args.emit_verra
+    ):
         run_self_test()
     if args.emit_klein:
         print()
@@ -272,6 +286,12 @@ def main() -> None:
     if args.emit_weil6:
         print()
         print(emit_lean_certificate("weil6", [[6, 0, 0], [0, 2, 0], [0, 0, 2]], include_primitive=True))
+    if args.emit_c14:
+        print()
+        print(emit_lean_certificate("c14", [[3, 4], [4, 10]], include_primitive=True))
+    if args.emit_verra:
+        print()
+        print(emit_lean_certificate("verra", [[12, 2, 4], [2, 2, 0], [4, 0, 2]], include_primitive=True))
 
 
 if __name__ == "__main__":
