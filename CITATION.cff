@@ -7,8 +7,8 @@ authors:
 repository-code: "https://github.com/Masa202611/hodge_conjecture_lean"
 url: "https://github.com/Masa202611/hodge_conjecture_lean"
 license: Apache-2.0
-version: "0.15.0"
-date-released: "2026-12-12"
+version: "0.18.0"
+date-released: "2026-12-13"
 keywords:
   - lean4
   - mathlib4
@@ -53,6 +53,15 @@ keywords:
   - integral-hodge-rationally-connected
   - motivic-defect-entropy
   - bogomolov-guan-barrier
+  - renormalization-defect-flow
+  - categorical-torelli-bridge
+  - three-bottleneck-conservation
+  - unramified-cohomology-barrier
+  - kronecker-ldlt-positivity
+  - topological-defect-fusion
+  - perverse-filtration-p-eq-w
+  - bloch-beilinson-normal-functions
+  - clemens-schmid-degeneration
 references:
   - type: software
     title: "The Mathlib4 Mathematical Library"
@@ -196,3 +205,134 @@ references:
         given-names: "Ángel David"
     year: 2026
     url: "https://arxiv.org/abs/2611.01210"
+  - type: article
+    title: "Categorical Torelli and Fourier-Mukai partners of hypersurfaces"
+    authors:
+      - family-names: "Lin"
+        given-names: "Xun"
+      - family-names: "Zhang"
+        given-names: "Shizhuo"
+    year: 2026
+    url: "https://arxiv.org/abs/2611.05915"
+  - type: article
+    title: "Cubic fourfolds with a symplectic involution from finite Prym data"
+    authors:
+      - family-names: "Li Bassi"
+        given-names: "Lucas"
+    year: 2026
+    url: "https://arxiv.org/abs/2611.14747"
+  - type: article
+    title: "The Rationality Problem for Hypersurfaces of Degree at Least Five"
+    authors:
+      - family-names: "Hotchkiss"
+        given-names: "James"
+    year: 2026
+    url: "https://arxiv.org/abs/2610.10509"
+  - type: article
+    title: "On the functoriality of refined unramified cohomology"
+    authors:
+      - family-names: "Kok"
+        given-names: "Kees"
+      - family-names: "Zhou"
+        given-names: "Lin"
+    year: 2025
+    url: "https://arxiv.org/abs/2403.10198"
+  - type: article
+    title: "Standard Conjecture of Hodge Type for abelian threefold and prime powers"
+    authors:
+      - family-names: "Agugliaro"
+        given-names: "Tommaso"
+    year: 2025
+    url: "https://arxiv.org/abs/2510.21562"
+  - type: article
+    title: "On the Hodge conjecture for Weil fourfolds of discriminant 1 via singular OG6 varieties"
+    authors:
+      - family-names: "Floccari"
+        given-names: "Salvatore"
+      - family-names: "Fu"
+        given-names: "Lie"
+    year: 2026
+    url: "https://arxiv.org/abs/2504.13607"
+  - type: article
+    title: "Hodge Loci and Complex Multiplication via Generalized Symmetries in Calabi-Yau sigma models"
+    authors:
+      - family-names: "Angius"
+        given-names: "Roberta"
+      - family-names: "Volpato"
+        given-names: "Roberto"
+    year: 2026
+    url: "https://arxiv.org/abs/2605.30418"
+  - type: article
+    title: "On a conjecture on Hodge loci of linear combinations of linear subvarieties"
+    authors:
+      - family-names: "Kloosterman"
+        given-names: "Remke"
+    year: 2026
+    url: "https://arxiv.org/abs/2312.12363"
+  - type: article
+    title: "Algebraic cycles and Hitchin systems"
+    authors:
+      - family-names: "Maulik"
+        given-names: "Davesh"
+      - family-names: "Shen"
+        given-names: "Junliang"
+      - family-names: "Yin"
+        given-names: "Qizheng"
+    year: 2026
+    url: "https://arxiv.org/abs/2407.05177"
+  - type: article
+    title: "The P=W conjecture for GL_n"
+    authors:
+      - family-names: "Hausel"
+        given-names: "Tamás"
+      - family-names: "Mellit"
+        given-names: "Anton"
+      - family-names: "Schiffmann"
+        given-names: "Olivier"
+      - family-names: "Vasserot"
+        given-names: "Eric"
+    year: 2022
+    url: "https://arxiv.org/abs/2209.00529"
+  - type: article
+    title: "The Beilinson-Bloch conjecture for some non-isotrivial varieties over global function fields"
+    authors:
+      - family-names: "Broe"
+        given-names: "Matt"
+    year: 2026
+    url: "https://arxiv.org/abs/2509.03602"
+  - type: article
+    title: "On the algebraicity of the zero locus of an admissible normal function"
+    authors:
+      - family-names: "Brosnan"
+        given-names: "Patrick"
+      - family-names: "Pearlstein"
+        given-names: "Gregory"
+    year: 2013
+    url: "https://arxiv.org/abs/0910.0628"
+  - type: article
+    title: "Tropical degenerations and stable rationality"
+    authors:
+      - family-names: "Nicaise"
+        given-names: "Johannes"
+      - family-names: "Ottem"
+        given-names: "John Christian"
+    year: 2022
+    url: "https://arxiv.org/abs/1911.06138"
+  - type: article
+    title: "Specialization of birational types"
+    authors:
+      - family-names: "Kontsevich"
+        given-names: "Maxim"
+      - family-names: "Tschinkel"
+        given-names: "Yuri"
+    year: 2019
+    url: "https://arxiv.org/abs/1708.05699"
+  - type: article
+    title: "The diagonal of quartic fivefolds"
+    authors:
+      - family-names: "Pavic"
+        given-names: "Nebojsa"
+      - family-names: "Schreieder"
+        given-names: "Stefan"
+    year: 2023
+    url: "https://arxiv.org/abs/2106.04539"

@@ -23,6 +23,9 @@
 | `arXiv:2610.10509` & `arXiv:2403.10198v2` (2025–2026) | J. Hotchkiss; K. Kok, L. Zhou; S. Schreieder | Absence of Chow diagonal decomposition for very general `d ≥ 5` hypersurfaces via functorial refined unramified cohomology | `RefinedUnramifiedObstructionData` (6th No-Go Barrier) bypassed on the `(p, p)` passband via `HodgeBandPassProjector` ([UnramifiedDiagonalAndBandPass.lean](../HodgeConjectureLean/Frontier/UnramifiedDiagonalAndBandPass.lean)) |
 | `arXiv:2510.21562`, `arXiv:2504.13607`, `arXiv:2011.06563` & `arXiv:1710.04644` | T. Agugliaro; S. Floccari, L. Fu; J. S. Milne; G. Tabuada | Standard Conjecture of Hodge Type for abelian threefold/prime powers, discriminant-1 Weil via singular `OG6`, finite-field & TP standard conjectures | `RatLDLtFactor`, `ratLDLt_kronecker`, & `standardGap_zero_of_anisotropic_pairing` collapsing `standardConjectureGap` ([TensorPowerHodgePositivityAndOG6.lean](../HodgeConjectureLean/Frontier/TensorPowerHodgePositivityAndOG6.lean)) |
 | `arXiv:2605.30418`, `arXiv:2504.00865`, `arXiv:2502.19988` & `arXiv:2312.12363` | R. Angius, R. Volpato; B. Klingler, S. Tayou; H. Movasati; R. Kloosterman | Non-invertible topological defect lines (TDLs) on CY Hodge/CM loci, Zilber–Pink beyond `ℚ-bar`, Gauss–Manin leaf schemes & `k ≥ 5` counterexamples | `TopologicalDefectFusionAlgebra` (single-seed resolution without invertibility) & `kloosterman_k_ge_five_forces_atypical_phase` ([GeneralizedSymmetryDefectFusion.lean](../HodgeConjectureLean/Frontier/GeneralizedSymmetryDefectFusion.lean)) |
+| `arXiv:2407.05177`, `arXiv:2308.13160`, `arXiv:2209.02899` & `arXiv:2209.00529` | D. Maulik, J. Shen, Q. Yin; T. Hausel, A. Mellit, O. Schiffmann, E. Vasserot | Motivic perverse filtrations on Hitchin systems, Relative Lefschetz Standard Conjecture via algebraic cycles, and `P = W` theorem | `MotivicPerverseFiltration`, `PerverseWeightBridgeData`, & `RelativeLefschetzInverseData` ([PerversePeqWAndRelativeLefschetz.lean](../HodgeConjectureLean/Frontier/PerversePeqWAndRelativeLefschetz.lean)) |
+| `arXiv:2509.03602` & `arXiv:0910.0628` | M. Broe; P. Brosnan, G. Pearlstein; S. Bloch; A. Beilinson; P. Griffiths; M. Green | Non-isotrivial Beilinson–Bloch conjecture over global function fields, zero loci of admissible normal functions & infinitesimal invariants | Four-term Bloch–Beilinson balance & RF PLL `NormalFunctionPLLServo` + 7th Guard ([BlochBeilinsonAndNormalFunctionLoci.lean](../HodgeConjectureLean/Frontier/BlochBeilinsonAndNormalFunctionLoci.lean)) |
+| `arXiv:1911.06138`, `arXiv:1708.05699` & `arXiv:2106.04539` | J. Nicaise, J. C. Ottem; M. Kontsevich, Y. Tschinkel; N. Pavic, S. Schreieder; W. Schmid; H. Clemens; J. Steenbrink | Tropical/logarithmic cycle specialization, Clemens–Schmid monodromy invariance, and normal-crossing degeneration obstructions | `ClemensSchmidAnnealingBridge` (symmetry-free bulk annealing) & monodromy-leak guard ([LogarithmicDegenerationAndClemensSchmid.lean](../HodgeConjectureLean/Frontier/LogarithmicDegenerationAndClemensSchmid.lean)) |
 | `hodge-computer/statement`, `H0-LawJik/hodgeconjecture`, `Soodok/HodgeStatement`, `BenFrohman/HODGE`, `chengzhouSAMA/fermat-hodge-counts` | Lean 4 community | Formalized Hodge/Generalized Hodge statements, skeleton reductions, Fermat hypersurface primitive Hodge counts | Verified `HodgeConjectureAt`, `ExternalFrontier2026`, `FermatCubicFourfoldPlanes`, zero-`sorry` `#print axioms`, and mathlib4 PRs `#46705`, `#46875` |
 
 ```mermaid
@@ -32,11 +35,13 @@ flowchart LR
   HA["Harashita 2610.01731, Agugliaro 2510.21562 & OG6 2504.13607"] -->|"Kronecker LDL^T & Anisotropy"| GC["ratLDLt_kronecker & standardGap_zero"]
   EF["Hotchkiss 2610.10509, Kok-Zhou 2403.10198 & EF-S 2507.15704"] -->|"Unramified Stop-Band vs Passband"| IQ["HodgeBandPassProjector & Q-spanning"]
   AV["Angius-Volpato 2605.30418, Kloosterman 2312.12363 & P-V 2611.29763"] -->|"TDL Fusion & k>=5 Guard"| FC["TopologicalDefectFusionAlgebra & Phase Guard"]
-  KP --> EF_MOD["HodgeConjectureLean Frontier Suite (57 Modules)"]
+  MSY["Maulik-Shen-Yin 2407.05177, Broe 2509.03602 & Nicaise-Ottem 1911.06138"] -->|"P=W, PLL Servo & Clemens-Schmid"| PW["Perverse Wavelets, Bloch-Beilinson & Adiabatic Tunneling"]
+  KP --> EF_MOD["HodgeConjectureLean Frontier Suite (60 Modules)"]
   CT --> EF_MOD
   GC --> EF_MOD
   IQ --> EF_MOD
   FC --> EF_MOD
+  PW --> EF_MOD
 ```
 
 ---
