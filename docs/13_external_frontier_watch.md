@@ -38,6 +38,7 @@
 | *Invent. Math.* (2023), *Math. Comp.* (2024), `arXiv:2611.04471` & `arXiv:2509.08508` | B. Bakker, Y. Brunebarbe, J. Tsimerman; K. Liu, Y. Shen; M. Green, P. Griffiths, C. Robles; P. Lairez, E. Pichon-Pharabod, P. Vanhove | Algebraicity & Griffiths ampleness of period images (bypassing non-Hermitian oceans), boundary nilpotent orbits, & `numperiods` Picard–Lefschetz monodromy | `PeriodImageAlgebraizationBridge`, `picardLefschetzReflect_involutive`, & `PicardLefschetzTomographyEngine` ([PeriodImageAlgebraizationAndPicardLefschetz.lean](../HodgeConjectureLean/Frontier/PeriodImageAlgebraizationAndPicardLefschetz.lean)) |
 | *Épiga* (2025), *Séminaire Bourbaki* 1248 (Jan 2026), *JSAG* & `arXiv:2602.14109` | L. Fu, B. Moonen; C. Voisin, G. Ancona; G. Staglianò; K. Grzelakowski, M. Rampazzo, S. Zhang | Generalized GM partner Chow motives, full resolution of abelian varieties up to dimension `5`, `SpecialFanoFourfolds`, & nodal GM Clifford resolutions | `GushelMukaiPartnerDualityBridge`, `NodalCliffordCategoricalResolution`, `bourbaki_voisin_abelian_dim_le_five` & `abelian_sixfold_middle_degree_cliff_guard` ([GushelMukaiCliffordAndBourbakiAbelianFive.lean](../HodgeConjectureLean/Frontier/GushelMukaiCliffordAndBourbakiAbelianFive.lean)) |
 | *CMI Oxford* (2025), `arXiv:2608.03684`, `arXiv:2405.03315` & Tropical Program | A. Perry; J. Hotchkiss; B. Totaro, A. Petrov, F. Charles; M. Kontsevich, O. Amini, M. Piquerez | **11th No-Go Barrier** (`per=2, ind=2^d` disproving classical Period-Index), DT cycle untwisting, p-adic/boundedness, & Kirchhoff tropical cycles | `perry_motivic_period_index_barrier`, `DonaldsonThomasTwistedCycleLift`, & `TropicalDegenerationBridge` ([PeriodIndexMotivicBarrierAndTropicalDT.lean](../HodgeConjectureLean/Frontier/PeriodIndexMotivicBarrierAndTropicalDT.lean)) |
+| *Ann. of Math.* (1989), *Mem. AMS* (1994), MPI Bonn (2026), `arXiv:2605.11731`, *JHEP* & *Utrecht* (2024–2026) | H. B. Lawson; E. Friedlander, B. Mazur; D. Clausen, P. Scholze; B. Bakker, T. W. Grimm, C. Schnell, J. Tsimerman; I. Bena et al.; M. Kontsevich, D. Zagier | Lawson homology `s`-map, condensed six-functor GAGA, o-minimal self-dual flux finiteness, **12th No-Go Tadpole Barrier**, & period-dimension rigidity | `NilpotentApproxCycleEngine` (`O(N)->O(1)` 6-in-1 collapse), `ArbitraryStepMotivicTower` telescoping, & `period_dimension_match_oneShot_collapses_hodgeDefect` (Mods 66–68) |
 | `Paul-Lez/HodgeConjecture`, `abhijitaj1997/hodge_structures`, `DavidFox998/hodge-abelian-boundaries`, `hodge-computer/statement`, `Soodok/HodgeStatement` | Lean 4 community | Formalized Hodge/Generalized Hodge statements, foundational Hodge structures, CM abelian boundary explorations, and Fermat Hodge counts | Verified `HodgeConjectureAt`, `ExternalFrontier2026`, `FermatCubicFourfoldPlanes`, zero-`sorry` `#print axioms`, and mathlib4 PRs `#46705`, `#46875` |
 
 ```mermaid
@@ -52,7 +53,8 @@ flowchart LR
   PU["Perry 2004.03163, Urbanik-Yang 2610.08382 & Babaee-Huh 2017"] -->|"2CY Factory, Prime Consensus & Push-Pull"| SC["Semi-Orthogonal GC, Crystalline Filter & 9th No-Go Bypass"]
   MWT["Miranda-Movasati 2609.27301, Wei 2604.27373, Mostaed 2602.06865 & Davis-Yang 2503.16619"] -->|"Char-Len, K^top Page Table, V-Slices & 10th Barrier"| JKV["MDL Compression, Page-Fault Duality & Non-Hermitian Barrier"]
   PGB["BBT Invent. Math., Bourbaki 1248, Epiga GM & Perry 2608.03684"] -->|"Period-Image, GM Dual, 5D Closure & Kirchhoff"| PGP["Highway Bypass, 5D Abelian, Tropical DT & 11th Barrier"]
-  KP --> EF_MOD["HodgeConjectureLean Frontier Suite (72 Modules)"]
+  CSC["Clausen-Scholze MPI, Lawson-FM, Bakker-Grimm & Kontsevich-Zagier"] -->|"Neumann 1-Shot, 6-Functor & N-Step"| NSC["6-in-1 Collapse, D_p = sum Gap_i & 12th Tadpole Barrier"]
+  KP --> EF_MOD["HodgeConjectureLean Frontier Suite (75 Modules)"]
   CT --> EF_MOD
   GC --> EF_MOD
   IQ --> EF_MOD
@@ -62,6 +64,7 @@ flowchart LR
   SC --> EF_MOD
   JKV --> EF_MOD
   PGP --> EF_MOD
+  NSC --> EF_MOD
 ```
 
 ---
@@ -118,3 +121,5 @@ Beyond `arXiv`, key peer-reviewed journals, international seminars, computer alg
 | **JSAG** / *Experimental Math.* (`SpecialFanoFourfolds`) | Giovanni Staglianò | 2023–2026 | Macaulay2 constructive engine for special cubic fourfolds, Gushel–Mukai fourfolds, and associated K3 surfaces. | Paired conceptually with Mod 40, 41, and 64 |
 | **MathOverflow** (Standard vs. Hodge Syntheses) | Research Q&A consensus | Ongoing | Clarifies `Hodge -> Standard Conjectures` vs. the converse linear-to-algebraic bottleneck across abstract motives and period maps. | Formalized quantitatively in `AbsoluteHodgeTannakianLock` (Mod 47) & Mod 63 |
 | **GitHub Lean 4 Community** | `Paul-Lez/HodgeConjecture`, `abhijitaj1997/hodge_structures`, `DavidFox998/hodge-abelian-boundaries`, `lean-dojo/LeanMillenniumPrizeProblems` | 2024–2026 | Foundational Lean 4 formal statements, Mathlib Hodge structure projects, and CM abelian boundary formalizations. | Referenced in `ATTRIBUTION_AND_REFERENCES.md` |
+| **MPIM Bonn** & Condensed Complex Geometry (`arXiv:2605.11731`) | Dustin Clausen, Peter Scholze | May 2026 | Condensed/liquid analytic stacks, six-functor coherent dualities, GAGA, and Hirzebruch–Riemann–Roch. | `CondensedSixFunctorTraceShortcut` (Mod 67) |
+| **Utrecht / Épiga / JHEP** (String Landscape & Periods) | B. Bakker, T. W. Grimm, C. Schnell, J. Tsimerman; I. Bena et al.; M. Kontsevich, D. Zagier | 2021–2026 | Finiteness of self-dual flux vacua (`★G = G`), Tadpole Conjecture bounds, and geometric Kontsevich–Zagier periods. | `TadpoleFluxStabilizationData` (**12th Barrier**) & `PeriodTranscendenceCompressionBridge` (Mod 68) |
