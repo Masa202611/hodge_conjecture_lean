@@ -26,6 +26,9 @@
 | `arXiv:2407.05177`, `arXiv:2308.13160`, `arXiv:2209.02899` & `arXiv:2209.00529` | D. Maulik, J. Shen, Q. Yin; T. Hausel, A. Mellit, O. Schiffmann, E. Vasserot | Motivic perverse filtrations on Hitchin systems, Relative Lefschetz Standard Conjecture via algebraic cycles, and `P = W` theorem | `MotivicPerverseFiltration`, `PerverseWeightBridgeData`, & `RelativeLefschetzInverseData` ([PerversePeqWAndRelativeLefschetz.lean](../HodgeConjectureLean/Frontier/PerversePeqWAndRelativeLefschetz.lean)) |
 | `arXiv:2509.03602` & `arXiv:0910.0628` | M. Broe; P. Brosnan, G. Pearlstein; S. Bloch; A. Beilinson; P. Griffiths; M. Green | Non-isotrivial Beilinson–Bloch conjecture over global function fields, zero loci of admissible normal functions & infinitesimal invariants | Four-term Bloch–Beilinson balance & RF PLL `NormalFunctionPLLServo` + 7th Guard ([BlochBeilinsonAndNormalFunctionLoci.lean](../HodgeConjectureLean/Frontier/BlochBeilinsonAndNormalFunctionLoci.lean)) |
 | `arXiv:1911.06138`, `arXiv:1708.05699` & `arXiv:2106.04539` | J. Nicaise, J. C. Ottem; M. Kontsevich, Y. Tschinkel; N. Pavic, S. Schreieder; W. Schmid; H. Clemens; J. Steenbrink | Tropical/logarithmic cycle specialization, Clemens–Schmid monodromy invariance, and normal-crossing degeneration obstructions | `ClemensSchmidAnnealingBridge` (symmetry-free bulk annealing) & monodromy-leak guard ([LogarithmicDegenerationAndClemensSchmid.lean](../HodgeConjectureLean/Frontier/LogarithmicDegenerationAndClemensSchmid.lean)) |
+| `arXiv:2507.13471`, `arXiv:2506.05585` & `arXiv:2510.20525` | S. Carmeli, T. Feng; T. Annala, E. Elmanto; F. Sefzig; M. Atiyah, F. Hirzebruch; B. Totaro | Prismatic/syntomic Steenrod operations, motivic power operations at characteristic `p`, `p`-adic 1-motive periods, and integral torsion obstructions | `SteenrodPowerLiftData` harmonic frequency-multiplier comb (`p=1 → p=2`) & `IntegralSteenrodObstructionData` ([SyntomicSteenrodAndPowerOperations.lean](../HodgeConjectureLean/Frontier/SyntomicSteenrodAndPowerOperations.lean)) |
+| `arXiv:2610.09714`, `arXiv:2603.20272` & `arXiv:2512.08620` | J. Pila, J. Tsimerman; N. Khelifa; N. H. Morris; G. Baldi, B. Klingler, E. Ullmo | Ax–Schanuel for Riemann–Hilbert, Zariski-dense mixed Hodge loci, and codimension lower bounds on non-abelian Hodge loci | `AxSchanuelCriticalityData`, `nonAbelian_codim_lowerBound_forces_atypical` & `ZariskiDenseSpecialLocusTransfer` ([AxSchanuelAndHodgeLocusDensity.lean](../HodgeConjectureLean/Frontier/AxSchanuelAndHodgeLocusDensity.lean)) |
+| `arXiv:2607.07053` & `arXiv:2511.23080` (2025–2026) | C. Voisin; A. Beauville; G. P. Pirola | Chow rings of very general abelian varieties (`D^2 = 0`), Pirola rational section conjecture, and unboundedness of `CH_0` on Fano manifolds | `BeauvilleVoisinSection` direct-sum split, anisotropic self-intersection rigidity & 8th No-Go Fano Barrier ([VeryGeneralAbelianChowAndFanoBarrier.lean](../HodgeConjectureLean/Frontier/VeryGeneralAbelianChowAndFanoBarrier.lean)) |
 | `hodge-computer/statement`, `H0-LawJik/hodgeconjecture`, `Soodok/HodgeStatement`, `BenFrohman/HODGE`, `chengzhouSAMA/fermat-hodge-counts` | Lean 4 community | Formalized Hodge/Generalized Hodge statements, skeleton reductions, Fermat hypersurface primitive Hodge counts | Verified `HodgeConjectureAt`, `ExternalFrontier2026`, `FermatCubicFourfoldPlanes`, zero-`sorry` `#print axioms`, and mathlib4 PRs `#46705`, `#46875` |
 
 ```mermaid
@@ -36,12 +39,14 @@ flowchart LR
   EF["Hotchkiss 2610.10509, Kok-Zhou 2403.10198 & EF-S 2507.15704"] -->|"Unramified Stop-Band vs Passband"| IQ["HodgeBandPassProjector & Q-spanning"]
   AV["Angius-Volpato 2605.30418, Kloosterman 2312.12363 & P-V 2611.29763"] -->|"TDL Fusion & k>=5 Guard"| FC["TopologicalDefectFusionAlgebra & Phase Guard"]
   MSY["Maulik-Shen-Yin 2407.05177, Broe 2509.03602 & Nicaise-Ottem 1911.06138"] -->|"P=W, PLL Servo & Clemens-Schmid"| PW["Perverse Wavelets, Bloch-Beilinson & Adiabatic Tunneling"]
-  KP --> EF_MOD["HodgeConjectureLean Frontier Suite (60 Modules)"]
+  SAV["Carmeli-Feng 2507.13471, Pila-Tsimerman 2610.09714 & Voisin 2607.07053"] -->|"Steenrod Comb, Ax-Schanuel & Fano Guard"| SR["Harmonic Power Lift, Dense Fiber & 8th No-Go Barrier"]
+  KP --> EF_MOD["HodgeConjectureLean Frontier Suite (63 Modules)"]
   CT --> EF_MOD
   GC --> EF_MOD
   IQ --> EF_MOD
   FC --> EF_MOD
   PW --> EF_MOD
+  SR --> EF_MOD
 ```
 
 ---

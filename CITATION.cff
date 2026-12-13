@@ -7,7 +7,7 @@ authors:
 repository-code: "https://github.com/Masa202611/hodge_conjecture_lean"
 url: "https://github.com/Masa202611/hodge_conjecture_lean"
 license: Apache-2.0
-version: "0.18.0"
+version: "0.19.0"
 date-released: "2026-12-13"
 keywords:
   - lean4
@@ -62,6 +62,9 @@ keywords:
   - perverse-filtration-p-eq-w
   - bloch-beilinson-normal-functions
   - clemens-schmid-degeneration
+  - syntomic-steenrod-operations
+  - ax-schanuel-hodge-loci
+  - beauville-voisin-fano-barrier
 references:
   - type: software
     title: "The Mathlib4 Mathematical Library"
@@ -336,3 +339,65 @@ references:
         given-names: "Stefan"
     year: 2023
     url: "https://arxiv.org/abs/2106.04539"
+  - type: article
+    title: "Prismatic Steenrod operations and arithmetic duality on Brauer groups"
+    authors:
+      - family-names: "Carmeli"
+        given-names: "Shachar"
+      - family-names: "Feng"
+        given-names: "Tony"
+    year: 2026
+    url: "https://arxiv.org/abs/2507.13471"
+  - type: article
+    title: "Motivic Steenrod operations at the characteristic via infinite ramification"
+    authors:
+      - family-names: "Annala"
+        given-names: "Toni"
+      - family-names: "Elmanto"
+        given-names: "Elden"
+    year: 2026
+    url: "https://arxiv.org/abs/2506.05585"
+  - type: article
+    title: "Motivic p-adic periods of 1-motives"
+    authors:
+      - family-names: "Sefzig"
+        given-names: "Felix"
+    year: 2025
+    url: "https://arxiv.org/abs/2510.20525"
+  - type: article
+    title: "Ax-Schanuel and the rank one Riemann-Hilbert correspondence"
+    authors:
+      - family-names: "Pila"
+        given-names: "Jonathan"
+      - family-names: "Tsimerman"
+        given-names: "Jacob"
+    year: 2026
+    url: "https://arxiv.org/abs/2610.09714"
+  - type: article
+    title: "On the distribution of mixed Hodge loci"
+    authors:
+      - family-names: "Khelifa"
+        given-names: "Nazim"
+    year: 2026
+    url: "https://arxiv.org/abs/2603.20272"
+  - type: article
+    title: "Flat Vector Bundles on Very General Curves and Codimension of Non-Abelian Hodge Loci"
+    authors:
+      - family-names: "Morris"
+        given-names: "Nathan H."
+    year: 2025
+    url: "https://arxiv.org/abs/2512.08620"
+  - type: article
+    title: "On the Chow ring of very general abelian varieties and a question of Pirola"
+    authors:
+      - family-names: "Voisin"
+        given-names: "Claire"
+    year: 2026
+    url: "https://arxiv.org/abs/2607.07053"
+  - type: article
+    title: "Unboundedness of zero-cycles on higher dimensional Fano manifolds"
+    authors:
+      - family-names: "Voisin"
+        given-names: "Claire"
+    year: 2026
+    url: "https://arxiv.org/abs/2511.23080"
