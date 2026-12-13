@@ -29,6 +29,9 @@
 | `arXiv:2507.13471`, `arXiv:2506.05585` & `arXiv:2510.20525` | S. Carmeli, T. Feng; T. Annala, E. Elmanto; F. Sefzig; M. Atiyah, F. Hirzebruch; B. Totaro | Prismatic/syntomic Steenrod operations, motivic power operations at characteristic `p`, `p`-adic 1-motive periods, and integral torsion obstructions | `SteenrodPowerLiftData` harmonic frequency-multiplier comb (`p=1 → p=2`) & `IntegralSteenrodObstructionData` ([SyntomicSteenrodAndPowerOperations.lean](../HodgeConjectureLean/Frontier/SyntomicSteenrodAndPowerOperations.lean)) |
 | `arXiv:2610.09714`, `arXiv:2603.20272` & `arXiv:2512.08620` | J. Pila, J. Tsimerman; N. Khelifa; N. H. Morris; G. Baldi, B. Klingler, E. Ullmo | Ax–Schanuel for Riemann–Hilbert, Zariski-dense mixed Hodge loci, and codimension lower bounds on non-abelian Hodge loci | `AxSchanuelCriticalityData`, `nonAbelian_codim_lowerBound_forces_atypical` & `ZariskiDenseSpecialLocusTransfer` ([AxSchanuelAndHodgeLocusDensity.lean](../HodgeConjectureLean/Frontier/AxSchanuelAndHodgeLocusDensity.lean)) |
 | `arXiv:2607.07053` & `arXiv:2511.23080` (2025–2026) | C. Voisin; A. Beauville; G. P. Pirola | Chow rings of very general abelian varieties (`D^2 = 0`), Pirola rational section conjecture, and unboundedness of `CH_0` on Fano manifolds | `BeauvilleVoisinSection` direct-sum split, anisotropic self-intersection rigidity & 8th No-Go Fano Barrier ([VeryGeneralAbelianChowAndFanoBarrier.lean](../HodgeConjectureLean/Frontier/VeryGeneralAbelianChowAndFanoBarrier.lean)) |
+| `arXiv:2004.03163` & `J. Noncommut. Geom.` | A. Perry; X. Lin; A. Bayer, E. Macrì, P. Stellari; G. Tabuada | Integral/noncommutative Hodge conjecture for `2CY` categories & Bridgeland moduli sheaf factories | `SemiOrthogonalCycleDecomposition` & `hodgeDefect_le_ncResidualDefect` ([NoncommutativeCalabiYauAndMukaiModuli.lean](../HodgeConjectureLean/Frontier/NoncommutativeCalabiYauAndMukaiModuli.lean)) |
+| `arXiv:2610.08382`, `arXiv:2011.10703` & `arXiv:1408.6783` | D. Urbanik, Z. Yang; M. Morrow; S. Bloch, H. Esnault, M. Kerz | Mixed-characteristic special loci, $\ell$-adic monodromy absolute-Hodge rigidity & crystalline variational Tate obstructions | `MonodromyAbsoluteLock` (`absoluteHodgeGap = 0`) & ordinary-prime consensus theorem ([MixedCharacteristicSpreadAndMonodromy.lean](../HodgeConjectureLean/Frontier/MixedCharacteristicSpreadAndMonodromy.lean)) |
+| `arXiv:2305.00943`, `arXiv:2406.16628` & *Acta Math.* (2017) | P. Engel, S. Tayou; G. Baldi, D. Urbanik; F. Babaee, J. Huh; J. King | Anisotropic non-abelian Hodge loci & **9th No-Go Barrier** (positive closed current counterexample) | `AnisotropicMonodromyPinning` & `PushPullSignedCurrentEngine` bypassing clipping ([NonAbelianHodgeLocusAndSignedCurrents.lean](../HodgeConjectureLean/Frontier/NonAbelianHodgeLocusAndSignedCurrents.lean)) |
 | `hodge-computer/statement`, `H0-LawJik/hodgeconjecture`, `Soodok/HodgeStatement`, `BenFrohman/HODGE`, `chengzhouSAMA/fermat-hodge-counts` | Lean 4 community | Formalized Hodge/Generalized Hodge statements, skeleton reductions, Fermat hypersurface primitive Hodge counts | Verified `HodgeConjectureAt`, `ExternalFrontier2026`, `FermatCubicFourfoldPlanes`, zero-`sorry` `#print axioms`, and mathlib4 PRs `#46705`, `#46875` |
 
 ```mermaid
@@ -40,13 +43,15 @@ flowchart LR
   AV["Angius-Volpato 2605.30418, Kloosterman 2312.12363 & P-V 2611.29763"] -->|"TDL Fusion & k>=5 Guard"| FC["TopologicalDefectFusionAlgebra & Phase Guard"]
   MSY["Maulik-Shen-Yin 2407.05177, Broe 2509.03602 & Nicaise-Ottem 1911.06138"] -->|"P=W, PLL Servo & Clemens-Schmid"| PW["Perverse Wavelets, Bloch-Beilinson & Adiabatic Tunneling"]
   SAV["Carmeli-Feng 2507.13471, Pila-Tsimerman 2610.09714 & Voisin 2607.07053"] -->|"Steenrod Comb, Ax-Schanuel & Fano Guard"| SR["Harmonic Power Lift, Dense Fiber & 8th No-Go Barrier"]
-  KP --> EF_MOD["HodgeConjectureLean Frontier Suite (63 Modules)"]
+  PU["Perry 2004.03163, Urbanik-Yang 2610.08382 & Babaee-Huh 2017"] -->|"2CY Factory, Prime Consensus & Push-Pull"| SC["Semi-Orthogonal GC, Crystalline Filter & 9th No-Go Bypass"]
+  KP --> EF_MOD["HodgeConjectureLean Frontier Suite (66 Modules)"]
   CT --> EF_MOD
   GC --> EF_MOD
   IQ --> EF_MOD
   FC --> EF_MOD
   PW --> EF_MOD
   SR --> EF_MOD
+  SC --> EF_MOD
 ```
 
 ---
