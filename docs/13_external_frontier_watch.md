@@ -32,6 +32,9 @@
 | `arXiv:2004.03163` & `J. Noncommut. Geom.` | A. Perry; X. Lin; A. Bayer, E. Macrì, P. Stellari; G. Tabuada | Integral/noncommutative Hodge conjecture for `2CY` categories & Bridgeland moduli sheaf factories | `SemiOrthogonalCycleDecomposition` & `hodgeDefect_le_ncResidualDefect` ([NoncommutativeCalabiYauAndMukaiModuli.lean](../HodgeConjectureLean/Frontier/NoncommutativeCalabiYauAndMukaiModuli.lean)) |
 | `arXiv:2610.08382`, `arXiv:2011.10703` & `arXiv:1408.6783` | D. Urbanik, Z. Yang; M. Morrow; S. Bloch, H. Esnault, M. Kerz | Mixed-characteristic special loci, $\ell$-adic monodromy absolute-Hodge rigidity & crystalline variational Tate obstructions | `MonodromyAbsoluteLock` (`absoluteHodgeGap = 0`) & ordinary-prime consensus theorem ([MixedCharacteristicSpreadAndMonodromy.lean](../HodgeConjectureLean/Frontier/MixedCharacteristicSpreadAndMonodromy.lean)) |
 | `arXiv:2305.00943`, `arXiv:2406.16628` & *Acta Math.* (2017) | P. Engel, S. Tayou; G. Baldi, D. Urbanik; F. Babaee, J. Huh; J. King | Anisotropic non-abelian Hodge loci & **9th No-Go Barrier** (positive closed current counterexample) | `AnisotropicMonodromyPinning` & `PushPullSignedCurrentEngine` bypassing clipping ([NonAbelianHodgeLocusAndSignedCurrents.lean](../HodgeConjectureLean/Frontier/NonAbelianHodgeLocusAndSignedCurrents.lean)) |
+| `arXiv:2609.27301` & `arXiv:2606.26944` (2026) | M. Miranda, H. Movasati, L. Rufino, R. Villaflor; P. Griffiths, J. Carlson, M. Green, F. S. Macaulay | Character-length reduction (`deg < 65` Fermat), Jacobian apolarity residue pairing, & Harris octic Noether–Lefschetz bound counterexample | `CharacterLengthReductionEngine`, `JacobianApolarityBridge` & `movasati_octic_exceeds_harris_codim_bound` ([JacobianApolarityAndCharacterLength.lean](../HodgeConjectureLean/Frontier/JacobianApolarityAndCharacterLength.lean)) |
+| `arXiv:2604.27373`, `arXiv:2611.01508` & `arXiv:1211.7360` | C. Wei; A. Konovalov; A. Blanc; L. Katzarkov, M. Kontsevich, T. Pantev; M. Robalo | Noncommutative Quillen–Lichtenbaum comparison maps `K_0^{alg} → K_0^{top}`, singular Du Bois mixed Hodge FM invariance, & dg-category `K^{top}` | `KTheoryChernPageTable` (`hodgeDefect = pageFaultGap`) & `SingularDuBoisFMBridge` ([TopologicalKTheoryAndNoncommutativeChern.lean](../HodgeConjectureLean/Frontier/TopologicalKTheoryAndNoncommutativeChern.lean)) |
+| `arXiv:2503.16619`, `arXiv:2604.05367` & `arXiv:2602.06865` | D. Davis, R. Yang; A. Rahman; A. Mostaed; M. Mustaţă, M. Popa; M. Saito; S. Kudla, J. Millson; P. Griffiths, J. Carlson, D. Toledo | `V`-filtration Hodge ideals, multi-node MHM perverse extensions, Mostaed `SO(2,26)` automorphic gap, & **10th No-Go Barrier** (`dim T_h D < dim D`) | `VFiltrationHodgeIdealBridge`, `KudlaMillsonModularSpan`, `mostaed_automorphic_gap_evades_specialCycles`, & `griffiths_nonHermitian_periodDomain_barrier` ([HodgeIdealsVFiltrationAndShimuraBarrier.lean](../HodgeConjectureLean/Frontier/HodgeIdealsVFiltrationAndShimuraBarrier.lean)) |
 | `hodge-computer/statement`, `H0-LawJik/hodgeconjecture`, `Soodok/HodgeStatement`, `BenFrohman/HODGE`, `chengzhouSAMA/fermat-hodge-counts` | Lean 4 community | Formalized Hodge/Generalized Hodge statements, skeleton reductions, Fermat hypersurface primitive Hodge counts | Verified `HodgeConjectureAt`, `ExternalFrontier2026`, `FermatCubicFourfoldPlanes`, zero-`sorry` `#print axioms`, and mathlib4 PRs `#46705`, `#46875` |
 
 ```mermaid
@@ -44,7 +47,8 @@ flowchart LR
   MSY["Maulik-Shen-Yin 2407.05177, Broe 2509.03602 & Nicaise-Ottem 1911.06138"] -->|"P=W, PLL Servo & Clemens-Schmid"| PW["Perverse Wavelets, Bloch-Beilinson & Adiabatic Tunneling"]
   SAV["Carmeli-Feng 2507.13471, Pila-Tsimerman 2610.09714 & Voisin 2607.07053"] -->|"Steenrod Comb, Ax-Schanuel & Fano Guard"| SR["Harmonic Power Lift, Dense Fiber & 8th No-Go Barrier"]
   PU["Perry 2004.03163, Urbanik-Yang 2610.08382 & Babaee-Huh 2017"] -->|"2CY Factory, Prime Consensus & Push-Pull"| SC["Semi-Orthogonal GC, Crystalline Filter & 9th No-Go Bypass"]
-  KP --> EF_MOD["HodgeConjectureLean Frontier Suite (66 Modules)"]
+  MWT["Miranda-Movasati 2609.27301, Wei 2604.27373, Mostaed 2602.06865 & Davis-Yang 2503.16619"] -->|"Char-Len, K^top Page Table, V-Slices & 10th Barrier"| JKV["MDL Compression, Page-Fault Duality & Non-Hermitian Barrier"]
+  KP --> EF_MOD["HodgeConjectureLean Frontier Suite (69 Modules)"]
   CT --> EF_MOD
   GC --> EF_MOD
   IQ --> EF_MOD
@@ -52,6 +56,7 @@ flowchart LR
   PW --> EF_MOD
   SR --> EF_MOD
   SC --> EF_MOD
+  JKV --> EF_MOD
 ```
 
 ---
