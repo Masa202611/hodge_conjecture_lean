@@ -1069,3 +1069,40 @@ open HodgeConjectureLean
 #print axioms IntrinsicMirrorTheta2026.sammarco_theta_linearIndependent_witness
 #print axioms IntrinsicMirrorTheta2026.sammarco_intrinsic_mirror_theta_witness
 #print axioms IntrinsicMirrorTheta2026.sammarco_wall_crossing_invariance_witness
+
+-- Module 78: Milne Rationality Realization-Invariance, Rosati Dichotomy & Mod-p Exotic Barrier (10)
+#print axioms MilneRosati2026.rosati_weil_lefschetz_dichotomy_collapses_hodgeDefect
+#print axioms MilneRosati2026.milne_realization_independent_pairing_invariance
+#print axioms MilneRosati2026.exotic_mod_p_tate_cannot_naive_lift_guard
+#print axioms MilneRosati2026.weil_rosati_sign_flip_isotropic_trap
+#print axioms MilneRosati2026.agugliaroG4ExoticTateBarrier
+#print axioms MilneRosati2026.agugliaroG4_exotic_nonLift_witness
+#print axioms MilneRosati2026.sammarcoMilneRosatiSplit
+#print axioms MilneRosati2026.sammarco_milne_rosati_and_exotic_barrier_witness
+#print axioms MilneRosati2026.MilneRosatiDichotomySplit.lefSub
+#print axioms MilneRosati2026.AgugliaroExoticTateNonLiftBarrier.exotic_excess
+
+-- Module 79: Spencer Calibration Dimension-Pinching, Artinian Cyclic HKR & Zilber-Pink Guard (10)
+#print axioms SpencerArtinian2026.spencer_sandwich_eq_top
+#print axioms SpencerArtinian2026.spencer_pinch_forces_algebraicity_without_manual_cycles
+#print axioms SpencerArtinian2026.bloch_esnault_kerz_artinian_oneShot_transfer
+#print axioms SpencerArtinian2026.zilber_pink_isolated_cm_gap_guard
+#print axioms SpencerArtinian2026.e7CalabiYau56_dimensionPinch_witness
+#print axioms SpencerArtinian2026.sammarcoSpencerPinch
+#print axioms SpencerArtinian2026.sammarcoOrder100ArtinianJet
+#print axioms SpencerArtinian2026.sammarco_spencer_and_artinian_witness
+#print axioms SpencerArtinian2026.SpencerCalibrationPinch.repLowerBound
+#print axioms SpencerArtinian2026.ArtinianCyclicHKRDeformation.jetOrder
+
+-- Module 80: 5th-Gen All-Codimension Half-Horizon Compression & Summit Criterion (10)
+#print axioms CompleteHodgeSummit2026.allCodimension_half_horizon_iff
+#print axioms CompleteHodgeSummit2026.hodgeConjecture_iff_strict_middle_primitive_window
+#print axioms
+  CompleteHodgeSummit2026.fourfold_and_fivefold_single_p2_seed_completes_all_codimensions
+#print axioms CompleteHodgeSummit2026.fivefold_hodgeConjecture_iff_primitive_codim_two
+#print axioms CompleteHodgeSummit2026.sixfold_hodgeConjecture_iff_primitive_codim_two_and_three
+#print axioms CompleteHodgeSummit2026.PrimitiveSeedCompressorAt.ofFinrankPinch
+#print axioms CompleteHodgeSummit2026.clay_millennium_summit_master_equivalence
+#print axioms CompleteHodgeSummit2026.allCodimension_defect_and_ghost_zero_of_complete
+#print axioms CompleteHodgeSummit2026.fermat21_and_sammarco_complete_allCodimension_summit_witness
+#print axioms CompleteHodgeSummit2026.PrimitiveSeedCompressorAt.primCalibSub

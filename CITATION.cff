@@ -7,8 +7,8 @@ authors:
 repository-code: "https://github.com/Masa202611/hodge_conjecture_lean"
 url: "https://github.com/Masa202611/hodge_conjecture_lean"
 license: Apache-2.0
-version: "0.19.0"
-date-released: "2026-12-13"
+version: "0.27.0"
+date-released: "2026-12-14"
 keywords:
   - lean4
   - mathlib4
@@ -401,3 +401,86 @@ references:
         given-names: "Claire"
     year: 2026
     url: "https://arxiv.org/abs/2511.23080"
+  - type: article
+    title: "Symplectic Noether-Lefschetz modularity"
+    authors:
+      - family-names: "Garcia"
+        given-names: "Luis"
+      - family-names: "Greer"
+        given-names: "Francois"
+      - family-names: "Iribar Lopez"
+        given-names: "Aitor"
+    year: 2026
+    url: "https://arxiv.org/abs/2611.37860"
+  - type: article
+    title: "The intermediate Jacobian criterion for threefolds over nonclosed fields"
+    authors:
+      - family-names: "Benoist"
+        given-names: "Olivier"
+      - family-names: "Wittenberg"
+        given-names: "Olivier"
+    journal: "Inventiones mathematicae"
+    volume: 222
+    year: 2020
+    pages: "1-77"
+  - type: article
+    title: "Intrinsic Mirror Symmetry"
+    authors:
+      - family-names: "Gross"
+        given-names: "Mark"
+      - family-names: "Siebert"
+        given-names: "Bernd"
+    journal: "Annals of Mathematics"
+    year: 2022
+  - type: article
+    title: "Examples for the standard conjecture of Hodge type"
+    authors:
+      - family-names: "Agugliaro"
+        given-names: "Thomas"
+    journal: "Documenta Mathematica"
+    year: 2024
+  - type: article
+    title: "Exceptional Symmetry as a Source of Algebraic Cycles: Non-Constructive Methods for the Hodge Conjecture for a Special Class of Calabi-Yau 5-Folds"
+    authors:
+      - family-names: "Zheng"
+        given-names: "Dongzhe"
+    year: 2025
+    url: "https://arxiv.org/abs/2506.17754"
+  - type: article
+    title: "On the distribution of the Hodge locus"
+    authors:
+      - family-names: "Baldi"
+        given-names: "Gregorio"
+      - family-names: "Klingler"
+        given-names: "Bruno"
+      - family-names: "Ullmo"
+        given-names: "Emmanuel"
+    journal: "Inventiones mathematicae"
+    volume: 235
+    year: 2024
+    pages: "441-487"
+  - type: article
+    title: "Deformation of algebraic cycle classes in characteristic zero"
+    authors:
+      - family-names: "Bloch"
+        given-names: "Spencer"
+      - family-names: "Esnault"
+        given-names: "Helene"
+      - family-names: "Kerz"
+        given-names: "Moritz"
+    journal: "Algebraic Geometry"
+    year: 2014
+  - type: book
+    title: "Hodge Cycles, Motives, and Shimura Varieties"
+    authors:
+      - family-names: "Deligne"
+        given-names: "Pierre"
+      - family-names: "Milne"
+        given-names: "James S."
+      - family-names: "Ogus"
+        given-names: "Arthur"
+      - family-names: "Shih"
+        given-names: "Kuang-yen"
+    year: 1982
+    collection-title: "Lecture Notes in Mathematics"
+    volume: 900
