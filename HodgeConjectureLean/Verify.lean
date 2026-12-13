@@ -1033,3 +1033,39 @@ open HodgeConjectureLean
 #print axioms YangMillsCayley2026.sammarcoQuantizedYangMills
 #print axioms YangMillsCayley2026.sammarcoUnbubbledDiffuseLeak
 #print axioms YangMillsCayley2026.tian_duy_bubbling_and_neckLeak_witness
+
+-- Module 75: Symplectic Noether-Lefschetz Sturm Compression & A_g Non-Tautological Barrier (10)
+#print axioms SymplecticSturm2026.SturmModularCycleCompressor.compressedSec
+#print axioms SymplecticSturm2026.SturmModularCycleCompressor.cl_compressedSec
+#print axioms SymplecticSturm2026.sturm_finite_window_collapses_hodgeDefect
+#print axioms SymplecticSturm2026.sturm_infinite_series_oneShot_compression
+#print axioms SymplecticSturm2026.tautological_ring_insufficient_guard
+#print axioms SymplecticSturm2026.iribarLopezCanningG12Barrier
+#print axioms SymplecticSturm2026.iribarLopezCanningG12_witness
+#print axioms SymplecticSturm2026.sammarcoSturmThreeSeries
+#print axioms SymplecticSturm2026.sammarco_sturm_compression_witness
+#print axioms SymplecticSturm2026.sammarco_sturm_five_step_collapse
+
+-- Module 76: Real Algebraic Galois-Equivariant Half-Compression & Witt Bridge (10)
+#print axioms RealGaloisWitt2026.RealGaloisHalfDimCompressor.projChiral
+#print axioms RealGaloisWitt2026.RealGaloisHalfDimCompressor.projAnti
+#print axioms RealGaloisWitt2026.real_galois_idempotents_partition
+#print axioms RealGaloisWitt2026.galois_chiral_pure_half_compression
+#print axioms RealGaloisWitt2026.galois_conjugate_pair_reconstruction
+#print axioms RealGaloisWitt2026.benoist_wittenberg_real_cycle_obstruction_guard
+#print axioms RealGaloisWitt2026.sammarcoRealGaloisCompressor
+#print axioms RealGaloisWitt2026.sammarco_real_galois_half_witness
+#print axioms RealGaloisWitt2026.realObstructionToyModel
+#print axioms RealGaloisWitt2026.benoist_wittenberg_obstruction_witness
+
+-- Module 77: Intrinsic Mirror Theta-Function Bases & Tropical Wall-Crossing Invariance (10)
+#print axioms IntrinsicMirrorTheta2026.theta_chamber_basis_linearIndependent
+#print axioms IntrinsicMirrorTheta2026.theta_chamber_basis_spans_of_finrank_eq
+#print axioms IntrinsicMirrorTheta2026.theta_chamber_collapses_hodgeDefect
+#print axioms IntrinsicMirrorTheta2026.wall_crossing_preserves_hodgeDefect_zero
+#print axioms IntrinsicMirrorTheta2026.sammarcoTriangularThetaBasis
+#print axioms IntrinsicMirrorTheta2026.sammarcoMutatedThetaBasis
+#print axioms IntrinsicMirrorTheta2026.sammarcoWallMutation
+#print axioms IntrinsicMirrorTheta2026.sammarco_theta_linearIndependent_witness
+#print axioms IntrinsicMirrorTheta2026.sammarco_intrinsic_mirror_theta_witness
+#print axioms IntrinsicMirrorTheta2026.sammarco_wall_crossing_invariance_witness
