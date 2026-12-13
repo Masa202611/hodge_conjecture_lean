@@ -35,7 +35,10 @@
 | `arXiv:2609.27301` & `arXiv:2606.26944` (2026) | M. Miranda, H. Movasati, L. Rufino, R. Villaflor; P. Griffiths, J. Carlson, M. Green, F. S. Macaulay | Character-length reduction (`deg < 65` Fermat), Jacobian apolarity residue pairing, & Harris octic Noether–Lefschetz bound counterexample | `CharacterLengthReductionEngine`, `JacobianApolarityBridge` & `movasati_octic_exceeds_harris_codim_bound` ([JacobianApolarityAndCharacterLength.lean](../HodgeConjectureLean/Frontier/JacobianApolarityAndCharacterLength.lean)) |
 | `arXiv:2604.27373`, `arXiv:2611.01508` & `arXiv:1211.7360` | C. Wei; A. Konovalov; A. Blanc; L. Katzarkov, M. Kontsevich, T. Pantev; M. Robalo | Noncommutative Quillen–Lichtenbaum comparison maps `K_0^{alg} → K_0^{top}`, singular Du Bois mixed Hodge FM invariance, & dg-category `K^{top}` | `KTheoryChernPageTable` (`hodgeDefect = pageFaultGap`) & `SingularDuBoisFMBridge` ([TopologicalKTheoryAndNoncommutativeChern.lean](../HodgeConjectureLean/Frontier/TopologicalKTheoryAndNoncommutativeChern.lean)) |
 | `arXiv:2503.16619`, `arXiv:2604.05367` & `arXiv:2602.06865` | D. Davis, R. Yang; A. Rahman; A. Mostaed; M. Mustaţă, M. Popa; M. Saito; S. Kudla, J. Millson; P. Griffiths, J. Carlson, D. Toledo | `V`-filtration Hodge ideals, multi-node MHM perverse extensions, Mostaed `SO(2,26)` automorphic gap, & **10th No-Go Barrier** (`dim T_h D < dim D`) | `VFiltrationHodgeIdealBridge`, `KudlaMillsonModularSpan`, `mostaed_automorphic_gap_evades_specialCycles`, & `griffiths_nonHermitian_periodDomain_barrier` ([HodgeIdealsVFiltrationAndShimuraBarrier.lean](../HodgeConjectureLean/Frontier/HodgeIdealsVFiltrationAndShimuraBarrier.lean)) |
-| `hodge-computer/statement`, `H0-LawJik/hodgeconjecture`, `Soodok/HodgeStatement`, `BenFrohman/HODGE`, `chengzhouSAMA/fermat-hodge-counts` | Lean 4 community | Formalized Hodge/Generalized Hodge statements, skeleton reductions, Fermat hypersurface primitive Hodge counts | Verified `HodgeConjectureAt`, `ExternalFrontier2026`, `FermatCubicFourfoldPlanes`, zero-`sorry` `#print axioms`, and mathlib4 PRs `#46705`, `#46875` |
+| *Invent. Math.* (2023), *Math. Comp.* (2024), `arXiv:2611.04471` & `arXiv:2509.08508` | B. Bakker, Y. Brunebarbe, J. Tsimerman; K. Liu, Y. Shen; M. Green, P. Griffiths, C. Robles; P. Lairez, E. Pichon-Pharabod, P. Vanhove | Algebraicity & Griffiths ampleness of period images (bypassing non-Hermitian oceans), boundary nilpotent orbits, & `numperiods` Picard–Lefschetz monodromy | `PeriodImageAlgebraizationBridge`, `picardLefschetzReflect_involutive`, & `PicardLefschetzTomographyEngine` ([PeriodImageAlgebraizationAndPicardLefschetz.lean](../HodgeConjectureLean/Frontier/PeriodImageAlgebraizationAndPicardLefschetz.lean)) |
+| *Épiga* (2025), *Séminaire Bourbaki* 1248 (Jan 2026), *JSAG* & `arXiv:2602.14109` | L. Fu, B. Moonen; C. Voisin, G. Ancona; G. Staglianò; K. Grzelakowski, M. Rampazzo, S. Zhang | Generalized GM partner Chow motives, full resolution of abelian varieties up to dimension `5`, `SpecialFanoFourfolds`, & nodal GM Clifford resolutions | `GushelMukaiPartnerDualityBridge`, `NodalCliffordCategoricalResolution`, `bourbaki_voisin_abelian_dim_le_five` & `abelian_sixfold_middle_degree_cliff_guard` ([GushelMukaiCliffordAndBourbakiAbelianFive.lean](../HodgeConjectureLean/Frontier/GushelMukaiCliffordAndBourbakiAbelianFive.lean)) |
+| *CMI Oxford* (2025), `arXiv:2608.03684`, `arXiv:2405.03315` & Tropical Program | A. Perry; J. Hotchkiss; B. Totaro, A. Petrov, F. Charles; M. Kontsevich, O. Amini, M. Piquerez | **11th No-Go Barrier** (`per=2, ind=2^d` disproving classical Period-Index), DT cycle untwisting, p-adic/boundedness, & Kirchhoff tropical cycles | `perry_motivic_period_index_barrier`, `DonaldsonThomasTwistedCycleLift`, & `TropicalDegenerationBridge` ([PeriodIndexMotivicBarrierAndTropicalDT.lean](../HodgeConjectureLean/Frontier/PeriodIndexMotivicBarrierAndTropicalDT.lean)) |
+| `Paul-Lez/HodgeConjecture`, `abhijitaj1997/hodge_structures`, `DavidFox998/hodge-abelian-boundaries`, `hodge-computer/statement`, `Soodok/HodgeStatement` | Lean 4 community | Formalized Hodge/Generalized Hodge statements, foundational Hodge structures, CM abelian boundary explorations, and Fermat Hodge counts | Verified `HodgeConjectureAt`, `ExternalFrontier2026`, `FermatCubicFourfoldPlanes`, zero-`sorry` `#print axioms`, and mathlib4 PRs `#46705`, `#46875` |
 
 ```mermaid
 flowchart LR
@@ -48,7 +51,8 @@ flowchart LR
   SAV["Carmeli-Feng 2507.13471, Pila-Tsimerman 2610.09714 & Voisin 2607.07053"] -->|"Steenrod Comb, Ax-Schanuel & Fano Guard"| SR["Harmonic Power Lift, Dense Fiber & 8th No-Go Barrier"]
   PU["Perry 2004.03163, Urbanik-Yang 2610.08382 & Babaee-Huh 2017"] -->|"2CY Factory, Prime Consensus & Push-Pull"| SC["Semi-Orthogonal GC, Crystalline Filter & 9th No-Go Bypass"]
   MWT["Miranda-Movasati 2609.27301, Wei 2604.27373, Mostaed 2602.06865 & Davis-Yang 2503.16619"] -->|"Char-Len, K^top Page Table, V-Slices & 10th Barrier"| JKV["MDL Compression, Page-Fault Duality & Non-Hermitian Barrier"]
-  KP --> EF_MOD["HodgeConjectureLean Frontier Suite (69 Modules)"]
+  PGB["BBT Invent. Math., Bourbaki 1248, Epiga GM & Perry 2608.03684"] -->|"Period-Image, GM Dual, 5D Closure & Kirchhoff"| PGP["Highway Bypass, 5D Abelian, Tropical DT & 11th Barrier"]
+  KP --> EF_MOD["HodgeConjectureLean Frontier Suite (72 Modules)"]
   CT --> EF_MOD
   GC --> EF_MOD
   IQ --> EF_MOD
@@ -57,6 +61,7 @@ flowchart LR
   SR --> EF_MOD
   SC --> EF_MOD
   JKV --> EF_MOD
+  PGP --> EF_MOD
 ```
 
 ---
@@ -95,3 +100,21 @@ flowchart LR
 | [gai-mua/alien-hodge-motives-v](https://github.com/gai-mua/alien-hodge-motives-v) | 0 | 2026-12-07 | Alien Hodge Motives V: The Lefschetz Tide. Motivic moduli stacks, motivic anabelian geometry, and the Lefsc... |
 | [drakestapleton/omega-hodge](https://github.com/drakestapleton/omega-hodge) | 0 | 2026-12-06 | Pure Seeded Omega (OM-2) + Lean 4 Hodge Conjecture (Algebraic Cycles Collider) mirror from omega-principia |
 | [baobao1044/HodgeLean](https://github.com/baobao1044/HodgeLean) | 0 | 2026-12-06 | Formal Lean 4 Benchmark for the Hodge Conjecture: 6 Disproofs, 14 Reverse-Engineered Lock Theorems & Nonlin... |
+
+---
+
+## 4. Curated Non-arXiv Research Institutes, Journals, CAS Packages & Formal Ecosystems
+
+Beyond `arXiv`, key peer-reviewed journals, international seminars, computer algebra packages, and independent Lean 4 efforts shape this repository's proof-engineering roadmap:
+
+| Venue / Ecosystem | Key Work / Author(s) | Year | Mathematical or Engineering Significance | Integration Status |
+| :--- | :--- | :---: | :--- | :--- |
+| **Séminaire Bourbaki** (Exposé No. 1248) & **JAVA School** | Claire Voisin; Giuseppe Ancona, Emiliano Ambrosi | Jan & Jun 2026 | Synthesizes Markman's Weil-4fold proof with Lefschetz duality to close the Hodge Conjecture for **all abelian varieties of dimension `<= 5`**, isolating `(d=6, p=3)` as the next open cliff. | `bourbaki_voisin_abelian_dim_le_five` & `abelian_sixfold_middle_degree_cliff_guard` (Mod 64) |
+| **Clay Mathematics Institute** (Oxford 75th Workshop) | Burt Totaro, Claire Voisin, Alexander Petrov, François Charles | Sep–Oct 2025 | Commemorates the 75th anniversary of Hodge's 1950 ICM address: surveys hyperkähler cycle correspondences, Petrov–Esnault–Kisin `p`-adic generalized Hodge, and Charles–Cadoret boundedness. | Contextualized across Modules 17, 29, 38, and 65 |
+| **IAS Special Year** & *Inventiones Mathematicae* (232) | Benjamin Bakker, Yohan Brunebarbe, Jacob Tsimerman | 2023 / 2025–2026 | Proves Griffiths's Conjecture (algebraicity & Griffiths ampleness of period images via o-minimal GAGA), bypassing non-Hermitian ambient period-domain barriers. | `PeriodImageAlgebraizationBridge` (Mod 63) |
+| **Oberwolfach Reports** (OWR 2024/16) | `P = W` & Non-Abelian Hodge Workshop | 2024 | Perverse vs. weight exchange (`P = W`) and Hitchin spectral decompositions. | `PerversePeqWAndRelativeLefschetz.lean` (Mod 51) |
+| **Épijournal de Géométrie Algébrique** (*Épiga*) | Lie Fu & Ben Moonen | Mar 2025 | Generalized Hodge, motivated Mumford–Tate, and middle-degree rational Chow motive partner isomorphism across all Gushel–Mukai varieties. | `GushelMukaiPartnerDualityBridge` (Mod 64) |
+| **Mathematics of Computation** (`93`) & SageMath `numperiods` | Pierre Lairez, Eric Pichon-Pharabod, Pierre Vanhove | 2024 | Effective homology & Picard–Lefschetz vanishing-cycle numerical periods of smooth hypersurfaces. | `picardLefschetzReflect` & `PicardLefschetzTomographyEngine` (Mod 63) |
+| **JSAG** / *Experimental Math.* (`SpecialFanoFourfolds`) | Giovanni Staglianò | 2023–2026 | Macaulay2 constructive engine for special cubic fourfolds, Gushel–Mukai fourfolds, and associated K3 surfaces. | Paired conceptually with Mod 40, 41, and 64 |
+| **MathOverflow** (Standard vs. Hodge Syntheses) | Research Q&A consensus | Ongoing | Clarifies `Hodge -> Standard Conjectures` vs. the converse linear-to-algebraic bottleneck across abstract motives and period maps. | Formalized quantitatively in `AbsoluteHodgeTannakianLock` (Mod 47) & Mod 63 |
+| **GitHub Lean 4 Community** | `Paul-Lez/HodgeConjecture`, `abhijitaj1997/hodge_structures`, `DavidFox998/hodge-abelian-boundaries`, `lean-dojo/LeanMillenniumPrizeProblems` | 2024–2026 | Foundational Lean 4 formal statements, Mathlib Hodge structure projects, and CM abelian boundary formalizations. | Referenced in `ATTRIBUTION_AND_REFERENCES.md` |
