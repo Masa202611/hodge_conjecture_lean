@@ -7,8 +7,8 @@ authors:
 repository-code: "https://github.com/Masa202611/hodge_conjecture_lean"
 url: "https://github.com/Masa202611/hodge_conjecture_lean"
 license: Apache-2.0
-version: "0.27.0"
-date-released: "2026-12-14"
+version: "0.30.0"
+date-released: "2026-12-20"
 keywords:
   - lean4
   - mathlib4
@@ -65,6 +65,13 @@ keywords:
   - syntomic-steenrod-operations
   - ax-schanuel-hodge-loci
   - beauville-voisin-fano-barrier
+  - kapustin-li-residue
+  - atomic-sheaves
+  - homological-projective-duality
+  - pfaffian-grassmannian
+  - kimura-finite-dimensionality
+  - cellular-stratification
+  - tate-multiplier-barrier
 references:
   - type: software
     title: "The Mathlib4 Mathematical Library"
@@ -484,3 +491,126 @@ references:
     year: 1982
     collection-title: "Lecture Notes in Mathematics"
     volume: 900
+  - type: article
+    title: "Motives and the Pfaffian-Grassmannian equivalence"
+    authors:
+      - family-names: "Laterveer"
+        given-names: "Robert"
+    year: 2021
+    url: "https://arxiv.org/abs/2105.03171"
+  - type: article
+    title: "On the Chow theory of projectivizations"
+    authors:
+      - family-names: "Jiang"
+        given-names: "Qingyuan"
+    journal: "Journal of the Institute of Mathematics of Jussieu"
+    volume: 22
+    issue: 3
+    year: 2023
+    pages: "1465-1508"
+    url: "https://arxiv.org/abs/1910.06730"
+  - type: article
+    title: "Abelian varieties with no power isogenous to a Jacobian"
+    authors:
+      - family-names: "de Gaay Fortman"
+        given-names: "Olivier"
+      - family-names: "Schreieder"
+        given-names: "Stefan"
+    journal: "Compositio Mathematica"
+    volume: 161
+    issue: 6
+    year: 2025
+    pages: "1404-1457"
+    url: "https://arxiv.org/abs/2401.06577"
+  - type: article
+    title: "Algebra structures for finite free resolutions, and some structure theorems for ideals of codimension 3"
+    authors:
+      - family-names: "Buchsbaum"
+        given-names: "David A."
+      - family-names: "Eisenbud"
+        given-names: "David"
+    journal: "American Journal of Mathematics"
+    volume: 99
+    issue: 3
+    year: 1977
+    pages: "447-485"
+  - type: article
+    title: "Correspondences, motifs and monoidal transformations"
+    authors:
+      - family-names: "Manin"
+        given-names: "Yuri I."
+    journal: "Mathematics of the USSR-Sbornik"
+    volume: 6
+    year: 1968
+    pages: "439-470"
+  - type: article
+    title: "Chow groups are finite dimensional, in some sense"
+    authors:
+      - family-names: "Kimura"
+        given-names: "Shun-ichi"
+    journal: "Mathematische Annalen"
+    volume: 331
+    year: 2005
+    pages: "173-201"
+  - type: article
+    title: "Sur la topologie de certains espaces homogenes"
+    authors:
+      - family-names: "Ehresmann"
+        given-names: "Charles"
+    journal: "Annals of Mathematics"
+    volume: 35
+    year: 1934
+    pages: "396-443"
+  - type: article
+    title: "La classe d'homologie fondamentale d'un espace analytique"
+    authors:
+      - family-names: "Borel"
+        given-names: "Armand"
+      - family-names: "Haefliger"
+        given-names: "Andre"
+    journal: "Bulletin de la Societe Mathematique de France"
+    volume: 89
+    year: 1961
+    pages: "461-513"
+  - type: book
+    title: "Intersection Theory"
+    authors:
+      - family-names: "Fulton"
+        given-names: "William"
+    year: 1998
+    publisher:
+      name: "Springer"
+  - type: article
+    title: "Homological projective duality"
+    authors:
+      - family-names: "Kuznetsov"
+        given-names: "Alexander"
+    journal: "Publications Mathematiques de l'IHES"
+    volume: 106
+    year: 2007
+    pages: "157-220"
+  - type: article
+    title: "HPD-invariance of the Tate conjecture(s)"
+    authors:
+      - family-names: "Tabuada"
+        given-names: "Goncalo"
+    journal: "Journal of Noncommutative Geometry"
+    volume: 17
+    issue: 1
+    year: 2023
+  - type: article
+    title: "The Hodge Conjecture for Fermat Hypersurfaces of Degree 33"
+    authors:
+      - family-names: "Favero"
+        given-names: "David"
+      - family-names: "Kelly"
+        given-names: "Tyler L."
+    year: 2026
+    url: "https://arxiv.org/abs/2609.12759"
+  - type: article
+    title: "Coniveau and Hodge conjectures on moduli spaces of curves"
+    authors:
+      - family-names: "Payne"
+        given-names: "Sam"
+    year: 2026
+    url: "https://arxiv.org/abs/2605.20453"
