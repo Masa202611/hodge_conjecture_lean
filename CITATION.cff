@@ -7,8 +7,8 @@ authors:
 repository-code: "https://github.com/Masa202611/hodge_conjecture_lean"
 url: "https://github.com/Masa202611/hodge_conjecture_lean"
 license: Apache-2.0
-version: "0.30.0"
-date-released: "2026-12-20"
+version: "0.31.0"
+date-released: "2026-12-21"
 keywords:
   - lean4
   - mathlib4
@@ -72,6 +72,10 @@ keywords:
   - kimura-finite-dimensionality
   - cellular-stratification
   - tate-multiplier-barrier
+  - smith-normal-form
+  - franchetta-conjecture
+  - voevodsky-smash-nilpotence
+  - universal-codimension-2-cycle
 references:
   - type: software
     title: "The Mathlib4 Mathematical Library"
@@ -614,3 +618,43 @@ references:
         given-names: "Sam"
     year: 2026
     url: "https://arxiv.org/abs/2605.20453"
+  - type: article
+    title: "On systems of linear indeterminate equations and congruences"
+    authors:
+      - family-names: "Smith"
+        given-names: "Henry John Stephen"
+    journal: "Philosophical Transactions of the Royal Society of London"
+    volume: 151
+    year: 1861
+    pages: "293-326"
+  - type: article
+    title: "Unirational threefolds with no universal codimension 2 cycle"
+    authors:
+      - family-names: "Voisin"
+        given-names: "Claire"
+    journal: "Inventiones mathematicae"
+    volume: 201
+    year: 2015
+    pages: "207-237"
+  - type: article
+    title: "Hodge and generalized Hodge conjectures, coniveau and algebraic cycles"
+    authors:
+      - family-names: "Voisin"
+        given-names: "Claire"
+    journal: "Journal of Open Mathematical Problems"
+    year: 2025
+  - type: article
+    title: "A nilpotence theorem for cycles algebraically equivalent to zero"
+    authors:
+      - family-names: "Voevodsky"
+        given-names: "Vladimir"
+    journal: "International Mathematics Research Notices"
+    year: 1995
+    pages: "187-199"
+  - type: article
+    title: "Universal codimension two cycle on a very general cubic threefold"
+    authors:
+      - family-names: "Banerjee"
+        given-names: "Kalyan"
+    year: 2025
+    url: "https://arxiv.org/abs/2509.06013"

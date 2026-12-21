@@ -1218,3 +1218,41 @@ open HodgeConjectureLean
 #print axioms NineRouteMillenniumSummit2026.nine_route_millennium_summit_closure_theorem
 #print axioms NineRouteMillenniumSummit2026.nine_route_millennium_summit_iff
 #print axioms NineRouteMillenniumSummit2026.thousand_axiom_landmark_master_witness
+
+-- Module 90: Gr(2,7) Laterveer Pfaffian-Grassmannian Real-Model HPD Connection (10)
+#print axioms Gr27LaterveerReal2026.pfaffianDualSurfaceModel
+#print axioms Gr27LaterveerReal2026.pfaffianDualSurface_lefschetz11
+#print axioms Gr27LaterveerReal2026.gr27FourfoldModel
+#print axioms Gr27LaterveerReal2026.gr27Fourfold_lefschetz11
+#print axioms Gr27LaterveerReal2026.gr27_u_in_kerL_not_in_PX
+#print axioms Gr27LaterveerReal2026.gr27_piece_compat
+#print axioms Gr27LaterveerReal2026.gr27_reconstruct_all
+#print axioms Gr27LaterveerReal2026.gr27_hpd_action_table_h2_c_p0
+#print axioms Gr27LaterveerReal2026.gr27_sign_flip_negative_control
+#print axioms Gr27LaterveerReal2026.gr27Fourfold_allCodimension_hodge_via_laterveer_hpd
+
+-- Module 91: Exact iff Characterization of the 296366 Integral Tate Lattice & SNF (10)
+#print axioms TwoPlaneTateExactIff2026.twoPlaneAdjugateMat
+#print axioms TwoPlaneTateExactIff2026.twoPlaneQuotMat
+#print axioms TwoPlaneTateExactIff2026.twoPlaneCModVec
+#print axioms TwoPlaneTateExactIff2026.twoPlaneTestVecY0
+#print axioms TwoPlaneTateExactIff2026.twoPlane_adjugate_and_quotient_identities
+#print axioms TwoPlaneTateExactIff2026.twoPlane_tate_lattice_membership_iff
+#print axioms TwoPlaneTateExactIff2026.twoPlane_tate_y0_witness_and_surjective_mod
+#print axioms TwoPlaneTateExactIff2026.nat_dvd_mul_iff_div_gcd_dvd
+#print axioms TwoPlaneTateExactIff2026.twoPlane_tate_scaled_membership_iff_minMultiplier
+#print axioms TwoPlaneTateExactIff2026.twoPlane_y0_minMultiplier_eq_296366
+
+-- Module 92: Voisin Franchetta Broadcast, Voevodsky Smash-Nilpotence & 10-Route Summit (10)
+#print axioms TenRouteFranchettaSummit2026.voisin_franchetta_spread_produces_fiber_seed
+#print axioms TenRouteFranchettaSummit2026.voisin_franchetta_family_allCodimension_broadcast
+#print axioms
+  TenRouteFranchettaSummit2026.voevodsky_smash_nilpotent_implies_homologically_trivial
+#print axioms
+  TenRouteFranchettaSummit2026.voisin_unramified_obstruction_blocks_universal_integral_codim2_guard
+#print axioms TenRouteFranchettaSummit2026.voisinTwoTorsionUniversalCodim2Witness
+#print axioms TenRouteFranchettaSummit2026.TenRouteMillenniumSeedDispatcher.toPrimitiveCompressor
+#print axioms TenRouteFranchettaSummit2026.ten_route_millennium_summit_closure_theorem
+#print axioms TenRouteFranchettaSummit2026.ten_route_millennium_summit_iff
+#print axioms TenRouteFranchettaSummit2026.v0310_ninetyNineModule_master_witness
+#print axioms TenRouteFranchettaSummit2026.UniversalFamilyFranchettaSpread.specCH
