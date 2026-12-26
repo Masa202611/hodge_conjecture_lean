@@ -7,8 +7,8 @@ authors:
 repository-code: "https://github.com/Masa202611/hodge_conjecture_lean"
 url: "https://github.com/Masa202611/hodge_conjecture_lean"
 license: Apache-2.0
-version: "0.32.0"
-date-released: "2026-12-22"
+version: "0.33.0"
+date-released: "2026-12-25"
 keywords:
   - lean4
   - mathlib4
@@ -80,6 +80,11 @@ keywords:
   - attribution-graphs
   - low-rank-factorization
   - alphaevolve-sub-strassen
+  - hodge-riemann-polarization
+  - chow-projector-idempotent
+  - discriminant-quadratic-form
+  - nikulin-lattice-genus
+  - square-zero-residual
 references:
   - type: software
     title: "The Mathlib4 Mathematical Library"
@@ -688,3 +693,37 @@ references:
       - name: "OpenAI Math Team"
     year: 2026
     url: "https://github.com/openai/math"
+  - type: book
+    title: "Hodge Theory and Complex Algebraic Geometry I"
+    authors:
+      - family-names: "Voisin"
+        given-names: "Claire"
+    year: 2002
+    publisher:
+      name: "Cambridge University Press"
+  - type: article
+    title: "Integral symmetric bilinear forms and some of their applications"
+    authors:
+      - family-names: "Nikulin"
+        given-names: "Viacheslav V."
+    journal: "Izvestiya Akademii Nauk SSSR, Seriya Matematicheskaya"
+    volume: 43
+    year: 1979
+    pages: "111-177"
+  - type: book
+    title: "Characteristic Classes"
+    authors:
+      - family-names: "Milnor"
+        given-names: "John W."
+      - family-names: "Stasheff"
+        given-names: "James D."
+    year: 1974
+    publisher:
+      name: "Princeton University Press"
+  - type: article
+    title: "Computer-assisted verification of the Hodge conjecture for odd-degree Fermat fourfolds"
+    authors:
+      - family-names: "Jumagulov"
+        given-names: "Rifat"
+    year: 2026
+    url: "https://arxiv.org/abs/2608.18134"

@@ -1296,3 +1296,53 @@ open HodgeConjectureLean
 #print axioms CentenaryElevenRouteSummit2026.centenary_102_module_master_witness
 #print axioms
   CentenaryElevenRouteSummit2026.ElevenRouteCentenarySeedDispatcher.lowRankTensorFactorization
+
+-- Module 96: Gr(2,7) Hodge-Riemann Polarization Guard, 23rd Barrier & Betti Signature (10)
+#print axioms Gr27PolarizationGuard2026.gr27PolarizedBilin
+#print axioms Gr27PolarizationGuard2026.gr27ToyPosDefBilin
+#print axioms Gr27PolarizationGuard2026.complexifyBilin_gr27PolarizedBilin
+#print axioms Gr27PolarizationGuard2026.gr27EvalMid_eq_zero_imp
+#print axioms Gr27PolarizationGuard2026.gr27Polarization
+#print axioms Gr27PolarizationGuard2026.gr27TransProbe31_mem_H3_and_ne_zero
+#print axioms Gr27PolarizationGuard2026.gr27_polarized_vs_toy_on_transProbe31
+#print axioms Gr27PolarizationGuard2026.gr27_toy_posDef_gram_not_polarization
+#print axioms Gr27PolarizationGuard2026.gr27_and_pfaffian_betti_signature_certificate
+#print axioms Gr27PolarizationGuard2026.gr27Eq8AmbientProdCorr_invariant_under_polarized_gram
+
+-- Module 97: Gr(2,7) Ambient Chow Projector P_amb Idempotent & Correspondence Square (10)
+#print axioms Gr27ChowProjector2026.gr27_ambient_gram_inv_identities
+#print axioms Gr27ChowProjector2026.ambientCorrComp
+#print axioms Gr27ChowProjector2026.gr27PAmbCH4_idempotent
+#print axioms Gr27ChowProjector2026.ambientCorrAction_comp
+#print axioms Gr27ChowProjector2026.gr27PAmbOp_apply
+#print axioms Gr27ChowProjector2026.gr27PAmbOp_explicit_action
+#print axioms Gr27ChowProjector2026.gr27Eq8Corr_not_idempotent
+#print axioms Gr27ChowProjector2026.gr27_amb_var_orthogonal_idempotents
+#print axioms Gr27ChowProjector2026.laterveer_eq12_variable_correspondence_reconstructs_pvar
+#print axioms Gr27ChowProjector2026.gr27_variable_cycle_class_commutativity_square
+
+-- Module 98: Polarized Semantic Alignment, 11th-Gen Split & 12-Route Master Summit (10)
+#print axioms TwelveRoutePolarizedSummit2026.orthogonal_projector_split_produces_primitive_seed
+#print axioms TwelveRoutePolarizedSummit2026.alignment_cert_guarantees_hr_positivity
+#print axioms TwelveRoutePolarizedSummit2026.gr27PolarizedAlignmentCert
+#print axioms TwelveRoutePolarizedSummit2026.jumagulov_odd_degree_fermat_census_benchmark
+#print axioms
+  TwelveRoutePolarizedSummit2026.TwelveRoutePolarizedSummitDispatcher.toPrimitiveCompressor
+#print axioms TwelveRoutePolarizedSummit2026.twelve_route_polarized_summit_closure_theorem
+#print axioms TwelveRoutePolarizedSummit2026.twelve_route_polarized_summit_iff
+#print axioms TwelveRoutePolarizedSummit2026.gr27OrthogonalProjectorSplit
+#print axioms TwelveRoutePolarizedSummit2026.gr27_allCodimension_via_route12_projectorSplit
+#print axioms TwelveRoutePolarizedSummit2026.v0330_polarized_105_module_master_witness
+
+-- Module 99: Gr(2,7) Lattice R, Mod-28 Wu Check-Digit & Square-Zero Residual (HODGE-042/43) (10)
+#print axioms Gr27LatticeRAndSquareZero2026.squareZero_residual_twoTerm_inverse
+#print axioms Gr27LatticeRAndSquareZero2026.squareZero_residual_produces_primitive_seed
+#print axioms
+  Gr27LatticeRAndSquareZero2026.squareZero_2x2_positive_and_nonZero_negative_control
+#print axioms Gr27LatticeRAndSquareZero2026.gr27LatticeRGram
+#print axioms Gr27LatticeRAndSquareZero2026.gr27LatticeRGram_even_symm_det14
+#print axioms Gr27LatticeRAndSquareZero2026.gr27_I5_witness_realizes_G_R_and_lift23
+#print axioms Gr27LatticeRAndSquareZero2026.gr27_I31_witness_realizes_neg14_R_and_lift15
+#print axioms Gr27LatticeRAndSquareZero2026.gr27_discriminant_mod28_exact_units_3_and_11
+#print axioms Gr27LatticeRAndSquareZero2026.gr27_discriminant_wrong_sign_or_dropped_wu_empty_guard
+#print axioms Gr27LatticeRAndSquareZero2026.v0330_complete_106_module_master_witness
