@@ -7,8 +7,8 @@ authors:
 repository-code: "https://github.com/Masa202611/hodge_conjecture_lean"
 url: "https://github.com/Masa202611/hodge_conjecture_lean"
 license: Apache-2.0
-version: "0.33.0"
-date-released: "2026-12-25"
+version: "0.34.0"
+date-released: "2026-12-28"
 keywords:
   - lean4
   - mathlib4
@@ -85,6 +85,12 @@ keywords:
   - discriminant-quadratic-form
   - nikulin-lattice-genus
   - square-zero-residual
+  - k-theory-chern-character
+  - euler-matrix
+  - semiorthogonal-decomposition
+  - index-14-gluing
+  - basis-derived-minor
+  - cross-term-vanishing
 references:
   - type: software
     title: "The Mathlib4 Mathematical Library"
@@ -727,3 +733,60 @@ references:
         given-names: "Rifat"
     year: 2026
     url: "https://arxiv.org/abs/2608.18134"
+  - type: article
+    title: "The Lichtenbaum-Quillen dimension of complex varieties"
+    authors:
+      - family-names: "Addington"
+        given-names: "Nicolas"
+      - family-names: "Elmanto"
+        given-names: "Elden"
+    year: 2023
+    url: "https://arxiv.org/abs/2312.06930"
+  - type: article
+    title: "Homological projective duality for Grassmannians of lines"
+    authors:
+      - family-names: "Kuznetsov"
+        given-names: "Alexander"
+    year: 2006
+    url: "https://arxiv.org/abs/math/0610957"
+  - type: article
+    title: "The integral Hodge conjecture for two-dimensional Calabi-Yau categories"
+    authors:
+      - family-names: "Perry"
+        given-names: "Alexander"
+    year: 2020
+    url: "https://arxiv.org/abs/2004.03163"
+  - type: article
+    title: "On the Hodge conjecture for hyper-Kahler varieties of generalized Kummer type of dimension divisible by four"
+    authors:
+      - family-names: "Floccari"
+        given-names: "Salvatore"
+      - family-names: "Fu"
+        given-names: "Lie"
+    year: 2026
+    url: "https://arxiv.org/abs/2610.31740"
+  - type: article
+    title: "Matroids and the integral Hodge conjecture for abelian varieties"
+    authors:
+      - family-names: "Engel"
+        given-names: "Philip"
+      - family-names: "de Gaay Fortman"
+        given-names: "Olivier"
+      - family-names: "Schreieder"
+        given-names: "Stefan"
+    year: 2026
+    url: "https://arxiv.org/abs/2507.15704"
+  - type: software
+    title: "Formal Papers and PaperLib: Open-Source Lean 4 Formalization Corpus"
+    authors:
+      - name: "Google DeepMind"
+    year: 2026
+    url: "https://github.com/google-deepmind"
+  - type: software
+    title: "Quantum Topology Lean 4 Library"
+    authors:
+      - name: "Anthropic"
+      - family-names: "Jordan"
+        given-names: "David"
+    year: 2026
+    url: "https://github.com/anthropics"
